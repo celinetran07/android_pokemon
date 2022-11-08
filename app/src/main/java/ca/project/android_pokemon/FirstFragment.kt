@@ -7,6 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.databinding.FragmentFirstBinding
+import java.io.FileReader
+import com.google.gson.Gson
+
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
@@ -31,7 +34,6 @@ class FirstFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         binding.buttonFirst.setOnClickListener {
             findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
         }
@@ -41,7 +43,13 @@ class FirstFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-    public fun readfile(){
+    private fun readFile(){
+        val gson = Gson()
+        var filename = resources.getResourceName(R.raw.squirtle);
+        val pokemon : Pokemon = gson.fromJson(filename, Pokemon::class.java)
+        println("-----------species" +pokemon.species)
+
+
 
     }
 
