@@ -41,5 +41,8 @@ class FirstFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-    
+    public fun readfile(){
+
+    }
+
 }
