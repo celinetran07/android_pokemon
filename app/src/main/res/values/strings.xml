@@ -9,4 +9,11 @@
 
     <string name="hello_first_fragment">Hello first fragment</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+
+    <string name="wild_pokemon_battle">Wild Pokemon Battle</string>
+    <string name="trainer_battles">Trainer Battles</string>
+    <string name="poke_center">Poke Center</string>
+    <string name="poke_mart">Poke Mart</string>
+    <string name="change_teams">Change Teams</string>
+    <string name="save">Save</string>
 </resources>
