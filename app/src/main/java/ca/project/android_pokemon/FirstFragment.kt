@@ -50,6 +50,7 @@ class FirstFragment : Fragment() {
         _binding = null
     }
 
+    //Reads the json file of the species provided and initializes a global variable
     private fun readFile(species: String) {
         val jsonData = resources.openRawResource(
             resources.getIdentifier(species, "raw", context?.packageName)
@@ -58,6 +59,7 @@ class FirstFragment : Fragment() {
         outputJsonString = JSONObject(jsonData)
     }
 
+    //gets attributes from json file and provided name,level and species to create new pokemon
     private fun createPokemon(name: String, level: Int, species: String) {
         readFile(species)
         val jsonObject = outputJsonString as JSONObject
