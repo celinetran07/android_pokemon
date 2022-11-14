@@ -1,23 +1,22 @@
 package ca.project.android_pokemon
 
 import android.util.ArrayMap
+import org.json.JSONArray
 
 data class Pokemon(
-    val baseExperienceReward : Int,
-    val baseStateAttack : Int,
-    val baseStatDefense : Int,
-    val baseStateMaxHp : Int,
-    val baseStatSpecialAttack : Int,
-    val baseStatSpecialDefense : Int,
-    val baseStatSpeed : Int,
-    val pokemonNumber : Int,
     val species : String,
-    val types : List<String>,
-    val moves : LinkedHashMap<String, Any>,
+    val name: String,
+    val level: Int,
+    val experience: Int,
+    val types : JSONArray,
+    val maxHP : Int,
+    val currentHP: Int,
+    val attack : Int,
+    val defense : Int,
+    val specialAttack : Int,
+    val specialDefense : Int,
+    val speed : Int,
+    val pokemonNumber : Int,
+    val moves : JSONArray,
+
 )
-//override fun toString(): String {
-//    return "Metro {entryReason: ${this.entryReason}, entryMethod: ${this.entryMethod}, " +
-//            "metroLineOrigin: ${this.metroLineOrigin}, metroNumber: ${this.metroNumber}," +
-//            " metroArrivalDateTime: ${this.metroArrivalDate}, metroArrivalTime：${this.metroArrivalTime}" +
-//            "studentNumber: ${this.studentNumber}}"
-//}
