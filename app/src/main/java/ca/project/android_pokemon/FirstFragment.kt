@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.databinding.FragmentFirstBinding
+import kotlin.math.pow
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
@@ -41,4 +42,11 @@ class FirstFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
+    //not sure it should should return the level or set the level and return nothing?
+    private fun updateLevel(experience: Int): Int{
+        val level = Math.floor(experience.toDouble().pow(1/3.toDouble())).toInt()
+        return level
+    }
+
 }
