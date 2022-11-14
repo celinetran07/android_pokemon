@@ -1,6 +1,5 @@
 package ca.project.android_pokemon
 
-import android.util.ArrayMap
 import org.json.JSONArray
 
 data class Pokemon(
