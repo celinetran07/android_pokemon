@@ -32,8 +32,28 @@ class MainMenuFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.buttonSecond.setOnClickListener {
-            findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+        binding.btnWildPokemonBattle.setOnClickListener {
+            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+        }
+
+        binding.btnTrainerBattles.setOnClickListener {
+            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+        }
+
+        binding.btnPokeCenter.setOnClickListener {
+            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+        }
+
+        binding.btnPokeMart.setOnClickListener {
+            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+        }
+
+        binding.btnChangeTeams.setOnClickListener {
+            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+        }
+
+        binding.btnSave.setOnClickListener {
+            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
     }
 

@@ -18,6 +18,7 @@
     <style name="btn_main_menu">
         <item name="android:layout_width">160dp</item>
         <item name="android:layout_height">100dp</item>
+        <item name="android:layout_margin">20dp</item>
     </style>
 
     <style name="Theme.Android_Pokemon.NoActionBar">
