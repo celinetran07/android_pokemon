@@ -4,16 +4,33 @@
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+    <string name="teammates">\n Céline Tran \n Shirley Maa \n Wanting Huang \n</string>
+    <string name="next">New Game</string>
 
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+    <string name="hello_first_fragment">Pokemon Game</string>
+    <string name="main_menu_fragment_label">Intro Sequence</string>
+    <string name="hello_second_fragment">Main menu</string>
 
+    <!--  for  Intro Sequence string here -->
+    <string name="userName">enter user name</string>
+    <string name="userID">User ID: </string>
+    <string name="defaultPokemon">Select your first Pokemon: </string>
+    <string name="balbsaur_name">Balbsaur</string>
+    <string name="squirtle_name">Squirtle</string>
+    <string name="charmander_name">Charmander</string>
+    <string name="confrim">Confirm</string>
+
+    <!--  for   Main menu string here -->
     <string name="wild_pokemon_battle">Wild Pokemon Battle</string>
     <string name="trainer_battles">Trainer Battles</string>
     <string name="poke_center">Poke Center</string>
     <string name="poke_mart">Poke Mart</string>
     <string name="change_teams">Change Teams</string>
     <string name="save">Save</string>
+
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="intro_sequence_label">Intro Sequence</string>
+
 </resources>

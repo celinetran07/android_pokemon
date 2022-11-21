@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".IntroSequence">
+
+
+    <TextView
+        android:id="@+id/user_id_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:text="@string/userID"
+        android:textSize="16dp"
+        android:gravity="center"
+        android:layout_marginTop="30dp"
+        android:layout_marginLeft="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <EditText
+        android:id="@+id/edit_id"
+        android:layout_margin="30dp"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:singleLine="true"
+        app:layout_constraintStart_toEndOf="@id/user_id_textView"
+        />
+
+    <TextView
+        android:id="@+id/first_pokemon"
+        android:text="@string/defaultPokemon"
+        android:layout_width="wrap_content"
+        android:textSize="14sp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="100dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edit_id"/>
+    <TableLayout
+        android:id="@+id/pokemon_table"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="*"
+        android:padding="3dip"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/first_pokemon">
+        <TableRow>
+            <RelativeLayout
+                android:id="@+id/balbasaur_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/balbasaur"
+                    android:layout_width="125dp"
+                    android:layout_height="174dp"
+                    android:src="@drawable/balbasaur"/>
+
+                <TextView
+                    android:text="@string/balbsaur_name"
+                    android:textAlignment="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/balbasaur"/>
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/charmander_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/charmander"
+                    android:layout_width="125dp"
+                    android:layout_height="174dp"
+                    android:src="@drawable/charmander"/>
+                <TextView
+                    android:text="@string/charmander_name"
+                    android:textAlignment="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/charmander"/>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/squirtle_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/squirtle"
+                    android:layout_width="125dp"
+                    android:layout_height="174dp"
+                    android:src="@drawable/squirtle" />
+                <TextView
+                    android:text="@string/squirtle_name"
+                    android:textAlignment="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/squirtle"/>
+            </RelativeLayout>
+        </TableRow>
+    </TableLayout>
+
+
+    <Button
+        android:id="@+id/button_second"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/confrim"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pokemon_table" />
+</androidx.constraintlayout.widget.ConstraintLayout>

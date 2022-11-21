@@ -14,19 +14,16 @@
         android:layout_weight="1">
 
         <Button
-        android:id="@+id/btn_wild_pokemon_battle"
-        style="@style/btn_main_menu"
-        android:text="@string/wild_pokemon_battle"
-            android:layout_width="0dip"
-            android:layout_weight="1"
+            android:id="@+id/btn_wild_pokemon_battle"
+            style="@style/btn_main_menu"
+            android:text="@string/wild_pokemon_battle"
             tools:ignore="NestedWeights" />
 
         <Button
             android:id="@+id/btn_trainer_battles"
             style="@style/btn_main_menu"
-            android:text="@string/trainer_battles"
-            android:layout_width="0dip"
-            android:layout_weight="1" />
+            android:paddingBottom="25dp"
+            android:text="@string/trainer_battles" />
     </LinearLayout>
 
     <LinearLayout
@@ -38,16 +35,12 @@
             android:id="@+id/btn_poke_mart"
             style="@style/btn_main_menu"
             android:text="@string/poke_mart"
-            android:layout_width="0dip"
-            android:layout_weight="1"
-            tools:ignore="NestedWeights" />
+            tools:ignore="NestedWeights"/>
 
         <Button
             android:id="@+id/btn_poke_center"
             style="@style/btn_main_menu"
-            android:text="@string/poke_center"
-            android:layout_width="0dip"
-            android:layout_weight="1"/>
+            android:text="@string/poke_center"/>
     </LinearLayout>
 
     <LinearLayout
@@ -60,16 +53,13 @@
             android:id="@+id/btn_save"
             style="@style/btn_main_menu"
             android:text="@string/save"
-            android:layout_width="0dip"
-            android:layout_weight="1"
-            tools:ignore="NestedWeights" />
+            android:paddingBottom="23dp"
+            tools:ignore="NestedWeights"/>
 
         <Button
             android:id="@+id/btn_change_teams"
             style="@style/btn_main_menu"
-            android:text="@string/change_teams"
-            android:layout_width="0dip"
-            android:layout_weight="1"/>
+            android:text="@string/change_teams"/>
     </LinearLayout>
 
 </LinearLayout>
