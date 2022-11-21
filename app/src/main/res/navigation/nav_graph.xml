@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/FirstFragment"
-        android:name="ca.project.android_pokemon.FirstFragment"
+        android:name="ca.project.android_pokemon.TitleScreen"
         android:label="@string/first_fragment_label"
         tools:layout="@layout/fragment_intro">
 

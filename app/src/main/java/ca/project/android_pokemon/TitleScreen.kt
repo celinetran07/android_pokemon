@@ -7,12 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.databinding.FragmentIntroBinding
-import kotlin.math.pow
+import kotlin.math.pow 
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class FirstFragment : Fragment() {
+class TitleScreen : Fragment() {
 
     private var _binding: FragmentIntroBinding? = null
 

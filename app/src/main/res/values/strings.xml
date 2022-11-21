@@ -4,11 +4,7 @@
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
-    <string name="teammates">
-        Céline Tran \n
-        Shirley Maa \n
-        Wanting Huang \n
-    </string>
+    <string name="teammates">\n Céline Tran \n Shirley Maa \n Wanting Huang \n</string>
     <string name="next">New Game</string>
 
     <string name="hello_first_fragment">Pokemon Game</string>
