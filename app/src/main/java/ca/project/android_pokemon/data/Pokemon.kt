@@ -1,15 +1,20 @@
 package ca.project.android_pokemon.data
 
+import org.json.JSONArray
+
 data class Pokemon(
-    val Species: String,
-    val Name: String,
-    val Level: Int,
-    val Experience: Int,
-    val Types: LinkedHashMap<Int, Any>,
-    val BattleStatistics: BattleStatistics,
-    val Moves: LinkedHashMap<Int, Any>,
-){
-    override fun toString(): String {
-        return super.toString()
-    }
-}
+    val species : String,
+    val name: String,
+    val level: Int,
+    val experience: Int,
+    val types : JSONArray,
+    val maxHP : Int,
+    val currentHP: Int,
+    val attack : Int,
+    val defense : Int,
+    val specialAttack : Int,
+    val specialDefense : Int,
+    val speed : Int,
+    val pokemonNumber : Int,
+    val moves : JSONArray,
+)

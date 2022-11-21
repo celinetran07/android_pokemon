@@ -49,7 +49,7 @@ class MainMenuFragment : Fragment() {
         }
 
         binding.btnChangeTeams.setOnClickListener {
-            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+            findNavController().navigate(R.id.ChangeTeamsFragment)
         }
 
         binding.btnSave.setOnClickListener {

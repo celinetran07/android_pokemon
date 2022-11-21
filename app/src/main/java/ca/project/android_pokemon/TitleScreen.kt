@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import ca.project.android_pokemon.data.Pokemon
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow

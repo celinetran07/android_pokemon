@@ -35,6 +35,17 @@
 
 <!--        <action-->
 <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
-<!--            app:destination="@id/SecondFragment" />-->
+<!--            app:destination="" />-->
+    </fragment>
+
+    <fragment
+        android:id="@+id/ChangeTeamsFragment"
+        android:name="ca.project.android_pokemon.Change_team"
+        android:label="@string/main_menu_fragment_label"
+        tools:layout="@layout/fragment_change_team">
+
+    <!--        <action-->
+    <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
+    <!--            app:destination="@id/SecondFragment" />-->
     </fragment>
 </navigation>
