@@ -40,7 +40,7 @@
 
     <fragment
         android:id="@+id/ChangeTeamsFragment"
-        android:name="ca.project.android_pokemon.Change_team"
+        android:name="ca.project.android_pokemon.ChangeTeam"
         android:label="@string/main_menu_fragment_label"
         tools:layout="@layout/fragment_change_team">
 
