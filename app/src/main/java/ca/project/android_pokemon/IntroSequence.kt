@@ -30,7 +30,7 @@ class IntroSequence : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.buttonSecond.setOnClickListener {
-//            findNavController().navigate(R.id.action_Intro_to_MainMenu)
+            findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu)
         }
     }
 }
