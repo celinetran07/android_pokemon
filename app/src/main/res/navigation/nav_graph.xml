@@ -7,22 +7,34 @@
 
     <fragment
         android:id="@+id/FirstFragment"
-        android:name="ca.project.android_pokemon.FirstFragment"
+        android:name="ca.project.android_pokemon.TitleScreen"
         android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_first">
+        tools:layout="@layout/fragment_title">
 
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
             app:destination="@id/SecondFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/SecondFragment"
-        android:name="ca.project.android_pokemon.MainMenuFragment"
+        android:name="ca.project.android_pokemon.IntroSequence"
         android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_main_menu">
+        tools:layout="@layout/fragment_intro_sequence">
 
         <action
-            android:id="@+id/action_SecondFragment_to_FirstFragment"
-            app:destination="@id/FirstFragment" />
+            android:id="@+id/action_SecondFragment_to_Main_Menu"
+            app:destination="@id/MainMenuFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/MainMenuFragment"
+        android:name="ca.project.android_pokemon.MainMenuFragment"
+        android:label="@string/main_menu_fragment_label"
+        tools:layout="@layout/fragment_main_menu">
+
+<!--        <action-->
+<!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
+<!--            app:destination="@id/SecondFragment" />-->
     </fragment>
 </navigation>
