@@ -9,7 +9,7 @@
         android:id="@+id/FirstFragment"
         android:name="ca.project.android_pokemon.FirstFragment"
         android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_first">
+        tools:layout="@layout/fragment_intro">
 
         <action
             android:id="@+id/action_FirstFragment_to_SecondFragment"
