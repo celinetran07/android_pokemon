@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
-import ca.project.android_pokemon.databinding.FragmentIntroBinding
+import ca.project.android_pokemon.databinding.FragmentTitleBinding
 import kotlin.math.pow 
 
 /**
@@ -14,7 +14,7 @@ import kotlin.math.pow
  */
 class TitleScreen : Fragment() {
 
-    private var _binding: FragmentIntroBinding? = null
+    private var _binding: FragmentTitleBinding? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -25,7 +25,7 @@ class TitleScreen : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
 
-        _binding = FragmentIntroBinding.inflate(inflater, container, false)
+        _binding = FragmentTitleBinding.inflate(inflater, container, false)
         return binding.root
 
     }
