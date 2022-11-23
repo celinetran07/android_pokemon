@@ -12,6 +12,7 @@ import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow
+import android.widget.Toast
 
 /**
  * A simple [Fragment] subclass.
@@ -42,12 +43,26 @@ class IntroSequence : Fragment() {
 
 //        binding
         binding.buttonSecond.setOnClickListener {
+            createFirstPKM()
             findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu)
 
-            //EXAMPLE CREATING NEW POKEMON
-            createPokemon(5, "bulbasaur")
         }
     }
+
+    //CREATING NEW USER POKEMON
+    private fun createFirstPKM(){
+        var species = ""
+        when (binding.pokemonRg.checkedRadioButtonId){
+            R.id.bulbasaur_btn-> species = "charmander"
+            R.id.charmander_btn -> species = "bulbasaur"
+            R.id.squirtle_btn -> species = "squirtle"
+        }
+        val name = binding.pkNameEt.text.toString()
+        createPokemon(5, species,name)
+
+        Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
+    }
+
 
     //Reads the json file of the species or moves provided and initializes a global variable
     private fun readFile(filename: String, fileType: String) {
@@ -63,11 +78,12 @@ class IntroSequence : Fragment() {
     }
 
     //gets attributes from json file and provided name,level and species to create new pokemon
-    private fun createPokemon(level: Int, species: String) {
+    private fun createPokemon( level: Int, species: String, pName: String = "") {
         readFile(species, "pokemon")
+        var name = ""
         val jsonObject = outputJsonPokemon as JSONObject
 
-        val experience = Math.pow((jsonObject.get("baseExperienceReward") as Int).toDouble(),3.0).toInt()
+        val experience = (jsonObject.get("baseExperienceReward") as Int).toDouble().pow(3.0).toInt()
         val maxHP = (jsonObject.get("baseStateMaxHp") as Int) * (50 + level) / 50
         val currentHP = (jsonObject.get("baseStateMaxHp") as Int) * (50 + level) / 50
         val attack = (jsonObject.get("baseStateAttack") as Int) * (50 + level) / 50
@@ -79,12 +95,16 @@ class IntroSequence : Fragment() {
         val types = jsonObject.getJSONArray("types") as JSONArray
         val moves = getMoves(jsonObject.getJSONArray("moves") as JSONArray, level)
 
+        if(pName == "")
+            name = species
+        else
+            name = pName
+
         // create the pokemon
         newPokemon = Pokemon(
-            species, species, level, experience, types, maxHP, currentHP, attack,
+            species, name, level, experience, types, maxHP, currentHP, attack,
             defense, specialAttack, specialDefence, speed, pokemonNumber, moves
         )
-        println("------------POKEMON--------------$newPokemon")
     }
 
 
@@ -125,7 +145,6 @@ class IntroSequence : Fragment() {
                 }
             }
         }
-        println("--------LIST OF MOVES---------$newPokemonMovesArray")
         return newPokemonMovesArray
     }
 

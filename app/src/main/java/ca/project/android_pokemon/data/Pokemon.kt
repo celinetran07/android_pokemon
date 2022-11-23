@@ -4,7 +4,7 @@ import org.json.JSONArray
 
 data class Pokemon(
     val species : String,
-    val name: String,
+    var name: String,
     val level: Int,
     val experience: Int,
     val types : JSONArray,
