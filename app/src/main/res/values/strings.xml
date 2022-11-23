@@ -18,7 +18,9 @@
     <string name="balbsaur_name">Bulbasaur</string>
     <string name="squirtle_name">Squirtle</string>
     <string name="charmander_name">Charmander</string>
-    <string name="confrim">Confirm</string>
+    <string name="pk_name">Pokemon Name:</string>
+    <string name="confirm">Confirm</string>
+    <string name="createdMsg">Pokemon Created!</string>
 
     <!--  for   Main menu string here -->
     <string name="wild_pokemon_battle">Wild Pokemon Battle</string>
