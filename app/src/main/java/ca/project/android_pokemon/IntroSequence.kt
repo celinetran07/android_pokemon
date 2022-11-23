@@ -45,7 +45,7 @@ class IntroSequence : Fragment() {
             findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu)
 
             //EXAMPLE CREATING NEW POKEMON
-            createPokemon("Bob", 5, "bulbasaur")
+            createPokemon(5, "bulbasaur")
         }
     }
 
@@ -63,11 +63,11 @@ class IntroSequence : Fragment() {
     }
 
     //gets attributes from json file and provided name,level and species to create new pokemon
-    private fun createPokemon(name: String, level: Int, species: String) {
+    private fun createPokemon(level: Int, species: String) {
         readFile(species, "pokemon")
         val jsonObject = outputJsonPokemon as JSONObject
 
-        val experience = jsonObject.get("baseExperienceReward") as Int
+        val experience = Math.pow((jsonObject.get("baseExperienceReward") as Int).toDouble(),3.0).toInt()
         val maxHP = (jsonObject.get("baseStateMaxHp") as Int) * (50 + level) / 50
         val currentHP = (jsonObject.get("baseStateMaxHp") as Int) * (50 + level) / 50
         val attack = (jsonObject.get("baseStateAttack") as Int) * (50 + level) / 50
@@ -79,13 +79,13 @@ class IntroSequence : Fragment() {
         val types = jsonObject.getJSONArray("types") as JSONArray
         val moves = getMoves(jsonObject.getJSONArray("moves") as JSONArray, level)
 
-            // create the pokemon
-            newPokemon = Pokemon(
-                species, name, level, experience, types, maxHP, currentHP, attack,
-                defense, specialAttack, specialDefence, speed, pokemonNumber, moves
-            )
-            println("------------POKEMON--------------$newPokemon")
-        }
+        // create the pokemon
+        newPokemon = Pokemon(
+            species, species, level, experience, types, maxHP, currentHP, attack,
+            defense, specialAttack, specialDefence, speed, pokemonNumber, moves
+        )
+        println("------------POKEMON--------------$newPokemon")
+    }
 
 
     //Choose 4 unique moves from the pokemon’s move list.
@@ -111,12 +111,17 @@ class IntroSequence : Fragment() {
                     val target = jsonObject.get("target") as String
                     val ailmentChance = jsonObject.get("ailmentChance") as Int
                     val category = jsonObject.get("category") as String
-                    val heal =  jsonObject.get("heal") as Int
-                    val maxPP =  jsonObject.get("maxPP") as Int
+                    val heal = jsonObject.get("heal") as Int
+                    val maxPP = jsonObject.get("maxPP") as Int
                     val name = jsonObject.get("name") as String
 
-                        newPokemonMovesArray.add(Moves(accuracy,ailmentChance,category,damageClass,heal,maxPP,name,power,type,target))
-                        moveCount++
+                    newPokemonMovesArray.add(
+                        Moves(
+                            accuracy, ailmentChance, category, damageClass,
+                            heal, maxPP, name, power, type, target
+                        )
+                    )
+                    moveCount++
                 }
             }
         }
