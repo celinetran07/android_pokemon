@@ -15,7 +15,7 @@
     <string name="userName">enter user name</string>
     <string name="userID">User ID: </string>
     <string name="defaultPokemon">Select your first Pokemon: </string>
-    <string name="balbsaur_name">Balbsaur</string>
+    <string name="balbsaur_name">Bulbasaur</string>
     <string name="squirtle_name">Squirtle</string>
     <string name="charmander_name">Charmander</string>
     <string name="confrim">Confirm</string>

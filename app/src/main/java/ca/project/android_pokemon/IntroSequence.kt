@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import ca.project.android_pokemon.data.Moves
 import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
 import org.json.JSONArray
@@ -19,8 +20,10 @@ import kotlin.math.pow
  */
 class IntroSequence : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
-    private var outputJsonString = JSONObject.NULL
+    private var outputJsonPokemon = JSONObject.NULL
+    private var outputJsonMoves = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
+
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -42,63 +45,93 @@ class IntroSequence : Fragment() {
             findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu)
 
             //EXAMPLE CREATING NEW POKEMON
-            createPokemon("Bob", 5, "bulbasaur")
+            createPokemon(5, "bulbasaur")
         }
     }
 
-    //Reads the json file of the species provided and initializes a global variable
-    private fun readFile(species: String) {
+    //Reads the json file of the species or moves provided and initializes a global variable
+    private fun readFile(filename: String, fileType: String) {
         val jsonData = resources.openRawResource(
-            resources.getIdentifier(species, "raw", context?.packageName)
+            resources.getIdentifier(filename, "raw", context?.packageName)
         ).bufferedReader().use { it.readText() }
 
-        outputJsonString = JSONObject(jsonData)
+        if (fileType.equals("pokemon", true)) {
+            outputJsonPokemon = JSONObject(jsonData)
+        } else {
+            outputJsonMoves = JSONObject(jsonData)
+        }
     }
 
     //gets attributes from json file and provided name,level and species to create new pokemon
-    private fun createPokemon(name: String, level: Int, species: String) {
-        readFile(species)
-        val jsonObject = outputJsonString as JSONObject
+    private fun createPokemon(level: Int, species: String) {
+        readFile(species, "pokemon")
+        val jsonObject = outputJsonPokemon as JSONObject
 
-        val experience = jsonObject.get("baseExperienceReward") as Int
-        val attack = jsonObject.get("baseStateAttack") as Int
-        val defense = jsonObject.get("baseStatDefense") as Int
-        val maxHP = jsonObject.get("baseStateMaxHp") as Int
-        val specialAttack = jsonObject.get("baseStatSpecialAttack") as Int
-        val specialDefence = jsonObject.get("baseStatSpecialDefense") as Int
-        val speed = jsonObject.get("baseStatSpeed") as Int
+        val experience = Math.pow((jsonObject.get("baseExperienceReward") as Int).toDouble(),3.0).toInt()
+        val maxHP = (jsonObject.get("baseStateMaxHp") as Int) * (50 + level) / 50
+        val currentHP = (jsonObject.get("baseStateMaxHp") as Int) * (50 + level) / 50
+        val attack = (jsonObject.get("baseStateAttack") as Int) * (50 + level) / 50
+        val defense = (jsonObject.get("baseStatDefense") as Int) * (50 + level) / 50
+        val specialAttack = (jsonObject.get("baseStatSpecialAttack") as Int) * (50 + level) / 50
+        val specialDefence = (jsonObject.get("baseStatSpecialDefense") as Int) * (50 + level) / 50
+        val speed = (jsonObject.get("baseStatSpeed") as Int) * (50 + level) / 50
         val pokemonNumber = jsonObject.get("pokemonNumber") as Int
-        val currentHP = jsonObject.get("baseStateMaxHp") as Int
-
         val types = jsonObject.getJSONArray("types") as JSONArray
-        val moves = jsonObject.getJSONArray("moves") as JSONArray
-
-//        for(i in 0 until moves.length()){
-//            val move = moves.getJSONObject(i).get("move")
-//        }
+        val moves = getMoves(jsonObject.getJSONArray("moves") as JSONArray, level)
 
         // create the pokemon
         newPokemon = Pokemon(
-            species,
-            name,
-            level,
-            experience,
-            types,
-            maxHP,
-            currentHP,
-            attack,
-            defense,
-            specialAttack,
-            specialDefence,
-            speed,
-            pokemonNumber,
-            moves
+            species, species, level, experience, types, maxHP, currentHP, attack,
+            defense, specialAttack, specialDefence, speed, pokemonNumber, moves
         )
-//        println("--------------------------"+newPokemon)
+        println("------------POKEMON--------------$newPokemon")
     }
 
-    //not sure it should should return the level or set the level and return nothing?
-    private fun updateLevel(experience: Int): Int {
-        return Math.floor(experience.toDouble().pow(1 / 3.toDouble())).toInt()
+
+    //Choose 4 unique moves from the pokemon’s move list.
+    // You should only choose moves whose required level is less than or equal to the pokemon’s level.
+    // If there are less than 4 unique moves meeting this criteria, those are the only moves the pokemon will know.
+    // For each move, set it’s data as specified, unchanged from the underlying json file.
+    private fun getMoves(moves: JSONArray, pkLevel: Int): ArrayList<Moves> {
+        val newPokemonMovesArray = ArrayList<Moves>()
+        var moveCount = 0
+
+        for (i in 0 until moves.length()) {
+            val level = moves.getJSONObject(i).get("level_learned_at") as Int
+            if (moveCount < 5) {
+                if (level <= pkLevel) {
+                    val move = moves.getJSONObject(i).get("move")
+                    readFile(move as String, "move")
+                    val jsonObject = outputJsonMoves as JSONObject
+
+                    val accuracy = jsonObject.get("accuracy") as Int
+                    val power = jsonObject.get("power") as Int
+                    val damageClass = jsonObject.get("damageClass") as String
+                    val type = jsonObject.get("type") as String
+                    val target = jsonObject.get("target") as String
+                    val ailmentChance = jsonObject.get("ailmentChance") as Int
+                    val category = jsonObject.get("category") as String
+                    val heal = jsonObject.get("heal") as Int
+                    val maxPP = jsonObject.get("maxPP") as Int
+                    val name = jsonObject.get("name") as String
+
+                    newPokemonMovesArray.add(
+                        Moves(
+                            accuracy, ailmentChance, category, damageClass,
+                            heal, maxPP, name, power, type, target
+                        )
+                    )
+                    moveCount++
+                }
+            }
+        }
+        println("--------LIST OF MOVES---------$newPokemonMovesArray")
+        return newPokemonMovesArray
     }
+
+
+    //not sure it should should return the level or set the level and return nothing?
+//    private fun updateLevel(experience: Int): Int {
+//        return Math.floor(experience.toDouble().pow(1 / 3.toDouble())).toInt()
+//    }
 }

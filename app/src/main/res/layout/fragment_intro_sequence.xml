@@ -61,11 +61,11 @@
                     android:src="@drawable/balbasaur"/>
 
                 <TextView
-                    android:text="@string/balbsaur_name"
-                    android:textAlignment="center"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/balbasaur"/>
+                    android:layout_below="@+id/balbasaur"
+                    android:text="@string/balbsaur_name"
+                    android:textAlignment="center" />
             </RelativeLayout>
 
 

@@ -16,5 +16,6 @@ data class Pokemon(
     val specialDefense : Int,
     val speed : Int,
     val pokemonNumber : Int,
-    val moves : JSONArray,
+    //val moves : JSONArray,
+    val moves : ArrayList<Moves>,
 )
