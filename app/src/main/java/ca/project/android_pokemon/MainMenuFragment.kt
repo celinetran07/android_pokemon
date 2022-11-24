@@ -1,12 +1,17 @@
 package ca.project.android_pokemon
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -14,7 +19,7 @@ import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 class MainMenuFragment : Fragment() {
 
     private var _binding: FragmentMainMenuBinding? = null
-
+    private var gson  = Gson()
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
@@ -31,6 +36,8 @@ class MainMenuFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val jsonData = arguments?.getString("defaultPokemon")
+
 
         binding.btnWildPokemonBattle.setOnClickListener {
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
@@ -41,7 +48,10 @@ class MainMenuFragment : Fragment() {
         }
 
         binding.btnPokeCenter.setOnClickListener {
-            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+            val bundle = Bundle()
+//            println("???????????????????????????????????"+defaultPoke)
+            bundle.putString("defaultPokemon", jsonData)
+            view.findNavController().navigate(R.id.PokeCenterFragment, bundle)
         }
 
         binding.btnPokeMart.setOnClickListener {
@@ -49,7 +59,10 @@ class MainMenuFragment : Fragment() {
         }
 
         binding.btnChangeTeams.setOnClickListener {
-            findNavController().navigate(R.id.ChangeTeamsFragment)
+            val bundle = Bundle()
+//            println("???????????????????????????????????"+defaultPoke)
+            bundle.putString("defaultPokemon", jsonData)
+            view.findNavController().navigate(R.id.ChangeTeamsFragment, bundle)
         }
 
         binding.btnSave.setOnClickListener {

@@ -1,13 +1,17 @@
 package ca.project.android_pokemon
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.setFragmentResult
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow
@@ -21,6 +25,7 @@ class IntroSequence : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var outputJsonString = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
+    private var gson  = Gson()
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -37,12 +42,14 @@ class IntroSequence : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-//        binding
-        binding.buttonSecond.setOnClickListener {
-            findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu)
 
-            //EXAMPLE CREATING NEW POKEMON
-            createPokemon("Bob", 5, "bulbasaur")
+        binding.buttonSecond.setOnClickListener {
+            val bundle = Bundle()
+            createPokemon("Hahahhhahhahha", 5, "bulbasaur")
+            var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type )
+            bundle.putString("defaultPokemon", pokemon)
+            println("--------------------------"+pokemon)
+            view.findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu, bundle)
         }
     }
 
@@ -94,7 +101,6 @@ class IntroSequence : Fragment() {
             pokemonNumber,
             moves
         )
-//        println("--------------------------"+newPokemon)
     }
 
     //not sure it should should return the level or set the level and return nothing?
