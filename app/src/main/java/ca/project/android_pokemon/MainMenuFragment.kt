@@ -68,6 +68,7 @@ class MainMenuFragment : Fragment(){
             val bundle = Bundle()
             println("jsonsdata in the curret for poke"+jsonData)
             // get the state of pokemon team
+            bundle.putString("defaultPokemon", jsonData)
             bundle.putString("listPokes", listPokeInTeam)
             view.findNavController().navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
         }
