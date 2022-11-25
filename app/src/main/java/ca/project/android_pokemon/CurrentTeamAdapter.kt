@@ -12,6 +12,9 @@ import ca.project.android_pokemon.data.Pokemon
 
 
 class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapter<CurrentTeamAdapter.ViewHolder> (){
+    companion object {
+        private var newTeam: ArrayList<Pokemon> = ArrayList()
+    }
     class ViewHolder(v: View):RecyclerView.ViewHolder(v){
         val onePokemon = v.findViewById<ConstraintLayout>(R.id.one_pokemon)
     }
@@ -22,9 +25,6 @@ class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adap
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        if(itemCount == 0){
-            holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = "You don't have pokemon in your team!"
-        }
         var pokemon = list_pokemons[position]
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species}    Level: ${pokemon.level}\n" +
@@ -32,10 +32,17 @@ class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adap
                 "Max HP: ${pokemon.maxHP}"
         holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
         holder.onePokemon.findViewById<Button>(R.id.replace_pokemon).setOnClickListener{
+
                 list_pokemons.removeAt(position)
                 this.notifyDataSetChanged()
+                if(list_pokemons.size == 0){
+                    holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = "You don't have pokemon in your team!"
+                }
         }
     }
 
-    override fun getItemCount(): Int = list_pokemons.size;
+    override fun getItemCount(): Int = list_pokemons.size
+    fun getCurrentTeam(): ArrayList<Pokemon> {
+        return list_pokemons
+    }
 }

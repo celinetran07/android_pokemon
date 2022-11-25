@@ -23,13 +23,17 @@ class PokeCenter : Fragment() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var newPokemon: Pokemon
     private var gson = Gson()
-
+    private lateinit var adapter:PokeCenterAdapter
+    private var addPokes: ArrayList<Pokemon> = ArrayList()
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
     private lateinit var defaultPokemon: Pokemon
     private lateinit var listCurrentPokemon: ArrayList<Pokemon>
 
+    companion object{
+        private var jsonData:String? = null
+    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -41,17 +45,25 @@ class PokeCenter : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         listCurrentPokemon = ArrayList<Pokemon>()
-        val jsonData = arguments?.getString("defaultPokemon")
+        jsonData = arguments?.getString("defaultPokemon")
         if(jsonData != null){
             var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
             listCurrentPokemon.add(defaultPoke as Pokemon)
         }
         recyclerView = binding.pokeCenterRecly
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        recyclerView.adapter = PokeCenterAdapter(listCurrentPokemon)
+        adapter = PokeCenterAdapter(listCurrentPokemon)
+        recyclerView.adapter = adapter
         binding.addPokemon.setOnClickListener {
-            findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu)
+            addPokes = adapter.addToTeam()
+            var bundle = Bundle()
+            var pokemons = gson.toJson(addPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+
+            println("inside poke center"+pokemons)
+            bundle.putString("PokemonTeams", pokemons)
+            findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
         }
     }
 

@@ -20,19 +20,27 @@ import com.google.gson.reflect.TypeToken
 const val DefaultPokemon = "defaultPokemon"
 class MainMenuFragment : Fragment(){
 
+    companion object{
+        private var flag:Int = 0;
+        private var tempDefaultPoke:String? = null
+    }
     private var _binding: FragmentMainMenuBinding? = null
     private var jsonData: String? = null
+    private var pokeTeam:String? = null
+    private var listPokeInTeam:String? = null
+
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // get the previous state of app
-        if (savedInstanceState != null) {
-            jsonData = savedInstanceState?.getString(DefaultPokemon)
-        }
         jsonData = arguments?.getString("defaultPokemon")
-        println(jsonData+"================================")
+        if(flag>0){
+            listPokeInTeam = arguments?.getString("listPokes")
+//            jsonData = listPokeInTeam
+            println("list poke in  main"+listPokeInTeam)
+        }
     }
 
     override fun onCreateView(
@@ -58,8 +66,10 @@ class MainMenuFragment : Fragment(){
 
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
-            bundle.putString("defaultPokemon", jsonData)
-            view.findNavController().navigate(R.id.PokeCenterFragment, bundle)
+            println("jsonsdata in the curret for poke"+jsonData)
+            // get the state of pokemon team
+            bundle.putString("listPokes", listPokeInTeam)
+            view.findNavController().navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
         }
 
         binding.btnPokeMart.setOnClickListener {
@@ -68,19 +78,17 @@ class MainMenuFragment : Fragment(){
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
+            if(flag>0){
+                bundle.putString("listPokes", listPokeInTeam)
+            }
             bundle.putString("defaultPokemon", jsonData)
-            println(jsonData)
-            view.findNavController().navigate(R.id.ChangeTeamsFragment, bundle)
+            view.findNavController().navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
+            flag = 1
         }
 
         binding.btnSave.setOnClickListener {
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putString(DefaultPokemon, jsonData)
     }
     override fun onDestroyView() {
         super.onDestroyView()
