@@ -37,5 +37,11 @@
     <string name="team_list">"Pokemon in current team: "</string>
     <string name="pokemon_name">balbasaur</string>
     <string name="replace">replace</string>
+    <string name="player">player</string>
+    <string name="opponent">opponent</string>
+    <string name="fight">FIGHT</string>
+    <string name="item">ITEM</string>
+    <string name="run">RUN</string>
+    <string name="pkmn">PKMN</string>
 
 </resources>

@@ -36,6 +36,9 @@
 <!--        <action-->
 <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
 <!--            app:destination="" />-->
+        <action
+            android:id="@+id/action_MainMenuFragment_to_battleFragment"
+            app:destination="@id/battleFragment" />
     </fragment>
 
     <fragment
@@ -47,5 +50,19 @@
     <!--        <action-->
     <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
     <!--            app:destination="@id/SecondFragment" />-->
+    </fragment>
+    <fragment
+        android:id="@+id/battleFragment"
+        android:name="ca.project.android_pokemon.BattleFragment"
+        android:label="Pokemon Battle"
+        tools:layout="@layout/fragment_battle" />
+    <fragment
+        android:id="@+id/battleStatusFragment"
+        android:name="ca.project.android_pokemon.BattleStatusFragment"
+        android:label="fragment_battle_status"
+        tools:layout="@layout/fragment_battle_status" >
+        <action
+            android:id="@+id/action_battleStatusFragment_to_battleFragment"
+            app:destination="@id/battleFragment" />
     </fragment>
 </navigation>

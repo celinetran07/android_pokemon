@@ -73,7 +73,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="75dp"
                     android:button="@drawable/squirtle"
-                    android:text="@string/squirtle_name"></RadioButton>
+                    android:text="@string/squirtle_name">
+
+                </RadioButton>
             </RadioGroup>
 
     <TextView
