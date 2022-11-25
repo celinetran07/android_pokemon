@@ -9,11 +9,14 @@ import androidx.navigation.fragment.findNavController
 
 
 class BattleFragment : Fragment() {
-
+    val statusFragment = BattleStatusFragment()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val statusFragment : BattleStatusFragment
 
+        //add BattleStatusFragment in current fragment's FragmentLayout
+        val ft = childFragmentManager.beginTransaction()
+        ft.replace(R.id.stateFly, statusFragment)
+        ft.commit()
     }
 
     override fun onCreateView(
