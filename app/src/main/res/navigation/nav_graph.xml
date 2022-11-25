@@ -33,23 +33,31 @@
         android:label="@string/main_menu_fragment_label"
         tools:layout="@layout/fragment_main_menu">
 
-<!--        <action-->
-<!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
-<!--            app:destination="" />-->
-        <action
-            android:id="@+id/action_MainMenuFragment_to_battleFragment"
-            app:destination="@id/battleFragment" />
+        <argument
+            android:name="defaultPokemon"
+            app:argType="string" />
     </fragment>
 
     <fragment
         android:id="@+id/ChangeTeamsFragment"
-        android:name="ca.project.android_pokemon.Change_team"
+        android:name="ca.project.android_pokemon.ChangeTeam"
         android:label="@string/main_menu_fragment_label"
         tools:layout="@layout/fragment_change_team">
 
-    <!--        <action-->
-    <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
-    <!--            app:destination="@id/SecondFragment" />-->
+            <action
+                android:id="@+id/action_CurrentTeam_to_MainMenu"
+                app:destination="@id/MainMenuFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/PokeCenterFragment"
+        android:name="ca.project.android_pokemon.PokeCenter"
+        android:label="@string/pokemon_center_fragment_label"
+        tools:layout="@layout/fragment_change_team">
+
+        <action
+            android:id="@+id/action_CurrentTeam_to_MainMenu"
+            app:destination="@id/MainMenuFragment" />
     </fragment>
     <fragment
         android:id="@+id/battleFragment"

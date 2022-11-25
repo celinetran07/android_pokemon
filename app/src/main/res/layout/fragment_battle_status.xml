@@ -24,7 +24,7 @@
         android:id="@+id/pokeStatusBtn"
         android:layout_width="100dp"
         android:layout_height="60dp"
-        android:text="@string/pkmn"
+        android:text="@string/pukm"
         android:textColor="@color/black"
         android:backgroundTint="@color/white"
         app:layout_constraintTop_toTopOf="parent"
