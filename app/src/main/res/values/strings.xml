@@ -30,7 +30,6 @@
     <string name="change_teams">Change Teams</string>
     <string name="save">Save</string>
 
-
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="intro_sequence_label">Intro Sequence</string>
@@ -45,5 +44,7 @@
     <string name="pukm">PUKM</string>
     <string name="item">ITEM</string>
     <string name="run">RUN</string>
+    <string name="player">Player</string>
+    <string name="opponent">OPPONENT</string>
 
 </resources>
