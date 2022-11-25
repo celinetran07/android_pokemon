@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@id/one_pokemon"
@@ -8,12 +8,12 @@
 
     <TextView
         android:id="@+id/one_pokemon_text_view"
-        android:layout_width="250dp"
+        android:layout_width="match_parent"
         android:layout_height="100dp"
         android:layout_margin="5dp"
-        android:background="@color/material_dynamic_neutral_variant95"
         android:drawableLeft="@drawable/bulbasaur"
-        android:gravity="center"
+        android:gravity="left"
+        android:textSize="10dp"
         android:text="@string/pokemon_name"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
@@ -26,7 +26,8 @@
         android:text="@string/replace"
         android:layout_marginLeft="10dp"
         android:textSize="12sp"
-        app:layout_constraintStart_toEndOf="@+id/pokemon"
-        app:layout_constraintTop_toTopOf="@+id/pokemon"
-        app:layout_constraintBottom_toBottomOf="@+id/pokemon"/>
+        app:layout_constraintTop_toBottomOf="@+id/one_pokemon_text_view"
+        app:layout_constraintStart_toStartOf="@+id/one_pokemon_text_view"
+        app:layout_constraintEnd_toEndOf="@+id/one_pokemon_text_view"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
+

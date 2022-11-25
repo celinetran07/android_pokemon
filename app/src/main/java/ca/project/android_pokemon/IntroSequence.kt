@@ -2,14 +2,18 @@ package ca.project.android_pokemon
 
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.setFragmentResult
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.data.Moves
 import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow
@@ -17,7 +21,6 @@ import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.Poke
 import ca.project.android_pokemon.data.parsePokemonData
-import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -35,6 +38,7 @@ class IntroSequence : Fragment() {
     private var outputJsonPokemon = JSONObject.NULL
     private var outputJsonMoves = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
+    private var gson  = Gson()
 
 
     // This property is only valid between onCreateView and
@@ -52,11 +56,12 @@ class IntroSequence : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-//        binding
         binding.buttonSecond.setOnClickListener {
+            val bundle = Bundle()
             createFirstPKM()
-            findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu)
-
+            var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type )
+            bundle.putString("defaultPokemon", pokemon)
+            view.findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu, bundle)
         }
 
     }
@@ -67,7 +72,7 @@ class IntroSequence : Fragment() {
         when (binding.pokemonRg.checkedRadioButtonId){
             R.id.bulbasaur_btn-> species = "charmander"
             R.id.charmander_btn -> species = "bulbasaur"
-            R.id.squirtle_btn -> species = "squirtle"
+            R.id.squirtle_btn -> species = "torrent"
         }
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species,name)
