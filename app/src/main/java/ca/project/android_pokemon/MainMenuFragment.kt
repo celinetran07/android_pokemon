@@ -79,10 +79,10 @@ class MainMenuFragment : Fragment(){
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
+            bundle.putString("defaultPokemon", jsonData)
             if(flag>0){
                 bundle.putString("listPokes", listPokeInTeam)
             }
-            bundle.putString("defaultPokemon", jsonData)
             view.findNavController().navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
             flag = 1
         }

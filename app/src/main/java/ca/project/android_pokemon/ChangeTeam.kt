@@ -33,6 +33,9 @@ class ChangeTeam : Fragment() {
     private var listCurrentPokemon: ArrayList<Pokemon> = arrayListOf<Pokemon>()
     private var jsonData:String? = null
 
+    companion object{
+        private var flag:Int = 0
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -51,12 +54,16 @@ class ChangeTeam : Fragment() {
         var listPokeInTeam = arguments?.getString("listPokes")
 
         // added default poke to the main team
-        if(jsonData != null){
-            var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
-            listCurrentPokemon.add(defaultPoke as Pokemon)
-        } else{
+        if(flag == 0){
+            if(jsonData != null){
+                var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
+                listCurrentPokemon.add(defaultPoke as Pokemon)
+            }
+        }else{
             var listPokesInCurrentTeam = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            listCurrentPokemon.addAll(listPokesInCurrentTeam)
+            if(listPokesInCurrentTeam !=null){
+                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+            }
         }
 
         // show list of pokemon in current team to player
@@ -73,6 +80,7 @@ class ChangeTeam : Fragment() {
             bundle.putString("listPokes", pokemons)
             println("listpoks in current"+pokemons)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
+            flag = 1
         }
     }
 
