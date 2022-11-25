@@ -71,6 +71,7 @@ class IntroSequence : Fragment() {
         }
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species,name)
+//shirley-----------------------------call fetch data-------------------------------
         handleThreading(species)
         Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
 
