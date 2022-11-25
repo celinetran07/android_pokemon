@@ -1,37 +1,33 @@
 package ca.project.android_pokemon
 
-import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.Pokemon
 
 
 class PokeCenterAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapter<PokeCenterAdapter.ViewHolder> (){
     class ViewHolder(v: View):RecyclerView.ViewHolder(v){
-        val onePokemon = v.findViewById<ScrollView>(R.id.one_pokemon)
+        val pokeCenter = v.findViewById<ScrollView>(R.id.poke_center)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.pokemon_items,parent, false)
+        val v = LayoutInflater.from(parent.context).inflate(R.layout.poke_center_items,parent, false)
         return ViewHolder(v)
     }
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         var pokemon = list_pokemons[position]
-        holder.onePokemon.findViewById<Button>(R.id.replace_pokemon).text = "add pokemon"
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
                 "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
                 "Max HP: ${pokemon.maxHP}"
-        holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
+        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
     }
 
     override fun getItemCount(): Int = list_pokemons.size;

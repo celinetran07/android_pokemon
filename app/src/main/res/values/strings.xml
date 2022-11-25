@@ -15,10 +15,12 @@
     <string name="userName">enter user name</string>
     <string name="userID">User ID: </string>
     <string name="defaultPokemon">Select your first Pokemon: </string>
-    <string name="balbsaur_name">Balbsaur</string>
+    <string name="balbsaur_name">Bulbasaur</string>
     <string name="squirtle_name">Squirtle</string>
     <string name="charmander_name">Charmander</string>
-    <string name="confrim">Confirm</string>
+    <string name="pk_name">Pokemon Name:</string>
+    <string name="confirm">Confirm</string>
+    <string name="createdMsg">Pokemon Created!</string>
 
     <!--  for   Main menu string here -->
     <string name="wild_pokemon_battle">Wild Pokemon Battle</string>
@@ -36,7 +38,8 @@
     <string name="pokemon_name">balbasaur</string>
     <string name="replace">Move</string>
     <string name="pokemon_center_fragment_label">Pokemon center</string>
-    <string name="add_current_pokemon">add pokemon</string>
+    <string name="add_current_pokemon">GO back</string>
     <string name="poke_center_text_view">"Pokemon center: "</string>
+    <string name="move_pokemon">move</string>
 
 </resources>

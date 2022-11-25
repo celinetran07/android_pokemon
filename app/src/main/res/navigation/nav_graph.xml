@@ -44,9 +44,9 @@
         android:label="@string/main_menu_fragment_label"
         tools:layout="@layout/fragment_change_team">
 
-    <!--        <action-->
-    <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
-    <!--            app:destination="@id/SecondFragment" />-->
+            <action
+                android:id="@+id/action_CurrentTeam_to_MainMenu"
+                app:destination="@id/MainMenuFragment" />
     </fragment>
 
     <fragment
@@ -55,8 +55,8 @@
         android:label="@string/pokemon_center_fragment_label"
         tools:layout="@layout/fragment_change_team">
 
-        <!--        <action-->
-        <!--            android:id="@+id/action_FirstFragment_to_SecondFragment"-->
-        <!--            app:destination="@id/SecondFragment" />-->
+        <action
+            android:id="@+id/action_CurrentTeam_to_MainMenu"
+            app:destination="@id/MainMenuFragment" />
     </fragment>
 </navigation>
