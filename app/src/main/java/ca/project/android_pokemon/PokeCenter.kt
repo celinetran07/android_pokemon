@@ -5,6 +5,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
+import androidx.navigation.Navigation
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -33,6 +36,7 @@ class PokeCenter : Fragment() {
 
     companion object{
         private var jsonData:String? = null
+        private var flag:Int = 0;
     }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -48,6 +52,14 @@ class PokeCenter : Fragment() {
 
         listCurrentPokemon = ArrayList<Pokemon>()
         jsonData = arguments?.getString("defaultPokemon")
+        var listPokeInTeam = arguments?.getString("listPokes")
+        var listPokeInPokeCenter = arguments?.getString("AllPokemon")
+        if(listPokeInPokeCenter != null){
+            var allPokes = gson.fromJson<ArrayList<Pokemon>>(listPokeInPokeCenter, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            if(allPokes !=null){
+                listCurrentPokemon.addAll(allPokes)
+            }
+        }
         if(jsonData != null){
             var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
             listCurrentPokemon.add(defaultPoke as Pokemon)
@@ -59,11 +71,14 @@ class PokeCenter : Fragment() {
         binding.addPokemon.setOnClickListener {
             addPokes = adapter.addToTeam()
             var bundle = Bundle()
-            var pokemons = gson.toJson(addPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            var addPokemon = gson.toJson(addPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            var allPokemon = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            bundle.putString("AddPokemon", addPokemon)
+            bundle.putString("AllPokemon", allPokemon)
 
-            println("inside poke center"+pokemons)
-            bundle.putString("PokemonTeams", pokemons)
-            findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
+            println("poke center "+addPokemon)
+
+           view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
         }
     }
 

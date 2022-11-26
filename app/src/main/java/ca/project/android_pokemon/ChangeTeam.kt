@@ -78,7 +78,6 @@ class ChangeTeam : Fragment() {
             var pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             var bundle = Bundle()
             bundle.putString("listPokes", pokemons)
-            println("listpoks in current"+pokemons)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
             flag = 1
         }

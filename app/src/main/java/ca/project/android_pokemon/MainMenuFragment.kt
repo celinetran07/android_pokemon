@@ -22,12 +22,13 @@ class MainMenuFragment : Fragment(){
 
     companion object{
         private var flag:Int = 0;
-        private var tempDefaultPoke:String? = null
+
     }
     private var _binding: FragmentMainMenuBinding? = null
     private var jsonData: String? = null
-    private var pokeTeam:String? = null
+    private var addPokmonsToTeam:String? = null
     private var listPokeInTeam:String? = null
+    private var listPokeInPokeCenter:String? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -38,8 +39,10 @@ class MainMenuFragment : Fragment(){
         jsonData = arguments?.getString("defaultPokemon")
         if(flag>0){
             listPokeInTeam = arguments?.getString("listPokes")
-//            jsonData = listPokeInTeam
-            println("list poke in  main"+listPokeInTeam)
+            addPokmonsToTeam = arguments?.getString("AddPokemon")
+            listPokeInPokeCenter = arguments?.getString("AllPokemon")
+            println("list poke in  main "+addPokmonsToTeam)
+            println("list poke in  center  "+listPokeInPokeCenter)
         }
     }
 
@@ -65,12 +68,16 @@ class MainMenuFragment : Fragment(){
         }
 
         binding.btnPokeCenter.setOnClickListener {
+            println("flag"+ flag)
             val bundle = Bundle()
-            println("jsonsdata in the curret for poke"+jsonData)
+            println("jsonsdata in the curret for poke"+addPokmonsToTeam)
             // get the state of pokemon team
             bundle.putString("defaultPokemon", jsonData)
             bundle.putString("listPokes", listPokeInTeam)
+            println("inside center btn"+listPokeInPokeCenter)
+            bundle.putString("AllPokemon", listPokeInPokeCenter)
             view.findNavController().navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
+            flag ++
         }
 
         binding.btnPokeMart.setOnClickListener {
@@ -78,18 +85,30 @@ class MainMenuFragment : Fragment(){
         }
 
         binding.btnChangeTeams.setOnClickListener {
+            if(flag>0){
+                listPokeInTeam = arguments?.getString("listPokes")
+                addPokmonsToTeam = arguments?.getString("PokemonTeams")
+                println("list poke in  main "+addPokmonsToTeam)
+            }
+            println("flag"+ flag)
             val bundle = Bundle()
             bundle.putString("defaultPokemon", jsonData)
             if(flag>0){
                 bundle.putString("listPokes", listPokeInTeam)
             }
             view.findNavController().navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
-            flag = 1
+            flag ++
         }
 
         binding.btnSave.setOnClickListener {
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(DefaultPokemon, jsonData)
+
     }
     override fun onDestroyView() {
         super.onDestroyView()

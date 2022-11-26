@@ -24,7 +24,9 @@
 
         <action
             android:id="@+id/action_SecondFragment_to_MainMenu"
-            app:destination="@id/MainMenuFragment" />
+            app:destination="@id/MainMenuFragment"
+            app:popUpTo="@id/ChangeTeamsFragment"
+            app:popUpToInclusive="true"/>
     </fragment>
 
     <fragment
@@ -39,7 +41,8 @@
 
         <action
             android:id="@+id/action_MainMenu_to_PokeCenter"
-            app:destination="@id/PokeCenterFragment" />
+            app:destination="@id/PokeCenterFragment"/>
+
         <action
             android:id="@+id/action_MainMenu_to_CurrentTeam"
             app:destination="@id/ChangeTeamsFragment" />
@@ -60,10 +63,16 @@
         android:id="@+id/PokeCenterFragment"
         android:name="ca.project.android_pokemon.PokeCenter"
         android:label="@string/pokemon_center_fragment_label"
-        tools:layout="@layout/fragment_change_team">
+        tools:layout="@layout/fragment_poke_center">
 
+        <argument
+            android:name="PokemonTeams"
+            app:argType="string" />
         <action
             android:id="@+id/action_PokeCenter_to_MainMenu"
-            app:popUpTo="@id/MainMenuFragment" />
+            app:destination="@id/MainMenuFragment"
+            app:restoreState="true"
+            app:popUpTo="@id/MainMenuFragment"
+            app:popUpToInclusive="true"/>
     </fragment>
 </navigation>
