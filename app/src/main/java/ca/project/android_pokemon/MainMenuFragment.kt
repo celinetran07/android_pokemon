@@ -54,7 +54,7 @@ class MainMenuFragment : Fragment(){
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         listPokeInTeam = arguments?.getString("listPokes")
-        if(listPokeInTeam != null){
+        if(flag > 0){
             binding.btnPokeCenter.visibility = View.VISIBLE
         }
 
@@ -83,6 +83,7 @@ class MainMenuFragment : Fragment(){
             bundle.putString("defaultPokemon", jsonData)
             bundle.putString("listPokes", listPokeInTeam)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
+            flag ++
         }
 
         binding.btnSave.setOnClickListener {

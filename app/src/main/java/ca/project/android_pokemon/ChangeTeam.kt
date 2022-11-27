@@ -22,7 +22,6 @@ class ChangeTeam : Fragment() {
 
     private var _binding: FragmentChangeTeamBinding? = null
     private lateinit var recyclerView: RecyclerView
-    private lateinit var newPokemon: Pokemon
     private var gson = Gson()
     private lateinit var adapter:CurrentTeamAdapter
 

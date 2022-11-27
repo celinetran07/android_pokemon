@@ -61,19 +61,28 @@ class PokeCenter : Fragment() {
 
         // when click button reset HP of Pokemon
         binding.resetHp.setOnClickListener {
-            for (pokemon in listCurrentPokemon){
-                pokemon.currentHP = pokemon.maxHP
-            }
-            adapter.notifyDataSetChanged()
-            recyclerView.adapter = adapter
-
-            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            bundle.putString("listPokes", pokemons)
-            Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
+           if(listCurrentPokemon.size == 0){
+               Toast.makeText(this.context, R.string.noPokemon, Toast.LENGTH_SHORT).show()
+           }else{
+               resetPokeHp()
+           }
         }
+
         binding.goBackToMain.setOnClickListener {
             view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
         }
+    }
+
+    fun resetPokeHp(){
+        for (pokemon in listCurrentPokemon){
+            pokemon.currentHP = pokemon.maxHP
+        }
+        adapter.notifyDataSetChanged()
+        recyclerView.adapter = adapter
+
+        var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+        bundle.putString("listPokes", pokemons)
+        Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
     }
 
     override fun onDestroyView() {

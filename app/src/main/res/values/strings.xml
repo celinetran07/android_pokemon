@@ -43,5 +43,6 @@
     <string name="move_pokemon">move</string>
     <string name="resetHP">Reset HP</string>
     <string name="go_back">Go Back</string>
+    <string name="noPokemon">No Pokemon in current team, you may need add them</string>
 
 </resources>
