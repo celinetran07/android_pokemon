@@ -24,9 +24,19 @@ class BattleStatusFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.findViewById<Button>(R.id.fightBtn).setOnClickListener{
+
+        }
+        view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener{
+
+        }
+        view.findViewById<Button>(R.id.itemBtn).setOnClickListener{
+
+        }
         view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener{
             findNavController().navigate(R.id.MainMenuFragment)
         }
+
     }
 
 
