@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.data.Pokemon
@@ -37,13 +38,9 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
-        if(flag>0){
-            listPokeInTeam = arguments?.getString("listPokes")
-            addPokmonsToTeam = arguments?.getString("AddPokemon")
-            listPokeInPokeCenter = arguments?.getString("AllPokemon")
-            println("list poke in  main "+addPokmonsToTeam)
-            println("list poke in  center  "+listPokeInPokeCenter)
-        }
+        listPokeInTeam = arguments?.getString("listPokes")
+
+
     }
 
     override fun onCreateView(
@@ -68,15 +65,10 @@ class MainMenuFragment : Fragment(){
         }
 
         binding.btnPokeCenter.setOnClickListener {
-            println("flag"+ flag)
             val bundle = Bundle()
-            println("jsonsdata in the curret for poke"+addPokmonsToTeam)
-            // get the state of pokemon team
-            bundle.putString("defaultPokemon", jsonData)
             bundle.putString("listPokes", listPokeInTeam)
-            println("inside center btn"+listPokeInPokeCenter)
-            bundle.putString("AllPokemon", listPokeInPokeCenter)
-            view.findNavController().navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
+            println(listPokeInTeam)
+            Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
             flag ++
         }
 
@@ -85,19 +77,10 @@ class MainMenuFragment : Fragment(){
         }
 
         binding.btnChangeTeams.setOnClickListener {
-            if(flag>0){
-                listPokeInTeam = arguments?.getString("listPokes")
-                addPokmonsToTeam = arguments?.getString("PokemonTeams")
-                println("list poke in  main "+addPokmonsToTeam)
-            }
-            println("flag"+ flag)
             val bundle = Bundle()
             bundle.putString("defaultPokemon", jsonData)
-            if(flag>0){
-                bundle.putString("listPokes", listPokeInTeam)
-            }
-            view.findNavController().navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
-            flag ++
+            bundle.putString("listPokes", listPokeInTeam)
+            Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
         }
 
         binding.btnSave.setOnClickListener {

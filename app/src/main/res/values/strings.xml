@@ -41,5 +41,6 @@
     <string name="add_current_pokemon">GO Main Menu</string>
     <string name="poke_center_text_view">"Pokemon center: "</string>
     <string name="move_pokemon">move</string>
+    <string name="resetHP">Reset HP</string>
 
 </resources>

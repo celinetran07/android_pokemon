@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
@@ -24,14 +25,9 @@ class PokeCenter : Fragment() {
 
     private var _binding: FragmentPokeCenterBinding? = null
     private lateinit var recyclerView: RecyclerView
-    private lateinit var newPokemon: Pokemon
     private var gson = Gson()
     private lateinit var adapter:PokeCenterAdapter
-    private var addPokes: ArrayList<Pokemon> = ArrayList()
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
-    private lateinit var defaultPokemon: Pokemon
     private lateinit var listCurrentPokemon: ArrayList<Pokemon>
 
     companion object{
@@ -51,34 +47,28 @@ class PokeCenter : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         listCurrentPokemon = ArrayList<Pokemon>()
-        jsonData = arguments?.getString("defaultPokemon")
         var listPokeInTeam = arguments?.getString("listPokes")
-        var listPokeInPokeCenter = arguments?.getString("AllPokemon")
-        if(listPokeInPokeCenter != null){
-            var allPokes = gson.fromJson<ArrayList<Pokemon>>(listPokeInPokeCenter, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+        if(listPokeInTeam != null){
+            var allPokes = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             if(allPokes !=null){
                 listCurrentPokemon.addAll(allPokes)
             }
         }
-        if(jsonData != null){
-            var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
-            listCurrentPokemon.add(defaultPoke as Pokemon)
-        }
+
         recyclerView = binding.pokeCenterRecly
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         adapter = PokeCenterAdapter(listCurrentPokemon)
         recyclerView.adapter = adapter
-        binding.addPokemon.setOnClickListener {
-            addPokes = adapter.addToTeam()
+
+        // when click button reset HP of Pokemon
+        binding.resetHp.setOnClickListener {
+            listCurrentPokemon = adapter.resetHP()
+            adapter.notifyDataSetChanged()
             var bundle = Bundle()
-            var addPokemon = gson.toJson(addPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            var allPokemon = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            bundle.putString("AddPokemon", addPokemon)
-            bundle.putString("AllPokemon", allPokemon)
-
-            println("poke center "+addPokemon)
-
-           view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
+            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            bundle.putString("listPokes", pokemons)
+            Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
+            view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
         }
     }
 
@@ -86,23 +76,4 @@ class PokeCenter : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-//    companion object {
-//        /**
-//         * Use this factory method to create a new instance of
-//         * this fragment using the provided parameters.
-//         *
-//         * @param param1 Parameter 1.
-//         * @param param2 Parameter 2.
-//         * @return A new instance of fragment PokeCenter.
-//         */
-//        // TODO: Rename and change types and number of parameters
-//        @JvmStatic
-//        fun newInstance(param1: String, param2: String) =
-//            PokeCenter().apply {
-//                arguments = Bundle().apply {
-//                    putString(ARG_PARAM1, param1)
-//                    putString(ARG_PARAM2, param2)
-//                }
-//            }
-//    }
 }

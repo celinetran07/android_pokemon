@@ -29,36 +29,19 @@ class PokeCenterAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapt
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        var pokemon = list_pokemons[position]
+        val pokemon = list_pokemons[position]
+        this.notifyDataSetChanged()
+        pokemon.currentHP = pokemon.maxHP
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
                 "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
-                "Max HP: ${pokemon.maxHP}"
+                "Current HP: ${pokemon.currentHP}"
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
-        var theme = holder.pokeCenter.resources.newTheme()
-        var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
-        var oldcolor = holder.pokeCenter.resources.getColor(R.color.white, theme)
-        var black = holder.pokeCenter.resources.getColor(R.color.black, theme)
-
-        holder.pokeCenter.setOnClickListener{
-            if(flag%2 == 0){
-                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(color)
-                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(oldcolor)
-                newTeam.add(pokemon)
-                flag = 1
-            } else {
-                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(oldcolor)
-                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(black)
-                newTeam.remove(pokemon)
-                flag = 0
-            }
-        }
-
     }
 
     override fun getItemCount(): Int = list_pokemons.size
 
-    fun addToTeam(): ArrayList<Pokemon> {
-        return newTeam
+    fun resetHP(): ArrayList<Pokemon> {
+        return list_pokemons
     }
 }

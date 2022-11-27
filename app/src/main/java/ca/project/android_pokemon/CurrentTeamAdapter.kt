@@ -39,6 +39,23 @@ class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adap
                     holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = "You don't have pokemon in your team!"
                 }
         }
+//        var theme = holder.pokeCenter.resources.newTheme()
+//        var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
+//        var oldcolor = holder.pokeCenter.resources.getColor(R.color.white, theme)
+//        var black = holder.pokeCenter.resources.getColor(R.color.black, theme)
+//        holder.pokeCenter.setOnClickListener{
+//            if(PokeCenterAdapter.flag %2 == 0){
+//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(color)
+//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(oldcolor)
+//                PokeCenterAdapter.newTeam.add(pokemon)
+//                PokeCenterAdapter.flag = 1
+//            } else {
+//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(oldcolor)
+//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(black)
+//                PokeCenterAdapter.newTeam.remove(pokemon)
+//                PokeCenterAdapter.flag = 0
+//            }
+//        }
     }
 
     override fun getItemCount(): Int = list_pokemons.size

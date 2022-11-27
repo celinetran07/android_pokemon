@@ -54,12 +54,13 @@ class ChangeTeam : Fragment() {
         var listPokeInTeam = arguments?.getString("listPokes")
 
         // added default poke to the main team
-        if(flag == 0){
-            if(jsonData != null){
-                var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
-                listCurrentPokemon.add(defaultPoke as Pokemon)
-            }
-        }else{
+        if(jsonData != null) {
+            var defaultPoke =
+                gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type)
+            listCurrentPokemon.add(defaultPoke as Pokemon)
+        }
+
+        if(listPokeInTeam != null){
             var listPokesInCurrentTeam = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             if(listPokesInCurrentTeam !=null){
                 listCurrentPokemon.addAll(listPokesInCurrentTeam)
