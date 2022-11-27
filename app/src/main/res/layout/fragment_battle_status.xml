@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+   xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".BattleStatusFragment">
+
+    <Button
+        android:id="@+id/fightBtn"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="30dp"
+        android:text="@string/fight"
+        app:icon="@drawable/play"
+        app:iconGravity="textStart"
+        app:iconTint="@color/black"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/pokeStatusBtn"
+        android:layout_width="100dp"
+        android:layout_height="60dp"
+        android:text="@string/pukm"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/fightBtn"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <Button
+        android:id="@+id/itemStatusBtn"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="30dp"
+        android:text="@string/item"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/fightBtn" />
+
+    <Button
+        android:id="@+id/runStatusBtn"
+        android:layout_width="100dp"
+        android:layout_height="60dp"
+        android:text="@string/run"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/white"
+      app:layout_constraintStart_toEndOf="@id/itemStatusBtn"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/pokeStatusBtn"
+
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>

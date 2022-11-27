@@ -36,6 +36,9 @@
         <argument
             android:name="defaultPokemon"
             app:argType="string" />
+        <action
+            android:id="@+id/action_MainMenuFragment_to_battleFragment"
+            app:destination="@id/battleFragment" />
     </fragment>
 
     <fragment
@@ -58,5 +61,19 @@
         <action
             android:id="@+id/action_CurrentTeam_to_MainMenu"
             app:destination="@id/MainMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/battleFragment"
+        android:name="ca.project.android_pokemon.BattleFragment"
+        android:label="Pokemon Battle"
+        tools:layout="@layout/fragment_battle" />
+    <fragment
+        android:id="@+id/battleStatusFragment"
+        android:name="ca.project.android_pokemon.BattleStatusFragment"
+        android:label="fragment_battle_status"
+        tools:layout="@layout/fragment_battle_status" >
+        <action
+            android:id="@+id/action_battleStatusFragment_to_battleFragment"
+            app:destination="@id/battleFragment" />
     </fragment>
 </navigation>

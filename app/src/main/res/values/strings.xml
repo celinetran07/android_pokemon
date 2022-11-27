@@ -30,7 +30,6 @@
     <string name="change_teams">Change Teams</string>
     <string name="save">Save</string>
 
-
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="intro_sequence_label">Intro Sequence</string>
@@ -41,5 +40,12 @@
     <string name="add_current_pokemon">GO back</string>
     <string name="poke_center_text_view">"Pokemon center: "</string>
     <string name="move_pokemon">move</string>
+    <string name="fight">fight</string>
+    <string name="pukm">PUKM</string>
+    <string name="item">ITEM</string>
+    <string name="run">RUN</string>
+    <string name="player">Player</string>
+    <string name="opponent">OPPONENT</string>
+    <string name="level_hp">level HP</string>
 
 </resources>
