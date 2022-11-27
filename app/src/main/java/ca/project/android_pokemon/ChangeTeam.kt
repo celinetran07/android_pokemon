@@ -74,11 +74,13 @@ class ChangeTeam : Fragment() {
         recyclerView.adapter = adapter
 
         // added current team to UI
-        binding.addPokemon.setOnClickListener {
+        binding.goBackToMain.setOnClickListener {
+            // get pokemon in the current team
             var listPokes = adapter.getCurrentTeam()
             var pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             var bundle = Bundle()
             bundle.putString("listPokes", pokemons)
+            println("list pokes "+ pokemons)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
             flag = 1
         }

@@ -29,11 +29,8 @@ class PokeCenter : Fragment() {
     private lateinit var adapter:PokeCenterAdapter
     private val binding get() = _binding!!
     private lateinit var listCurrentPokemon: ArrayList<Pokemon>
+    private var bundle = Bundle()
 
-    companion object{
-        private var jsonData:String? = null
-        private var flag:Int = 0;
-    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -47,6 +44,7 @@ class PokeCenter : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         listCurrentPokemon = ArrayList<Pokemon>()
+        // get pokemon in the team
         var listPokeInTeam = arguments?.getString("listPokes")
         if(listPokeInTeam != null){
             var allPokes = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
@@ -55,6 +53,7 @@ class PokeCenter : Fragment() {
             }
         }
 
+        // show pokemon to user
         recyclerView = binding.pokeCenterRecly
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         adapter = PokeCenterAdapter(listCurrentPokemon)
@@ -62,12 +61,17 @@ class PokeCenter : Fragment() {
 
         // when click button reset HP of Pokemon
         binding.resetHp.setOnClickListener {
-            listCurrentPokemon = adapter.resetHP()
+            for (pokemon in listCurrentPokemon){
+                pokemon.currentHP = pokemon.maxHP
+            }
             adapter.notifyDataSetChanged()
-            var bundle = Bundle()
+            recyclerView.adapter = adapter
+
             var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             bundle.putString("listPokes", pokemons)
             Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
+        }
+        binding.goBackToMain.setOnClickListener {
             view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
         }
     }

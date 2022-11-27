@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import androidx.transition.Visibility
 import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
@@ -38,9 +39,6 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
-        listPokeInTeam = arguments?.getString("listPokes")
-
-
     }
 
     override fun onCreateView(
@@ -55,6 +53,10 @@ class MainMenuFragment : Fragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        listPokeInTeam = arguments?.getString("listPokes")
+        if(listPokeInTeam != null){
+            binding.btnPokeCenter.visibility = View.VISIBLE
+        }
 
         binding.btnWildPokemonBattle.setOnClickListener {
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)

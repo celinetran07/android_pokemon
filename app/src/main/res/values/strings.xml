@@ -42,5 +42,6 @@
     <string name="poke_center_text_view">"Pokemon center: "</string>
     <string name="move_pokemon">move</string>
     <string name="resetHP">Reset HP</string>
+    <string name="go_back">Go Back</string>
 
 </resources>

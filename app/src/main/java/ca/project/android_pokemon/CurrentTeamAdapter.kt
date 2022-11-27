@@ -29,7 +29,7 @@ class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adap
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species}    Level: ${pokemon.level}\n" +
                 "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
-                "Max HP: ${pokemon.maxHP}"
+                "Current HP: ${pokemon.currentHP}"
         holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
         holder.onePokemon.findViewById<Button>(R.id.replace_pokemon).setOnClickListener{
 

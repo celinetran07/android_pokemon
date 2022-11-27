@@ -13,11 +13,6 @@ import ca.project.android_pokemon.data.Pokemon
 
 
 class PokeCenterAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapter<PokeCenterAdapter.ViewHolder> (){
-    companion object {
-        private var flag: Int = 0
-        private var newTeam: ArrayList<Pokemon> = ArrayList()
-    }
-
     class ViewHolder(v: View):RecyclerView.ViewHolder(v){
         val pokeCenter = v.findViewById<ConstraintLayout>(R.id.poke_center)
     }
@@ -30,8 +25,6 @@ class PokeCenterAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapt
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val pokemon = list_pokemons[position]
-        this.notifyDataSetChanged()
-        pokemon.currentHP = pokemon.maxHP
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
                 "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
@@ -40,8 +33,4 @@ class PokeCenterAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapt
     }
 
     override fun getItemCount(): Int = list_pokemons.size
-
-    fun resetHP(): ArrayList<Pokemon> {
-        return list_pokemons
-    }
 }
