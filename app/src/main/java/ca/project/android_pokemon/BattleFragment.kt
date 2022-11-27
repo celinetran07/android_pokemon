@@ -9,7 +9,7 @@ import androidx.navigation.fragment.findNavController
 
 
 class BattleFragment : Fragment() {
-    val statusFragment = BattleStatusFragment()
+    private val statusFragment = BattleStatusFragment()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

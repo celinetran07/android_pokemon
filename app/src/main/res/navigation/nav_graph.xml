@@ -36,6 +36,9 @@
         <argument
             android:name="defaultPokemon"
             app:argType="string" />
+        <action
+            android:id="@+id/action_MainMenuFragment_to_battleFragment"
+            app:destination="@id/battleFragment" />
     </fragment>
 
     <fragment

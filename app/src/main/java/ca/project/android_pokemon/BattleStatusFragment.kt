@@ -5,9 +5,15 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import androidx.navigation.fragment.findNavController
+//import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
+
 
 class BattleStatusFragment : Fragment() {
-//    private var binding = S
+//    var binding : FragmentBattleStatusBinding =
+//        FragmentBattleStatusBinding.inflate(layoutInflater)
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -18,6 +24,9 @@ class BattleStatusFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener{
+            findNavController().navigate(R.id.MainMenuFragment)
+        }
     }
 
 
