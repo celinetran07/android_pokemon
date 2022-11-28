@@ -7,6 +7,8 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
+import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 
@@ -30,7 +32,11 @@ class ChangeTeam : Fragment() {
     private val binding get() = _binding!!
     private lateinit var defaultPokemon:Pokemon
     private var listCurrentPokemon: ArrayList<Pokemon> = arrayListOf<Pokemon>()
+    private var listPokemon: ArrayList<Pokemon> = arrayListOf<Pokemon>()
     private var jsonData:String? = null
+    private var bundle:Bundle = Bundle()
+    private var pokemons:String? = null
+
 
     companion object{
         private var flag:Int = 0
@@ -50,7 +56,8 @@ class ChangeTeam : Fragment() {
 
         // get pokemon from main menu
         jsonData = arguments?.getString("defaultPokemon")
-        var listPokeInTeam = arguments?.getString("listPokes")
+        var newPokemon = arguments?.getString("NewPoke")
+        var listPokeInTeam = arguments?.getString("teamPokes")
 
         // added default poke to the main team
         if(jsonData != null) {
@@ -59,12 +66,15 @@ class ChangeTeam : Fragment() {
             listCurrentPokemon.add(defaultPoke as Pokemon)
         }
 
+        // collection of the pokemon
         if(listPokeInTeam != null){
             var listPokesInCurrentTeam = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             if(listPokesInCurrentTeam !=null){
                 listCurrentPokemon.addAll(listPokesInCurrentTeam)
             }
         }
+
+        // pokemon in current team
 
         // show list of pokemon in current team to player
         recyclerView = binding.recyclerView
@@ -76,11 +86,23 @@ class ChangeTeam : Fragment() {
         binding.goBackToMain.setOnClickListener {
             // get pokemon in the current team
             var listPokes = adapter.getCurrentTeam()
-            var pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            var bundle = Bundle()
-            bundle.putString("listPokes", pokemons)
+             pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+
+            bundle.putString("teamPokes", pokemons)
             println("list pokes "+ pokemons)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
+
+        }
+
+        binding.addPoke.setOnClickListener {
+            var bundle = Bundle()
+            var listPokes = adapter.getCurrentTeam()
+            pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+
+            bundle.putString("NewPoke", newPokemon)
+            bundle.putString("defaultPokemon", jsonData)
+            bundle.putString("teamPokes", pokemons)
+            Navigation.findNavController(it).navigate(R.id.action_CurrentTeam_to_Collection, bundle)
             flag = 1
         }
     }

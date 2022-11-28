@@ -31,6 +31,8 @@ class MainMenuFragment : Fragment(){
     private var addPokmonsToTeam:String? = null
     private var listPokeInTeam:String? = null
     private var listPokeInPokeCenter:String? = null
+    private var gson = Gson()
+
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -53,7 +55,7 @@ class MainMenuFragment : Fragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        listPokeInTeam = arguments?.getString("listPokes")
+        listPokeInTeam = arguments?.getString("teamPokes")
         if(flag > 0){
             binding.btnPokeCenter.visibility = View.VISIBLE
         }
@@ -68,7 +70,7 @@ class MainMenuFragment : Fragment(){
 
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
-            bundle.putString("listPokes", listPokeInTeam)
+            bundle.putString("teamPokes", listPokeInTeam)
             println(listPokeInTeam)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
             flag ++
@@ -81,7 +83,9 @@ class MainMenuFragment : Fragment(){
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("defaultPokemon", jsonData)
-            bundle.putString("listPokes", listPokeInTeam)
+            bundle.putString("teamPokes", listPokeInTeam)
+            // add pokemon to collection
+            bundle.putString("NewPoke", listPokeInTeam)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
             flag ++
         }
@@ -89,6 +93,18 @@ class MainMenuFragment : Fragment(){
         binding.btnSave.setOnClickListener {
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
+    }
+
+    fun addPokeToCollection(pokeData: String): String? {
+        var listPokemon = ArrayList<Pokemon>()
+        if(pokeData != null){
+            var listPokes = gson.fromJson<ArrayList<Pokemon>>(pokeData, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            if(listPokes !=null){
+                listPokemon.addAll(listPokes)
+            }
+        }
+        var pokemons = gson.toJson(listPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+        return pokemons
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

@@ -45,7 +45,7 @@ class PokeCenter : Fragment() {
 
         listCurrentPokemon = ArrayList<Pokemon>()
         // get pokemon in the team
-        var listPokeInTeam = arguments?.getString("listPokes")
+        var listPokeInTeam = arguments?.getString("teamPokes")
         if(listPokeInTeam != null){
             var allPokes = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             if(allPokes !=null){
@@ -69,6 +69,8 @@ class PokeCenter : Fragment() {
         }
 
         binding.goBackToMain.setOnClickListener {
+            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            bundle.putString("teamPokes", pokemons)
             view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
         }
     }
@@ -81,7 +83,7 @@ class PokeCenter : Fragment() {
         recyclerView.adapter = adapter
 
         var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-        bundle.putString("listPokes", pokemons)
+        bundle.putString("teamPokes", pokemons)
         Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
     }
 
