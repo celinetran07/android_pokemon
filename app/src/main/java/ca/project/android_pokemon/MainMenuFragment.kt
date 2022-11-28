@@ -85,7 +85,7 @@ class MainMenuFragment : Fragment(){
             bundle.putString("defaultPokemon", jsonData)
             bundle.putString("teamPokes", listPokeInTeam)
             // add pokemon to collection
-            bundle.putString("NewPoke", listPokeInTeam)
+            bundle.putString("NewPoke", jsonData)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
             flag ++
         }

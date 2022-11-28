@@ -64,6 +64,7 @@ class ChangeTeam : Fragment() {
             var defaultPoke =
                 gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type)
             listCurrentPokemon.add(defaultPoke as Pokemon)
+            newPokemon = jsonData
         }
 
         // collection of the pokemon
@@ -100,7 +101,6 @@ class ChangeTeam : Fragment() {
             pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
 
             bundle.putString("NewPoke", newPokemon)
-            bundle.putString("defaultPokemon", jsonData)
             bundle.putString("teamPokes", pokemons)
             Navigation.findNavController(it).navigate(R.id.action_CurrentTeam_to_Collection, bundle)
             flag = 1

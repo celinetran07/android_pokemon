@@ -42,12 +42,8 @@ class CollectionFragment : Fragment() {
         // get pokemon from main menu
 
         var poke = arguments?.getString("NewPoke")
-        var jsonData = arguments?.getString("defaultPokemon")
         var listPokeInTeam = arguments?.getString("teamPokes")
         // added default poke to the main team
-        if(jsonData != null) {
-            newPokemon = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type)
-        }
         if(listPokeInTeam != null){
             var listPokesInCurrentTeam = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
             if(listPokesInCurrentTeam !=null){
@@ -65,15 +61,23 @@ class CollectionFragment : Fragment() {
         adapter = CollectionAdapter(newPokemon,listCurrentPokemon)
         recyclerView.adapter = adapter
         pokemons = adapter.savePoke()
+
         // added current team to UI
         binding.goBackToChangeTeam.setOnClickListener {
             // get pokemon in the current team
-            var teamPokes = adapter.addPoke()
-            var pokemons = gson.toJson(teamPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            var bundle = Bundle()
-            bundle.putString("teamPokes", pokemons)
-            findNavController().navigate(R.id.action_Collection_to_PokeCenter, bundle)
+            backToTeam()
         }
+    }
+
+
+
+    // go back to the current team
+    fun backToTeam(){
+        var teamPokes = adapter.addPoke()
+        var pokemons = gson.toJson(teamPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+        var bundle = Bundle()
+        bundle.putString("teamPokes", pokemons)
+        findNavController().navigate(R.id.action_Collection_to_PokeCenter, bundle)
     }
 
     override fun onDestroyView() {
