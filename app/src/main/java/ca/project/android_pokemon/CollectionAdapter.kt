@@ -34,12 +34,16 @@ class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
                 "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
-                "Current HP: ${pokemon.currentHP}"
+                "Max HP: ${pokemon.maxHP}"
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
         var theme = holder.pokeCenter.resources.newTheme()
         var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
 
-        if(current_pokemons.contains(pokemon)){
+        var temp_team = current_pokemons
+        for (poke in temp_team){
+            poke.currentHP = poke.maxHP
+        }
+        if(temp_team.contains(pokemon)){
             holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(Color.GRAY)
         }else{
             holder.pokeCenter.setOnClickListener{
@@ -71,6 +75,7 @@ class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList
             pokemons.add(newPokemon!!)
             for(num in nums){
                 newPokemon!!.name = num.toString()
+                newPokemon!!.currentHP = newPokemon!!.maxHP
                 pokemons.add(newPokemon!!)
             }
         }
