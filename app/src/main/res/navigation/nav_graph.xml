@@ -65,7 +65,7 @@
     <fragment
         android:id="@+id/battleFragment"
         android:name="ca.project.android_pokemon.BattleFragment"
-        android:label="Pokemon Battle"
+        android:label="Battle"
         tools:layout="@layout/fragment_battle" />
     <fragment
         android:id="@+id/battleStatusFragment"
@@ -76,4 +76,9 @@
             android:id="@+id/action_battleStatusFragment_to_battleFragment"
             app:destination="@id/battleFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/fightFragment"
+        android:name="ca.project.android_pokemon.FightFragment"
+        android:label="fragment_fight"
+        tools:layout="@layout/fragment_fight" />
 </navigation>

@@ -7,6 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.navigation.fragment.findNavController
+import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
+
 //import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 
 
@@ -25,8 +27,9 @@ class BattleStatusFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         view.findViewById<Button>(R.id.fightBtn).setOnClickListener{
-
+            findNavController().navigate(R.id.fightFragment)
         }
+
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener{
 
         }
