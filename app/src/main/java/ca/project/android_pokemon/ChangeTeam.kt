@@ -19,6 +19,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Collections
 
 class ChangeTeam : Fragment() {
 
@@ -75,13 +76,22 @@ class ChangeTeam : Fragment() {
             }
         }
 
-        // pokemon in current team
-
         // show list of pokemon in current team to player
         recyclerView = binding.recyclerView
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         adapter = CurrentTeamAdapter(listCurrentPokemon)
         recyclerView.adapter = adapter
+
+
+        // get position of pokemon
+        var pokemonPosition = adapter.orderPokemon()
+        println("pokemon position"+pokemonPosition)
+//        if(pokemonPosition.size == 2){
+//            var tmp = listCurrentPokemon[pokemonPosition[0]]
+//            listCurrentPokemon[pokemonPosition[0]] = listCurrentPokemon[pokemonPosition[1]]
+//            listCurrentPokemon[pokemonPosition[1]] = tmp
+//            adapter.notifyItemMoved(pokemonPosition[0], pokemonPosition[1])
+//        }
 
         // added current team to UI
         binding.goBackToMain.setOnClickListener {
@@ -92,7 +102,6 @@ class ChangeTeam : Fragment() {
             bundle.putString("teamPokes", pokemons)
             println("list pokes "+ pokemons)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
-
         }
 
         binding.addPoke.setOnClickListener {

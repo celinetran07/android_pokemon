@@ -20,8 +20,8 @@
 
     <Button
         android:id="@+id/replace_pokemon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
         android:background="@color/cardview_dark_background"
         android:text="@string/replace"
         android:layout_marginLeft="10dp"

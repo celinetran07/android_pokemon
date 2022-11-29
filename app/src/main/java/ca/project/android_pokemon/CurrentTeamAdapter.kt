@@ -1,5 +1,6 @@
 package ca.project.android_pokemon
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,11 +10,12 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.Pokemon
+import java.util.Collections
 
 
 class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapter<CurrentTeamAdapter.ViewHolder> (){
     companion object {
-        private var newTeam: ArrayList<Pokemon> = ArrayList()
+        private var pokemonOrder: ArrayList<Int> = arrayListOf()
     }
     class ViewHolder(v: View):RecyclerView.ViewHolder(v){
         val onePokemon = v.findViewById<ConstraintLayout>(R.id.one_pokemon)
@@ -32,34 +34,53 @@ class CurrentTeamAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adap
                 "Current HP: ${pokemon.currentHP}"
         holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
         holder.onePokemon.findViewById<Button>(R.id.replace_pokemon).setOnClickListener{
-
                 list_pokemons.removeAt(position)
-                this.notifyDataSetChanged()
                 if(list_pokemons.size == 0){
                     holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = "You don't have pokemon in your team!"
                 }
+            this.notifyItemRemoved(position)
         }
-//        var theme = holder.pokeCenter.resources.newTheme()
-//        var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
-//        var oldcolor = holder.pokeCenter.resources.getColor(R.color.white, theme)
-//        var black = holder.pokeCenter.resources.getColor(R.color.black, theme)
-//        holder.pokeCenter.setOnClickListener{
-//            if(PokeCenterAdapter.flag %2 == 0){
-//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(color)
-//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(oldcolor)
-//                PokeCenterAdapter.newTeam.add(pokemon)
-//                PokeCenterAdapter.flag = 1
-//            } else {
-//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(oldcolor)
-//                holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(black)
-//                PokeCenterAdapter.newTeam.remove(pokemon)
-//                PokeCenterAdapter.flag = 0
-//            }
-//        }
+
+        var theme = holder.onePokemon.resources.newTheme()
+        var color = holder.onePokemon.resources.getColor(R.color.poke_center_selected, theme)
+
+        var flag = 0
+        holder.onePokemon.setOnClickListener{
+            if(flag%2 == 0){
+                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).setBackgroundColor(color)
+                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).setTextColor(Color.WHITE)
+                flag++
+                pokemonOrder.add(holder.adapterPosition)
+                println(holder.adapterPosition.toString()+" -----layout-------->"+holder.layoutPosition)
+                println(" -----old-------->"+holder.oldPosition)
+
+            } else {
+                flag++
+                pokemonOrder.remove(holder.adapterPosition)
+                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).setBackgroundColor(Color.WHITE)
+                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).setTextColor(Color.GRAY)
+            }
+
+            if(pokemonOrder.size == 2){
+                var tmp = list_pokemons[pokemonOrder[0]]
+                list_pokemons[pokemonOrder[0]] = list_pokemons[pokemonOrder[1]]
+                list_pokemons[pokemonOrder[1]] = tmp
+                this.notifyDataSetChanged()
+                pokemonOrder.clear()
+                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).setBackgroundColor(Color.WHITE)
+                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).setTextColor(Color.GRAY)
+            }
+        }
     }
 
     override fun getItemCount(): Int = list_pokemons.size
     fun getCurrentTeam(): ArrayList<Pokemon> {
         return list_pokemons
+    }
+    fun orderPokemon(): ArrayList<Int> {
+//        if(pokemonOrder.size >2){
+//           pokemonOrder.subList(0, pokemonOrder.size-2).clear()
+//        }
+        return pokemonOrder
     }
 }

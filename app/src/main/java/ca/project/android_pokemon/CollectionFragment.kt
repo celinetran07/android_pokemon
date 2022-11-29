@@ -62,6 +62,7 @@ class CollectionFragment : Fragment() {
         recyclerView.adapter = adapter
         pokemons = adapter.savePoke()
 
+
         // added current team to UI
         binding.goBackToChangeTeam.setOnClickListener {
             // get pokemon in the current team

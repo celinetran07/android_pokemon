@@ -11,11 +11,12 @@ import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import androidx.transition.Visibility
+import ca.project.android_pokemon.data.Poke
 import ca.project.android_pokemon.data.Pokemon
 
 
 class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList<Pokemon>):RecyclerView.Adapter<CollectionAdapter.ViewHolder> (){
-    private var flag:Int = 0
     companion object{
         private var pokemons = ArrayList<Pokemon>()
     }
@@ -43,8 +44,11 @@ class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList
         for (poke in temp_team){
             poke.currentHP = poke.maxHP
         }
+        var flag = 0
         if(temp_team.contains(pokemon)){
+//            holder.pokeCenter.visibility = View.GONE
             holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(Color.GRAY)
+            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(Color.BLACK)
         }else{
             holder.pokeCenter.setOnClickListener{
                 if(current_pokemons.size < 6){
@@ -70,14 +74,12 @@ class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList
         return current_pokemons
     }
     fun savePoke():ArrayList<Pokemon>{
-        var nums = 1 .. 10
+        var tmp = newPokemon
         if(newPokemon != null){
             pokemons.add(newPokemon!!)
-            for(num in nums){
-                newPokemon!!.name = num.toString()
-                newPokemon!!.currentHP = newPokemon!!.maxHP
-                pokemons.add(newPokemon!!)
-            }
+            tmp!!.name = "wwwww"
+            tmp.currentHP = newPokemon!!.maxHP
+            pokemons.add(tmp!!)
         }
         return pokemons
     }
