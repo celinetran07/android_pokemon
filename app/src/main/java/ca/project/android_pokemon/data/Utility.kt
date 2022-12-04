@@ -1,8 +1,12 @@
 package ca.project.android_pokemon.data
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -27,28 +31,13 @@ private fun getHttpConncetion(species: String) : String? {
     conn.disconnect()
     return response
 }
-public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel ){
-//    var gson = Gson()
-////        lifecycleScope.launch(Dispatchers.IO) {
-//    var data = getHttpConncetion(species)
-//    var jObj = gson.fromJson(data, JsonObject::class.java)
-//    var pokemonJson = parsePokemonData(jObj)
-//    val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
-//    Log.d("pocketfuls---------------------", pokeclass.toString())
-//    Log.d("moves-----------------------", pokeclass.moves.toString())
-
-//    new version-----------------------------------------------------
+public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel, context: Context ){
     var gson = Gson()
-//    lifecycleScope.launch(Dispatchers.IO) {
-//    val pokeViewModel: PokeViewModel by viewModels {
-//    PokemonViewModelFactory(( application as PokeApplication).repository)
-//    }
     withContext(Dispatchers.IO) {
         var data = getHttpConncetion(species)
         var jObj = gson.fromJson(data, JsonObject::class.java)
         var pokemonJson = parsePokemonData(jObj)
         val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
-//        pokemons = pokeclass
         var spritesJson = pokemonJson["sprites"]
         var spriteclass = gson.fromJson<Sprites>(spritesJson, Sprites::class.java)
         spriteclass.spritesPokeId = pokeclass.pokemonNumber
@@ -65,11 +54,11 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         pokeViewModel.insertPoke(pokeclass)
         pokeViewModel.insertSprite(spriteclass)
 //        return to main thread
-//        withContext(Dispatchers.Main) {
-//            if (pokemons == null) {
-//                Toast.makeText(context, "no connection", Toast.LENGTH_SHORT)
-//                    .show()
-//            }
-//        }
+        withContext(Dispatchers.Main) {
+            if (data == null) {
+                Toast.makeText(context, "no connection", Toast.LENGTH_SHORT)
+                    .show()
+            }
+        }
     }
 }

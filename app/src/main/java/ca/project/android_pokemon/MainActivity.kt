@@ -1,5 +1,6 @@
 package ca.project.android_pokemon
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.os.PersistableBundle
@@ -44,7 +45,10 @@ class MainActivity : AppCompatActivity() {
 
         //shirley-----------------------------call fetch data-------------------------------
         GlobalScope.launch{
-                handleThreading("charmander", pokeViewModel);
+                var check = checkDB("bulbasaur");
+                if(!check) {
+                    handleThreading("bulbasaur", pokeViewModel, this@MainActivity);
+                }
         }
 
     val navController = findNavController(R.id.nav_host_fragment_content_main)
@@ -82,4 +86,26 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle, outPersistentState: PersistableBundle) {
         super.onSaveInstanceState(outState, outPersistentState)
     }
+     suspend fun checkDB(name: String): Boolean{
+        var isCheck = false
+        lifecycleScope.launch {
+            pokeViewModel.allPoke.observe(this@MainActivity) { pokes ->
+                // Update the cached copy of the words in the adapter.
+                pokes.forEach { poke ->
+                    if (poke.species == name) {
+                        isCheck = true
+                        Log.d("isCheck cheDB--------------",name+":"+ isCheck.toString())
+                        Log.d("poke------------------------", poke.types.toString())
+
+                    }
+                }
+            }
+        }
+         withContext(Dispatchers.Main) {
+             if(isCheck == false){
+                 Toast.makeText(this@MainActivity, "Pokemon does not exist", Toast.LENGTH_SHORT).show()
+             }
+         }
+        return isCheck
     }
+}
