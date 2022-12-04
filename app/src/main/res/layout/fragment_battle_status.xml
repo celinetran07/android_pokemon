@@ -21,7 +21,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
-        android:id="@+id/pokeStatusBtn"
+        android:id="@+id/pkmnBtn"
         android:layout_width="100dp"
         android:layout_height="60dp"
         android:text="@string/pukm"
@@ -33,7 +33,7 @@
         />
 
     <Button
-        android:id="@+id/itemStatusBtn"
+        android:id="@+id/itemBtn"
         android:layout_width="200dp"
         android:layout_height="60dp"
         android:layout_marginStart="30dp"
@@ -50,9 +50,9 @@
         android:text="@string/run"
         android:textColor="@color/black"
         android:backgroundTint="@color/white"
-      app:layout_constraintStart_toEndOf="@id/itemStatusBtn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/pokeStatusBtn"
+        app:layout_constraintStart_toEndOf="@id/itemBtn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pkmnBtn"
 
         />
 </androidx.constraintlayout.widget.ConstraintLayout>
