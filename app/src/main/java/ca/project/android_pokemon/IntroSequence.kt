@@ -16,6 +16,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.JsonObject
@@ -24,6 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
+import androidx.appcompat.app.AppCompatActivity
 
 /**
  * A simple [Fragment] subclass.
@@ -36,6 +38,9 @@ class IntroSequence : Fragment() {
     private var outputJsonMoves = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
     private var gson  = Gson()
+    val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory(( application.PokeApplication).repository)
+    }
 
 
     // This property is only valid between onCreateView and
@@ -76,7 +81,7 @@ class IntroSequence : Fragment() {
 //shirley-----------------------------call fetch data-------------------------------
         lifecycleScope.launch(Dispatchers.IO){
 
-            handleThreading(species)
+            handleThreading(species, pokeViewModel)
         }
         Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
 
