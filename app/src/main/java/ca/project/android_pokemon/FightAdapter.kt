@@ -13,7 +13,7 @@ class FightAdapter : RecyclerView.Adapter<FightAdapter.FightViewHolder> (){
 
     //use move_item.xml to hold each moves
     class FightViewHolder(view: View): RecyclerView.ViewHolder(view){
-        val moveHolder = view.findViewById<TextView>(R.id.moveRecycleItem)
+        val moveHolder = view.findViewById<TextView>(R.id.moveTextItem)
     }
 
     override fun getItemCount(): Int {
