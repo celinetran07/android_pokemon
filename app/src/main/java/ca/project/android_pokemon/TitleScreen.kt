@@ -5,7 +5,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import ca.project.android_pokemon.data.PokeViewModel
 import ca.project.android_pokemon.data.Pokemon
 import org.json.JSONArray
 import org.json.JSONObject
@@ -18,6 +20,7 @@ import ca.project.android_pokemon.databinding.FragmentTitleBinding
 class TitleScreen : Fragment() {
 
     private var _binding: FragmentTitleBinding? = null
+
 
     // This property is only valid between onCreateView and
     // onDestroyView.

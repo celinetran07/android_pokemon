@@ -1,5 +1,6 @@
 package ca.project.android_pokemon
 
+import android.app.Application
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -16,31 +17,33 @@ import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow
 import android.widget.Toast
+import androidx.activity.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
-import androidx.appcompat.app.AppCompatActivity
 
 /**
  * A simple [Fragment] subclass.
  * Use the [IntroSequence.newInstance] factory method to
  * create an instance of this fragment.
  */
-class IntroSequence : Fragment() {
+class IntroSequence () : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var outputJsonPokemon = JSONObject.NULL
     private var outputJsonMoves = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
     private var gson  = Gson()
-    val pokeViewModel: PokeViewModel by viewModels {
-        PokeViewModelFactory(( application.PokeApplication).repository)
-    }
+//    private val pokeViewModel: PokeViewModel by viewModels {
+//        PokeViewModelFactory((this@IntroSequence as PokeApplication).repository)
+//    }
 
 
     // This property is only valid between onCreateView and
@@ -79,11 +82,12 @@ class IntroSequence : Fragment() {
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species,name)
 //shirley-----------------------------call fetch data-------------------------------
-        lifecycleScope.launch(Dispatchers.IO){
-
-            handleThreading(species, pokeViewModel)
-        }
-        Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
+//        GlobalScope.launch{
+//
+//            handleThreading(species, pokeViewModel)
+////            withContext(Dispatchers.Main) {}
+//        }
+//        Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
 
     }
 

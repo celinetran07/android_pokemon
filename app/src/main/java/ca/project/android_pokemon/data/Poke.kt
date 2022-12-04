@@ -21,8 +21,6 @@ data class Poke(
 
 @Entity(tableName = "move_table", primaryKeys = ["move"])
 data class Move(
-//    @PrimaryKey(autoGenerate = true)
-//    val moveId : Int,
     val level_learned_at: Int,
     val move: String,
     var movePokeId: Int
@@ -40,10 +38,8 @@ data class PokeWithMoves(
     val moves: List<Move>
 )
 
-@Entity( tableName = "sprites_table")
+@Entity( tableName = "sprites_table", primaryKeys = ["front"])
 data class Sprites(
-    @PrimaryKey(autoGenerate = true)
-    val Sprite_id : Int,
     val back: String,
     val front: String,
     var spritesPokeId: Int

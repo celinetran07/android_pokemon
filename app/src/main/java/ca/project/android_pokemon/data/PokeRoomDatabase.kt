@@ -14,12 +14,11 @@ import kotlinx.coroutines.launch
     Poke::class,
     Sprites::class,
     Move::class],
-    version = 1)
+    version = 3)
 
 @TypeConverters(Converters::class)
 abstract class PokeRoomDatabase:RoomDatabase(){
     abstract fun pokeDao(): PokeDao
-//    abstract val pokemonDao: PokemonDao
 
     companion object {
         @Volatile
