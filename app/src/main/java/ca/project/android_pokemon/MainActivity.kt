@@ -95,31 +95,6 @@ class MainActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState, outPersistentState)
     }
 
-//     suspend fun checkDB(name: String): Boolean{
-//        var isCheck = false
-//        lifecycleScope.launch {
-//            pokeViewModel.findBySpecies("charmander").observe(this@MainActivity){
-//                poke-> Log.d("findBySpecies---------",poke.name+", "+poke.types.toString())
-//            }
-//            pokeViewModel.allPoke.observe(this@MainActivity) { pokes ->
-//                // Update the cached copy of the words in the adapter.
-//                pokes.forEach { poke ->
-//                    if (poke.species == name) {
-//                        isCheck = true
-//                        Log.d("isCheck cheDB--------------",name+":"+ isCheck.toString())
-//                        Log.d("poke------------------------", poke.types.toString())
-//
-//                    }
-//                }
-//            }
-//        }
-//         withContext(Dispatchers.Main) {
-//             if(isCheck == false){
-//                 Toast.makeText(this@MainActivity, "Pokemon does not exist", Toast.LENGTH_SHORT).show()
-//             }
-//         }
-//        return isCheck
-//    }
     override fun getDefaultViewModelProviderFactory(): PokeViewModelFactory {
         return PokeViewModelFactory((application as PokeApplication).repository)
     }
