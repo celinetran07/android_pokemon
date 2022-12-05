@@ -32,6 +32,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun updateNewInfo(level: Int, name:String, experience:Int, species:String) = viewModelScope.launch {
         repository.updateNewInfo(level, name, experience,species)
     }
+    fun updateHp(HP: Int, name:String ) = viewModelScope.launch {
+        repository.updateHP(HP, name)
+    }
 
 }
 
