@@ -2,6 +2,7 @@ package ca.project.android_pokemon
 
 import android.app.Application
 import android.os.Bundle
+import android.provider.Settings.Global
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -20,6 +21,8 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.JsonObject
@@ -44,6 +47,10 @@ class IntroSequence () : Fragment() {
 //    private val pokeViewModel: PokeViewModel by viewModels {
 //        PokeViewModelFactory((this@IntroSequence as PokeApplication).repository)
 //    }
+//private var pokeViewModel = requireActivity().defaultViewModelProviderFactory
+
+    //corret way to create pokeViewModel
+private val pokeViewModel = ViewModelProvider(this)[PokeViewModel::class.java]
 
 
     // This property is only valid between onCreateView and
@@ -56,6 +63,9 @@ class IntroSequence () : Fragment() {
         // Inflate the layout for this fragment
         _binding = FragmentIntroSequenceBinding.inflate(inflater, container, false)
         return binding.root
+
+
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -64,12 +74,16 @@ class IntroSequence () : Fragment() {
         binding.buttonSecond.setOnClickListener {
             val bundle = Bundle()
             createFirstPKM()
-            var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type )
+            var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type)
             bundle.putString("defaultPokemon", pokemon)
             view.findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu, bundle)
         }
-
-    }
+//            GlobalScope.launch {
+//                pokeViewModel.findBySpecies("charmander").observe(viewLifecycleOwner) { poke ->
+//                    Log.d("findBySpecies---------", poke.name + ", " + poke.types.toString())
+//                }
+//            }
+        }
 
     //CREATING NEW USER POKEMON
     private fun createFirstPKM(){

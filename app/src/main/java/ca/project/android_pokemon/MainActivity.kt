@@ -16,6 +16,7 @@ import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.ActivityMainBinding
@@ -46,14 +47,17 @@ class MainActivity : AppCompatActivity() {
 
         //shirley-----------------------------call fetch data-------------------------------
 //        GlobalScope.launch{
-//                var check = checkDB("bulbasaur");
+//                var check = checkDB("charmander");
 //                if(!check) {
-//                    handleThreading("bulbasaur", pokeViewModel, this@MainActivity);
+//                    handleThreading("charmander", pokeViewModel, this@MainActivity);
 //                }
+//            pokeViewModel.updateNewInfo(8, "Mary", 120,"charmander")
+//
 //        }
-        GlobalScope.launch {
-            pokeViewModel.updateNewInfo(10, "william", 100,"bulbasaur")
-        }
+////        update level, experience, name in poke_table
+//        GlobalScope.launch {
+//            pokeViewModel.updateNewInfo(10, "william", 100,"bulbasaur")
+//        }
 
     val navController = findNavController(R.id.nav_host_fragment_content_main)
         appBarConfiguration = AppBarConfiguration(navController.graph)
@@ -90,26 +94,33 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle, outPersistentState: PersistableBundle) {
         super.onSaveInstanceState(outState, outPersistentState)
     }
-     suspend fun checkDB(name: String): Boolean{
-        var isCheck = false
-        lifecycleScope.launch {
-            pokeViewModel.allPoke.observe(this@MainActivity) { pokes ->
-                // Update the cached copy of the words in the adapter.
-                pokes.forEach { poke ->
-                    if (poke.species == name) {
-                        isCheck = true
-                        Log.d("isCheck cheDB--------------",name+":"+ isCheck.toString())
-                        Log.d("poke------------------------", poke.types.toString())
 
-                    }
-                }
-            }
-        }
-         withContext(Dispatchers.Main) {
-             if(isCheck == false){
-                 Toast.makeText(this@MainActivity, "Pokemon does not exist", Toast.LENGTH_SHORT).show()
-             }
-         }
-        return isCheck
+//     suspend fun checkDB(name: String): Boolean{
+//        var isCheck = false
+//        lifecycleScope.launch {
+//            pokeViewModel.findBySpecies("charmander").observe(this@MainActivity){
+//                poke-> Log.d("findBySpecies---------",poke.name+", "+poke.types.toString())
+//            }
+//            pokeViewModel.allPoke.observe(this@MainActivity) { pokes ->
+//                // Update the cached copy of the words in the adapter.
+//                pokes.forEach { poke ->
+//                    if (poke.species == name) {
+//                        isCheck = true
+//                        Log.d("isCheck cheDB--------------",name+":"+ isCheck.toString())
+//                        Log.d("poke------------------------", poke.types.toString())
+//
+//                    }
+//                }
+//            }
+//        }
+//         withContext(Dispatchers.Main) {
+//             if(isCheck == false){
+//                 Toast.makeText(this@MainActivity, "Pokemon does not exist", Toast.LENGTH_SHORT).show()
+//             }
+//         }
+//        return isCheck
+//    }
+    override fun getDefaultViewModelProviderFactory(): PokeViewModelFactory {
+        return PokeViewModelFactory((application as PokeApplication).repository)
     }
 }

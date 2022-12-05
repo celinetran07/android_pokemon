@@ -35,14 +35,14 @@ interface PokeDao {
     @Query("SELECT * FROM poke_table WHERE pokemonNumber = :id")
     fun findByID(id:Int): Flow<Poke>?
 
+
+
     @Query("SELECT * FROM poke_table WHERE species = :specie")
     fun findBySpecies(specie:String): Flow<Poke>
 
     @Query("DELETE FROM poke_table")
     suspend fun deleteAll()
 
-//    @Update
-//    suspend fun updateUser(poke: Poke)
 
 //    update
     @Query("UPDATE poke_table SET level=:level, name=:name, experience=:experience " +
