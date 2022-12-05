@@ -61,7 +61,7 @@ class MainMenuFragment : Fragment(){
         }
 
         binding.btnWildPokemonBattle.setOnClickListener {
-            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+            findNavController().navigate(R.id.battleFragment)
         }
 
         binding.btnTrainerBattles.setOnClickListener {
