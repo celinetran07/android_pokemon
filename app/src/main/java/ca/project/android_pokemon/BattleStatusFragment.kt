@@ -32,7 +32,7 @@ class BattleStatusFragment : Fragment() {
         }
 
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener{
-
+            view.findNavController().navigate(R.id.ChangeTeamsFragment)
         }
         view.findViewById<Button>(R.id.itemBtn).setOnClickListener{
             view.findNavController().navigate(R.id.PokeMartFragment)

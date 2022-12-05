@@ -48,8 +48,8 @@
 
     <ImageView
         android:id="@+id/pokeImage1"
-        android:layout_width="200dp"
-        android:layout_height="300dp"
+        android:layout_width="100dp"
+        android:layout_height="200dp"
         android:layout_marginStart="8dp"
         app:layout_constraintBottom_toTopOf="@id/stateFly"
         app:layout_constraintStart_toStartOf="parent"
@@ -60,8 +60,8 @@
 
     <ImageView
         android:id="@+id/pokeImage2"
-        android:layout_width="200dp"
-        android:layout_height="300dp"
+        android:layout_width="100dp"
+        android:layout_height="200dp"
         android:layout_marginStart="208dp"
         app:layout_constraintBottom_toTopOf="@id/stateFly"
         app:layout_constraintStart_toStartOf="parent"

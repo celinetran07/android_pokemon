@@ -73,7 +73,7 @@ class PokeMart : Fragment() {
             }
         }
         binding.useItem.setOnClickListener {
-
+            var bundle = Bundle()
             if(canCapture != null){
 //                canCapture = true
                 if(canCapture == true){
@@ -88,7 +88,8 @@ class PokeMart : Fragment() {
                 }
             }else if(addHP != null){
                 // increase current hp by 20
-                view.findNavController().navigate(R.id.action_PokeMart_to_battleFragment)
+                bundle.putInt("addHP", addHP!!)
+                view.findNavController().navigate(R.id.action_PokeMart_to_battleFragment, bundle)
                 Toast.makeText(context, "Increase Current HP by 20",
                     Toast.LENGTH_SHORT).show()
             }else{
@@ -101,6 +102,6 @@ class PokeMart : Fragment() {
         var percentagePoke = 100*(1-(currentHp/maxHp))
         var rand = Random.nextDouble()*100
 //        println(rand)
-        return rand < percentagePoke
+        return rand <= percentagePoke
     }
 }
