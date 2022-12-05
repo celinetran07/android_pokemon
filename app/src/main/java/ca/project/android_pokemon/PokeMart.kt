@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.navigation.findNavController
 import ca.project.android_pokemon.databinding.FragmentPokemartBinding
+import kotlinx.coroutines.android.awaitFrame
 import kotlin.random.Random
 
 class PokeMart : Fragment() {
@@ -98,7 +99,8 @@ class PokeMart : Fragment() {
 
     fun capturePokemon(currentHp:Int, maxHp:Int): Boolean {
         var percentagePoke = 100*(1-(currentHp/maxHp))
-        var rand = Random.nextDouble()
+        var rand = Random.nextDouble()*100
+//        println(rand)
         return rand < percentagePoke
     }
 }
