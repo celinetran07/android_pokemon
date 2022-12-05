@@ -26,7 +26,7 @@
             android:id="@+id/action_SecondFragment_to_MainMenu"
             app:destination="@id/MainMenuFragment"
             app:popUpTo="@id/MainMenuFragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -38,17 +38,18 @@
         <argument
             android:name="defaultPokemon"
             app:argType="string" />
+
         <action
             android:id="@+id/action_MainMenu_to_PokeCenter"
             app:destination="@id/PokeCenterFragment"
             app:popUpTo="@id/PokeCenterFragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="true" />
 
         <action
             android:id="@+id/action_MainMenu_to_CurrentTeam"
             app:destination="@id/ChangeTeamsFragment"
             app:popUpTo="@id/ChangeTeamsFragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="true" />
 
         <action
             android:id="@+id/action_MainMenuFragment_to_battleFragment"
@@ -63,15 +64,15 @@
         tools:layout="@layout/fragment_change_team">
 
         <action
-                android:id="@+id/action_CurrentTeam_to_MainMenu"
-                app:destination="@id/MainMenuFragment"
-                app:popUpTo="@id/MainMenuFragment"
-                app:popUpToInclusive="true"/>
+            android:id="@+id/action_CurrentTeam_to_MainMenu"
+            app:destination="@id/MainMenuFragment"
+            app:popUpTo="@id/MainMenuFragment"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_CurrentTeam_to_Collection"
             app:destination="@id/CollectionFragment"
             app:popUpTo="@id/CollectionFragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -84,7 +85,7 @@
             android:id="@+id/action_PokeCenter_to_MainMenu"
             app:destination="@id/MainMenuFragment"
             app:popUpTo="@id/MainMenuFragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -97,7 +98,7 @@
             android:id="@+id/action_Collection_to_PokeCenter"
             app:destination="@id/ChangeTeamsFragment"
             app:popUpTo="@id/ChangeTeamsFragment"
-            app:popUpToInclusive="true"/>
+            app:popUpToInclusive="true" />
     </fragment>
     <fragment
         android:id="@+id/battleFragment"
@@ -108,14 +109,30 @@
         android:id="@+id/battleStatusFragment"
         android:name="ca.project.android_pokemon.BattleStatusFragment"
         android:label="fragment_battle_status"
-        tools:layout="@layout/fragment_battle_status" >
+        tools:layout="@layout/fragment_battle_status">
         <action
             android:id="@+id/action_battleStatusFragment_to_battleFragment"
             app:destination="@id/battleFragment" />
+        <action
+            android:id="@+id/action_battleStatusFragment_to_PokeMart"
+            app:destination="@id/PokeMartFragment" />
     </fragment>
     <fragment
         android:id="@+id/fightFragment"
         android:name="ca.project.android_pokemon.FightFragment"
         android:label="fragment_fight"
         tools:layout="@layout/fragment_fight" />
+
+    <fragment
+        android:id="@+id/PokeMartFragment"
+        android:name="ca.project.android_pokemon.PokeMart"
+        android:label="fragment_pokemart"
+        tools:layout="@layout/fragment_pokemart">
+
+        <action
+            android:id="@+id/action_PokeMart_to_battleFragment"
+            app:destination="@id/battleFragment"
+            app:popUpTo="@id/battleFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 </navigation>

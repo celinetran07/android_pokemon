@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 
@@ -31,10 +32,10 @@ class BattleStatusFragment : Fragment() {
         }
 
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener{
-
+            view.findNavController().navigate(R.id.ChangeTeamsFragment)
         }
         view.findViewById<Button>(R.id.itemBtn).setOnClickListener{
-
+            view.findNavController().navigate(R.id.PokeMartFragment)
         }
         view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener{
             findNavController().navigate(R.id.MainMenuFragment)
