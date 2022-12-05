@@ -32,4 +32,12 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     fun findByID(id: Int): LiveData<Poke> {
         return pokeDao.findByID(id)?.asLiveData()!!
     }
+
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun updateNewInfo(level: Int, name:String, experience:Int, species:String){
+        pokeDao.updateNewInfo(level, name, experience, species)
+    }
+
+
 }   

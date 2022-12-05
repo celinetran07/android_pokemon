@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.os.PersistableBundle
+import android.provider.Settings.Global
 import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
@@ -44,11 +45,14 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
 
         //shirley-----------------------------call fetch data-------------------------------
-        GlobalScope.launch{
-                var check = checkDB("bulbasaur");
-                if(!check) {
-                    handleThreading("bulbasaur", pokeViewModel, this@MainActivity);
-                }
+//        GlobalScope.launch{
+//                var check = checkDB("bulbasaur");
+//                if(!check) {
+//                    handleThreading("bulbasaur", pokeViewModel, this@MainActivity);
+//                }
+//        }
+        GlobalScope.launch {
+            pokeViewModel.updateNewInfo(10, "william", 100,"bulbasaur")
         }
 
     val navController = findNavController(R.id.nav_host_fragment_content_main)

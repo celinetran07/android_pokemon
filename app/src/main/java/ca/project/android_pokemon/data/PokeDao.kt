@@ -40,4 +40,12 @@ interface PokeDao {
 
     @Query("DELETE FROM poke_table")
     suspend fun deleteAll()
+
+//    @Update
+//    suspend fun updateUser(poke: Poke)
+
+//    update
+    @Query("UPDATE poke_table SET level=:level, name=:name, experience=:experience " +
+            "WHERE species = :specie")
+    suspend fun updateNewInfo(level: Int, name:String, experience:Int, specie:String)
 }

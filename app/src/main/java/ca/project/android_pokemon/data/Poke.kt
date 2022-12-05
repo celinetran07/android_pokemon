@@ -1,6 +1,8 @@
 package ca.project.android_pokemon.data
 
+import android.os.Parcelable
 import androidx.room.*
+import androidx.versionedparcelable.VersionedParcelize
 
 @Entity( tableName = "poke_table")
 data class Poke(
@@ -16,9 +18,12 @@ data class Poke(
 //    val moves: List<Move>,
     val species: String ,
 //    val sprites: Sprites,
-    val types: List<String>
-)
+    val types: List<String>,
+    var name: String,
+    var level: Int,
+    var experience: Int,
 
+)
 @Entity(tableName = "move_table", primaryKeys = ["move"])
 data class Move(
     val level_learned_at: Int,
