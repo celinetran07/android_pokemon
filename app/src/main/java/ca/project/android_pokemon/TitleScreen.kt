@@ -18,6 +18,7 @@ import ca.project.android_pokemon.databinding.FragmentTitleBinding
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
+
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */

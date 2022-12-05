@@ -1,37 +1,26 @@
 package ca.project.android_pokemon
 
-import android.app.Application
 import android.os.Bundle
-import android.provider.Settings.Global
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.setFragmentResult
-import androidx.navigation.findNavController
-import androidx.navigation.fragment.findNavController
-import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
-import org.json.JSONArray
-import org.json.JSONObject
-import kotlin.math.pow
 import android.widget.Toast
-import androidx.activity.viewModels
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.findNavController
 import ca.project.android_pokemon.data.*
-import com.google.gson.JsonObject
-import kotlinx.coroutines.Dispatchers
+import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
-import java.net.URL
+import org.json.JSONArray
+import org.json.JSONObject
+import kotlin.math.pow
 
 /**
  * A simple [Fragment] subclass.
@@ -44,13 +33,9 @@ class IntroSequence () : Fragment() {
     private var outputJsonMoves = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
     private var gson  = Gson()
-//    private val pokeViewModel: PokeViewModel by viewModels {
-//        PokeViewModelFactory((this@IntroSequence as PokeApplication).repository)
-//    }
-//private var pokeViewModel = requireActivity().defaultViewModelProviderFactory
-
-    //corret way to create pokeViewModel
-private val pokeViewModel = ViewModelProvider(this)[PokeViewModel::class.java]
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
 
 
     // This property is only valid between onCreateView and
@@ -63,13 +48,11 @@ private val pokeViewModel = ViewModelProvider(this)[PokeViewModel::class.java]
         // Inflate the layout for this fragment
         _binding = FragmentIntroSequenceBinding.inflate(inflater, container, false)
         return binding.root
-
-
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
 
         binding.buttonSecond.setOnClickListener {
             val bundle = Bundle()
@@ -79,11 +62,14 @@ private val pokeViewModel = ViewModelProvider(this)[PokeViewModel::class.java]
             view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
 
         }
-//            GlobalScope.launch {
-//                pokeViewModel.findBySpecies("charmander").observe(viewLifecycleOwner) { poke ->
-//                    Log.d("findBySpecies---------", poke.name + ", " + poke.types.toString())
-//                }
-//            }
+//      access database ???
+        lifecycleScope.launch {
+            pokeViewModel.findBySpecies("charmander").observe(viewLifecycleOwner) { poke ->
+               if(poke != null) {
+                   Log.d("findBySpecies---------", poke.name + ", " + poke.types.toString())
+               }
+            }
+        }
         }
 
     //CREATING NEW USER POKEMON
@@ -97,12 +83,12 @@ private val pokeViewModel = ViewModelProvider(this)[PokeViewModel::class.java]
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species,name)
 //shirley-----------------------------call fetch data-------------------------------
-//        GlobalScope.launch{
-//
-//            handleThreading(species, pokeViewModel)
-////            withContext(Dispatchers.Main) {}
-//        }
-//        Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
+        GlobalScope.launch{
+
+            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
+//            withContext(Dispatchers.Main) {}
+        }
+        Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
 
     }
 

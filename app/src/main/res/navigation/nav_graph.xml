@@ -38,8 +38,6 @@
         <argument
             android:name="defaultPokemon"
             app:argType="string" />
-<<<<<<< HEAD
-
         <action
             android:id="@+id/action_MainMenu_to_PokeCenter"
             app:destination="@id/PokeCenterFragment"
