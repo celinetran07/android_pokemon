@@ -1,0 +1,48 @@
+package ca.project.android_pokemon.data
+
+import androidx.lifecycle.*
+import kotlinx.coroutines.launch
+
+class PokeViewModel( private val repository : PokeRepository): ViewModel() {
+    val allPoke: LiveData<List<Poke>> = repository.allPoke.asLiveData()
+    val allSprites: LiveData<List<Sprites>> = repository.allSprites.asLiveData()
+    val allMove: LiveData<List<Move>> = repository.allMove.asLiveData()
+
+    fun insertPoke(poke: Poke) = viewModelScope.launch {
+        repository.insertPoke(poke)
+    }
+
+    fun insertMove(move: Move) = viewModelScope.launch {
+        repository.insertMove(move)
+    }
+
+    fun insertSprite(sprites: Sprites) = viewModelScope.launch {
+        repository.insertSprite(sprites)
+    }
+
+    //    test1
+    fun findByID(id: Int): LiveData<Poke> {
+        return repository.findByID(id)
+    }
+
+    fun findBySpecies(specie:String):LiveData<Poke> {
+        return repository.findBySpecies(specie)
+    }
+
+    fun updateNewInfo(level: Int, name:String, experience:Int, species:String) = viewModelScope.launch {
+        repository.updateNewInfo(level, name, experience,species)
+    }
+
+}
+
+class PokeViewModelFactory(private val repository: PokeRepository) :
+    ViewModelProvider.Factory {
+
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(PokeViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
+            return PokeViewModel(repository) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
+    }
+}

@@ -52,6 +52,8 @@
     <string name="player">Player</string>
     <string name="opponent">OPPONENT</string>
     <string name="level_hp">level HP</string>
+
     <string name="potion">20 HP</string>
     <string name="use_potion">Use</string>
+
 </resources>

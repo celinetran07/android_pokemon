@@ -5,40 +5,37 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.setFragmentResult
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.findNavController
-import ca.project.android_pokemon.data.Moves
-import ca.project.android_pokemon.data.Pokemon
+import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.pow
-import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import ca.project.android_pokemon.data.Poke
-import ca.project.android_pokemon.data.parsePokemonData
-import com.google.gson.JsonObject
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * A simple [Fragment] subclass.
  * Use the [IntroSequence.newInstance] factory method to
  * create an instance of this fragment.
  */
-class IntroSequence : Fragment() {
+class IntroSequence () : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var outputJsonPokemon = JSONObject.NULL
     private var outputJsonMoves = JSONObject.NULL
     private lateinit var newPokemon: Pokemon
     private var gson  = Gson()
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
 
 
     // This property is only valid between onCreateView and
@@ -56,16 +53,24 @@ class IntroSequence : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
         binding.buttonSecond.setOnClickListener {
             val bundle = Bundle()
             createFirstPKM()
-            var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type )
+            var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type)
             bundle.putString("defaultPokemon", pokemon)
             view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
 
         }
-
-    }
+//      access database ???
+        lifecycleScope.launch {
+            pokeViewModel.findBySpecies("charmander").observe(viewLifecycleOwner) { poke ->
+               if(poke != null) {
+                   Log.d("findBySpecies---------", poke.name + ", " + poke.types.toString())
+               }
+            }
+        }
+        }
 
     //CREATING NEW USER POKEMON
     private fun createFirstPKM(){
@@ -78,7 +83,11 @@ class IntroSequence : Fragment() {
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species,name)
 //shirley-----------------------------call fetch data-------------------------------
-        handleThreading(species)
+        GlobalScope.launch{
+
+            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
+//            withContext(Dispatchers.Main) {}
+        }
         Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
 
     }
@@ -175,39 +184,5 @@ class IntroSequence : Fragment() {
 //    }
 
 
-    //--------------------fetch from API-----------------------
-    private fun getHttpConncetion(species: String) : String? {
-        val url = URL("https://pokeapi.co/api/v2/pokemon/${species}")
-        val conn = url.openConnection() as HttpURLConnection
-        conn.requestMethod = "GET"
-        conn.connect()
-        var response : String? = null
-        if( conn.responseCode == HttpURLConnection.HTTP_OK){
-            response = conn.inputStream.reader().readText()
-            Log.d("connection status : ",   response)
-        }
-        conn.disconnect()
-        return response
-    }
-
-    private fun handleThreading(species: String){
-        var gson = Gson()
-        lifecycleScope.launch(Dispatchers.Default) {
-            var data = getHttpConncetion(species)
-            var jObj = gson.fromJson(data, JsonObject::class.java)
-            var pokemonJson = parsePokemonData(jObj)
-            val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
-            Log.d("pocketfuls---------------------", pokeclass.toString())
-            Log.d("moves-----------------------", pokeclass.moves.toString())
-
-//        return to main thread
-            withContext(Dispatchers.Main) {
-                if (data == null) {
-                    Toast.makeText(context, "no connection",
-                        Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
 
 }
