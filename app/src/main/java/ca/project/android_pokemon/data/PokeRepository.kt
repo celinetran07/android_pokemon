@@ -41,8 +41,8 @@ class PokeRepository(private val pokeDao: PokeDao)  {
 
     @Suppress("redundantSuspendModifier")
     @WorkerThread
-    suspend fun updateNewInfo(level: Int, name:String, species:String){
-        pokeDao.updateNewInfo(level, name,  species)
+    suspend fun updateLevel(level: Int, name:String){
+        pokeDao.updateLevel(level, name)
     }
     @Suppress("redundantSuspendModifier")
     @WorkerThread

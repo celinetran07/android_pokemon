@@ -4,9 +4,10 @@ import android.os.Parcelable
 import androidx.room.*
 import androidx.versionedparcelable.VersionedParcelize
 
-@Entity( tableName = "poke_table")
+@Entity( tableName = "poke_table",indices = [Index(value = ["name"], unique = true)])
 data class Poke(
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
+    val UserId:Int,
     val pokemonNumber: Int ,
     val baseExperienceReward: Int,
     val baseStatDefense: Int,
@@ -17,24 +18,26 @@ data class Poke(
     val baseStateMaxHp: Int,
     val species: String ,
     val types: List<String>,
-    var name: String,
+    var name: String ,
     var level: Int,
 
 )
-@Entity(tableName = "move_table", primaryKeys = ["move"])
+@Entity(tableName = "move_table")
 data class Move(
+    @PrimaryKey(autoGenerate = true)
+    val moveId :Int,
+    var moveUserId: Int,
     val level_learned_at: Int,
     val move: String,
-    var movePokeId: Int,
 )
 
 // one to many relationship
 data class PokeWithMoves(
     @Embedded val poke: Poke,
     @Relation(
-        parentColumn = "pokemonNumber",
+        parentColumn = "UserId",
         entity = Move::class,
-        entityColumn = "movePokeId"
+        entityColumn = "moveUserId"
     )
     val moves: List<Move>
 )
