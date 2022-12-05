@@ -38,9 +38,9 @@
             tools:ignore="NestedWeights"/>
 
         <Button
-            android:id="@+id/btn_poke_center"
+            android:id="@+id/btn_change_teams"
             style="@style/btn_main_menu"
-            android:text="@string/poke_center"/>
+            android:text="@string/change_teams"/>
     </LinearLayout>
 
     <LinearLayout
@@ -50,16 +50,17 @@
         android:layout_weight="1">
 
         <Button
+            android:id="@+id/btn_poke_center"
+            android:visibility="gone"
+            style="@style/btn_main_menu"
+            android:text="@string/poke_center"/>
+
+        <Button
             android:id="@+id/btn_save"
             style="@style/btn_main_menu"
             android:text="@string/save"
             android:paddingBottom="23dp"
             tools:ignore="NestedWeights"/>
-
-        <Button
-            android:id="@+id/btn_change_teams"
-            style="@style/btn_main_menu"
-            android:text="@string/change_teams"/>
     </LinearLayout>
 
 </LinearLayout>

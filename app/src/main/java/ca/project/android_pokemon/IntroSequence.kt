@@ -76,7 +76,8 @@ private val pokeViewModel = ViewModelProvider(this)[PokeViewModel::class.java]
             createFirstPKM()
             var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type)
             bundle.putString("defaultPokemon", pokemon)
-            view.findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu, bundle)
+            view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
+
         }
 //            GlobalScope.launch {
 //                pokeViewModel.findBySpecies("charmander").observe(viewLifecycleOwner) { poke ->

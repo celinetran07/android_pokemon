@@ -9,7 +9,7 @@ data class Pokemon(
     val experience: Int,
     val types : JSONArray,
     val maxHP : Int,
-    val currentHP: Int,
+    var currentHP: Int,
     val attack : Int,
     val defense : Int,
     val specialAttack : Int,

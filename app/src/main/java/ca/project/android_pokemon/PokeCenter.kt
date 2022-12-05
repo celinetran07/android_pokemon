@@ -5,6 +5,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.viewModels
+import androidx.navigation.Navigation
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,14 +25,11 @@ class PokeCenter : Fragment() {
 
     private var _binding: FragmentPokeCenterBinding? = null
     private lateinit var recyclerView: RecyclerView
-    private lateinit var newPokemon: Pokemon
     private var gson = Gson()
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
+    private lateinit var adapter:PokeCenterAdapter
     private val binding get() = _binding!!
-    private lateinit var defaultPokemon: Pokemon
     private lateinit var listCurrentPokemon: ArrayList<Pokemon>
+    private var bundle = Bundle()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -41,41 +42,53 @@ class PokeCenter : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         listCurrentPokemon = ArrayList<Pokemon>()
-        val jsonData = arguments?.getString("defaultPokemon")
-        if(jsonData != null){
-            var defaultPoke = gson.fromJson<Pokemon>(jsonData, object : TypeToken<Pokemon>() {}.type )
-            listCurrentPokemon.add(defaultPoke as Pokemon)
+        // get pokemon in the team
+        var listPokeInTeam = arguments?.getString("teamPokes")
+        if(listPokeInTeam != null){
+            var allPokes = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            if(allPokes !=null){
+                listCurrentPokemon.addAll(allPokes)
+            }
         }
+
+        // show pokemon to user
         recyclerView = binding.pokeCenterRecly
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        recyclerView.adapter = PokeCenterAdapter(listCurrentPokemon)
-        binding.addPokemon.setOnClickListener {
-            findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu)
+        adapter = PokeCenterAdapter(listCurrentPokemon)
+        recyclerView.adapter = adapter
+
+        // when click button reset HP of Pokemon
+        binding.resetHp.setOnClickListener {
+           if(listCurrentPokemon.size == 0){
+               Toast.makeText(this.context, R.string.noPokemon, Toast.LENGTH_SHORT).show()
+           }else{
+               resetPokeHp()
+           }
         }
+
+        binding.goBackToMain.setOnClickListener {
+            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            bundle.putString("teamPokes", pokemons)
+            view.findNavController().navigate(R.id.action_PokeCenter_to_MainMenu, bundle)
+        }
+    }
+
+    fun resetPokeHp(){
+        for (pokemon in listCurrentPokemon){
+            pokemon.currentHP = pokemon.maxHP
+        }
+        adapter.notifyDataSetChanged()
+        recyclerView.adapter = adapter
+
+        var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+        bundle.putString("teamPokes", pokemons)
+        Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-//    companion object {
-//        /**
-//         * Use this factory method to create a new instance of
-//         * this fragment using the provided parameters.
-//         *
-//         * @param param1 Parameter 1.
-//         * @param param2 Parameter 2.
-//         * @return A new instance of fragment PokeCenter.
-//         */
-//        // TODO: Rename and change types and number of parameters
-//        @JvmStatic
-//        fun newInstance(param1: String, param2: String) =
-//            PokeCenter().apply {
-//                arguments = Bundle().apply {
-//                    putString(ARG_PARAM1, param1)
-//                    putString(ARG_PARAM2, param2)
-//                }
-//            }
-//    }
 }

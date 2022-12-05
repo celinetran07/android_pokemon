@@ -22,12 +22,21 @@
             android:textSize="14dp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
+
         <Button
-            android:id="@+id/add_pokemon"
+            android:id="@+id/go_back_to_main"
             android:layout_width="wrap_content"
-            android:layout_marginRight="50dp"
+            android:layout_margin="10dp"
             android:layout_height="50dp"
-            android:text="@string/add_current_pokemon"
+            android:text="@string/go_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/center_pokemons"/>
+        <Button
+            android:id="@+id/resetHp"
+            android:layout_width="wrap_content"
+            android:layout_margin="10dp"
+            android:layout_height="50dp"
+            android:text="@string/resetHP"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/center_pokemons"/>
 
@@ -38,7 +47,7 @@
             android:layout_height="wrap_content"
             android:clipToPadding="false"
             android:padding="16dp"
-            app:layout_constraintTop_toBottomOf="@+id/add_pokemon"
+            app:layout_constraintTop_toBottomOf="@+id/resetHp"
             app:layout_constraintStart_toStartOf="parent"/>
 
    </androidx.constraintlayout.widget.ConstraintLayout>
