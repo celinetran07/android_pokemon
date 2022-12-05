@@ -37,9 +37,15 @@
     <string name="pokemon_name">balbasaur</string>
     <string name="replace">Move</string>
     <string name="pokemon_center_fragment_label">Pokemon center</string>
-    <string name="add_current_pokemon">GO back</string>
+    <string name="add_current_pokemon">Add Poke</string>
     <string name="poke_center_text_view">"Pokemon center: "</string>
     <string name="move_pokemon">move</string>
+<<<<<<< HEAD
+    <string name="resetHP">Reset HP</string>
+    <string name="go_back">Go Back</string>
+    <string name="noPokemon">No Pokemon in current team, you may need add them</string>
+    <string name="collection">Collection Pokemon</string>
+=======
     <string name="fight">fight</string>
     <string name="pukm">PUKM</string>
     <string name="item">ITEM</string>
@@ -47,5 +53,6 @@
     <string name="player">Player</string>
     <string name="opponent">OPPONENT</string>
     <string name="level_hp">level HP</string>
+>>>>>>> main
 
 </resources>

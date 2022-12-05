@@ -61,7 +61,8 @@ class IntroSequence : Fragment() {
             createFirstPKM()
             var pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type )
             bundle.putString("defaultPokemon", pokemon)
-            view.findNavController().navigate(R.id.action_SecondFragment_to_Main_Menu, bundle)
+            view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
+
         }
 
     }

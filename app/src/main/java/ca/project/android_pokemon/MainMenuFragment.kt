@@ -7,8 +7,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import androidx.transition.Visibility
 import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
@@ -20,19 +22,25 @@ import com.google.gson.reflect.TypeToken
 const val DefaultPokemon = "defaultPokemon"
 class MainMenuFragment : Fragment(){
 
+    companion object{
+        private var flag:Int = 0;
+
+    }
     private var _binding: FragmentMainMenuBinding? = null
     private var jsonData: String? = null
+    private var addPokmonsToTeam:String? = null
+    private var listPokeInTeam:String? = null
+    private var listPokeInPokeCenter:String? = null
+    private var gson = Gson()
+
+
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // get the previous state of app
-        if (savedInstanceState != null) {
-            jsonData = savedInstanceState?.getString(DefaultPokemon)
-        }
         jsonData = arguments?.getString("defaultPokemon")
-        println(jsonData+"================================")
     }
 
     override fun onCreateView(
@@ -47,6 +55,10 @@ class MainMenuFragment : Fragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        listPokeInTeam = arguments?.getString("teamPokes")
+        if(flag > 0){
+            binding.btnPokeCenter.visibility = View.VISIBLE
+        }
 
         binding.btnWildPokemonBattle.setOnClickListener {
             findNavController().navigate(R.id.battleFragment)
@@ -58,8 +70,10 @@ class MainMenuFragment : Fragment(){
 
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
-            bundle.putString("defaultPokemon", jsonData)
-            view.findNavController().navigate(R.id.PokeCenterFragment, bundle)
+            bundle.putString("teamPokes", listPokeInTeam)
+            println(listPokeInTeam)
+            Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
+            flag ++
         }
 
         binding.btnPokeMart.setOnClickListener {
@@ -69,8 +83,11 @@ class MainMenuFragment : Fragment(){
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("defaultPokemon", jsonData)
-            println(jsonData)
-            view.findNavController().navigate(R.id.ChangeTeamsFragment, bundle)
+            bundle.putString("teamPokes", listPokeInTeam)
+            // add pokemon to collection
+            bundle.putString("NewPoke", jsonData)
+            Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
+            flag ++
         }
 
         binding.btnSave.setOnClickListener {
@@ -78,9 +95,22 @@ class MainMenuFragment : Fragment(){
         }
     }
 
+    fun addPokeToCollection(pokeData: String): String? {
+        var listPokemon = ArrayList<Pokemon>()
+        if(pokeData != null){
+            var listPokes = gson.fromJson<ArrayList<Pokemon>>(pokeData, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+            if(listPokes !=null){
+                listPokemon.addAll(listPokes)
+            }
+        }
+        var pokemons = gson.toJson(listPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+        return pokemons
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(DefaultPokemon, jsonData)
+
     }
     override fun onDestroyView() {
         super.onDestroyView()
