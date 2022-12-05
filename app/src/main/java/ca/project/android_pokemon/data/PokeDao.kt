@@ -45,11 +45,17 @@ interface PokeDao {
 
 
 //    update level, name, experience
-    @Query("UPDATE poke_table SET level=:level, name=:name, experience=:experience " +
-            "WHERE species = :specie")
-    suspend fun updateNewInfo(level: Int, name:String, experience:Int, specie:String)
+    @Query("UPDATE poke_table SET level=:level, name=:name WHERE species = :specie")
+    suspend fun updateNewInfo(level: Int, name:String, specie:String)
 
     //   update level, name, experience
     @Query("UPDATE poke_table SET baseStateMaxHp =:hp WHERE name = :newname " )
     suspend fun updateHP(hp: Int, newname:String)
+
+    @Query("UPDATE poke_table SET baseExperienceReward=:experience, baseStatDefense=:defense, " +
+            "baseStatSpecialAttack=:specialAttack, baseStatSpecialDefense=:specialDefense, " +
+            "baseStatSpeed=:speed, baseStateAttack=:attack, baseStateMaxHp=:hp " +
+            "WHERE name=:newname ")
+    suspend fun updateStatistic(experience: Int, defense:Int, specialAttack:Int, specialDefense:Int,
+                                speed:Int, attack:Int, hp:Int, newname:String)
 }

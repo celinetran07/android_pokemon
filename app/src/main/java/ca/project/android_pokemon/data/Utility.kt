@@ -39,8 +39,7 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         var jObj = gson.fromJson(data, JsonObject::class.java)
         var pokemonJson = parsePokemonData(jObj)
         val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
-        pokeclass.level = 0
-        pokeclass.experience =0
+        pokeclass.level = 5
         pokeclass.name = ""
         var spritesJson = pokemonJson["sprites"]
         var spriteclass = gson.fromJson<Sprites>(spritesJson, Sprites::class.java)

@@ -86,8 +86,9 @@ class IntroSequence () : Fragment() {
         GlobalScope.launch{
 
             activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
-            pokeViewModel.updateNewInfo(10, "william", 100,"bulbasaur")
+            pokeViewModel.updateNewInfo(10, "william", "bulbasaur")
             pokeViewModel.updateHp(30, "william" )
+            pokeViewModel.updateStatistic(0,0,0,0,0,0,0,"william")
 //            withContext(Dispatchers.Main) {}
         }
         Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
