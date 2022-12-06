@@ -47,6 +47,11 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     fun findBySpecies(specie: String):LiveData<Poke>{
         return pokeDao.findBySpecies(specie).asLiveData()
     }
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    fun findMovesBattleByID(id: Int): LiveData<MovesBattle> {
+        return pokeDao.findMovesBattleByID(id)?.asLiveData()!!
+    }
 
     @Suppress("redundantSuspendModifier")
     @WorkerThread

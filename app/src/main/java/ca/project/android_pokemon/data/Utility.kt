@@ -79,14 +79,6 @@ suspend fun fetchMoves(id: Int, pokeViewModel: PokeViewModel, context: Context){
         val movesBattleClass = gson.fromJson<MovesBattle>(jsonMove, MovesBattle::class.java)
         movesBattleClass.movesBattlePokeId = id
         pokeViewModel.insertMovesBattle(movesBattleClass)
-//        Log.d("moves api---------", jsonMove.toString())
-//        Log.d("moves battle---------", movesBattleClass.damageClass)
-//        withContext(Dispatchers.Main) {
-//            if (data == null) {
-//                Toast.makeText(context, "no connection", Toast.LENGTH_SHORT)
-//                    .show()
-//            }
-//        }
     }
 }
 
