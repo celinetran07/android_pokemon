@@ -11,13 +11,13 @@ interface PokeDao {
     @Query("SELECT * FROM sprites_table ORDER BY spritesPokeId ASC")
     fun getAllSprites() : Flow<List<Sprites>>
 
+    @Query("SELECT * FROM move_table ORDER BY movePokeId ASC")
+    fun getAllMoves(): Flow<List<Move>>
+
     //join
     @Transaction
     @Query("SELECT * FROM poke_table")
     fun getPokeAndSprites(): Flow<List<PokeAndSprites>>
-
-    @Query("SELECT * FROM move_table ORDER BY moveUserId ASC")
-    fun getAllMoves(): Flow<List<Move>>
 
     @Transaction
     @Query("SELECT * FROM poke_table")
@@ -44,9 +44,13 @@ interface PokeDao {
     suspend fun deleteAll()
 
 
-//    update level, name, experience
+//    update level
     @Query("UPDATE poke_table SET level=:level WHERE name=:name")
     suspend fun updateLevel(level: Int, name:String)
+
+    @Query("UPDATE poke_table SET name=:name WHERE species=:species")
+    suspend fun updateName(name: String, species:String)
+
 
     //   update level, name, experience
     @Query("UPDATE poke_table SET baseStateMaxHp =:hp WHERE name = :newname " )

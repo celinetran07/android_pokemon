@@ -32,7 +32,7 @@ private fun getHttpConncetion(apiurl: String) : String? {
     conn.disconnect()
     return response
 }
-public suspend fun handleThreading(species: String, name:String, pokeViewModel: PokeViewModel, context: Context ){
+public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel, context: Context ){
     var gson = Gson()
     val apiurl = "https://pokeapi.co/api/v2/pokemon/${species}"
 
@@ -42,7 +42,7 @@ public suspend fun handleThreading(species: String, name:String, pokeViewModel: 
         var pokemonJson = parsePokemonData(jObj)
         val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
         pokeclass.level = 5
-        pokeclass.name = name
+        pokeclass.name = ""
         var spritesJson = pokemonJson["sprites"]
         var spriteclass = gson.fromJson<Sprites>(spritesJson, Sprites::class.java)
         spriteclass.spritesPokeId = pokeclass.pokemonNumber
@@ -52,7 +52,7 @@ public suspend fun handleThreading(species: String, name:String, pokeViewModel: 
         var movesclass = mutableListOf<Move>()
         moveJson.asJsonArray.forEach { type ->
             var move = gson.fromJson<Move>(type, Move::class.java)
-            move.moveUserId = pokeclass.UserId
+            move.movePokeId = pokeclass.pokemonNumber
             movesclass.add(move)
             pokeViewModel.insertMove(move)
         }

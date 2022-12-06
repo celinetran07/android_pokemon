@@ -9,6 +9,8 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     val allPoke : Flow<List<Poke>> = pokeDao.getAllPoke()
     val allSprites : Flow<List<Sprites>> = pokeDao.getAllSprites()
     val allMove : Flow<List<Move>> = pokeDao.getAllMoves()
+    val allPokeAndSprites: Flow<List<PokeAndSprites>> = pokeDao.getPokeAndSprites()
+    val allPokeWithMoves : Flow<List<PokeWithMoves>> = pokeDao.getPokeWithMoves()
 
     @Suppress("redundantSuspendModifier")
     @WorkerThread
@@ -43,6 +45,11 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     @WorkerThread
     suspend fun updateLevel(level: Int, name:String){
         pokeDao.updateLevel(level, name)
+    }
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun updateName( name:String,  species:String){
+        pokeDao.updateName(name, species)
     }
     @Suppress("redundantSuspendModifier")
     @WorkerThread

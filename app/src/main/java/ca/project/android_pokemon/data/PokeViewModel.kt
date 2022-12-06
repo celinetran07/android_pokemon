@@ -7,6 +7,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     val allPoke: LiveData<List<Poke>> = repository.allPoke.asLiveData()
     val allSprites: LiveData<List<Sprites>> = repository.allSprites.asLiveData()
     val allMove: LiveData<List<Move>> = repository.allMove.asLiveData()
+    val allPokeAndSprites: LiveData<List<PokeAndSprites>> = repository.allPokeAndSprites.asLiveData()
+    val allPokeWithMoves: LiveData<List<PokeWithMoves>> = repository.allPokeWithMoves.asLiveData()
+
 
     fun insertPoke(poke: Poke) = viewModelScope.launch {
         repository.insertPoke(poke)
@@ -31,6 +34,10 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
 
     fun updateLevel(level: Int, name:String) = viewModelScope.launch {
         repository.updateLevel(level, name)
+    }
+
+    fun updateName( name:String,  species:String) = viewModelScope.launch {
+        repository.updateName(name, species)
     }
     fun updateHp(HP: Int, name:String ) = viewModelScope.launch {
         repository.updateHP(HP, name)
