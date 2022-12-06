@@ -46,7 +46,7 @@ data class Sprites(
     var spritesPokeId: Int
 )
 
-// one to one replationshipA
+// one to one replationship
 data class PokeAndSprites(
     @Embedded val poke: Poke,
     @Relation(

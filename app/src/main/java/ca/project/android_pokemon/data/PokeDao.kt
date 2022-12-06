@@ -14,6 +14,9 @@ interface PokeDao {
     @Query("SELECT * FROM move_table ORDER BY movePokeId ASC")
     fun getAllMoves(): Flow<List<Move>>
 
+    @Query("SELECT * FROM moves_battle_table ORDER BY movesBattlePokeId ASC")
+    fun getMovesBattle(): Flow<List<MovesBattle>>
+
     //join
     @Transaction
     @Query("SELECT * FROM poke_table")
@@ -23,6 +26,10 @@ interface PokeDao {
     @Query("SELECT * FROM poke_table")
     fun getPokeWithMoves(): Flow<List<PokeWithMoves>>
 
+    @Transaction
+    @Query("SELECT * FROM moves_battle_table")
+    fun getPokeAndMovesBattle(): Flow<List<MovesBattle>>
+
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertPoke(poke: Poke)
@@ -30,6 +37,8 @@ interface PokeDao {
     suspend fun insertMove(move: Move)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertSprite(sprites: Sprites)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertMovesBattle(movesBattle: MovesBattle)
 
 
     @Query("SELECT * FROM poke_table WHERE pokemonNumber = :id")

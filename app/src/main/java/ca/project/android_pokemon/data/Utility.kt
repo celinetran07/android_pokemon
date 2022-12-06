@@ -68,6 +68,34 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
     }
 }
 
+public suspend fun fetchMoves(id: Int, pokeViewModel: PokeViewModel, context: Context){
+    var gson = Gson()
+    val apiurl = "https://pokeapi.co/api/v2/move/${id}"
+
+    withContext(Dispatchers.IO) {
+        var data = getHttpConncetion(apiurl)
+        var json = gson.fromJson(data, JsonObject::class.java)
+        var jsonMove = parseMoveData(json)
+        val movesBattleClass = gson.fromJson<MovesBattle>(jsonMove, MovesBattle::class.java)
+        movesBattleClass.movesBattlePokeId = id
+        pokeViewModel.insertMovesBattle(movesBattleClass)
+
+        Log.d("moves api---------", jsonMove.toString())
+        Log.d("moves battle---------", movesBattleClass.damageClass)
+
+
+        withContext(Dispatchers.Main) {
+            if (data == null) {
+                Toast.makeText(context, "no connection", Toast.LENGTH_SHORT)
+                    .show()
+            }
+        }
+    }
+    //        return to main thread
+
+}
+
+
 //     suspend fun checkDB(name: String): Boolean{
 //        var isCheck = false
 //        lifecycleScope.launch {

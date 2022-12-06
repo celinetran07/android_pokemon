@@ -22,8 +22,10 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun insertSprite(sprites: Sprites) = viewModelScope.launch {
         repository.insertSprite(sprites)
     }
+    fun insertMovesBattle(movesBattle: MovesBattle) = viewModelScope.launch {
+        repository.insertMovesBattle(movesBattle)
+    }
 
-    //    test1
     fun findByID(id: Int): LiveData<Poke> {
         return repository.findByID(id)
     }
