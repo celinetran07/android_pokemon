@@ -1,6 +1,8 @@
 package ca.project.android_pokemon
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -8,18 +10,27 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 
 import androidx.recyclerview.widget.RecyclerView
-import ca.project.android_pokemon.data.Pokemon
+import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentChangeTeamBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.IOException
+import java.io.InputStream
+import java.net.URL
 import java.util.Collections
+import javax.net.ssl.HttpsURLConnection
 
 class ChangeTeam : Fragment() {
 
@@ -38,6 +49,15 @@ class ChangeTeam : Fragment() {
     private var bundle:Bundle = Bundle()
     private var pokemons:String? = null
 
+    private var collectionPoks: ArrayList<Poke> = arrayListOf<Poke>()
+    private var collectionPokesImg: ArrayList<Bitmap?> = ArrayList<Bitmap?>()
+    private var collectionPokesImgDictionary:  HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
+
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
+
+
 
     companion object{
         private var flag:Int = 0
@@ -54,7 +74,25 @@ class ChangeTeam : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        lifecycleScope.launch {
+            pokeViewModel.allPoke.observe(viewLifecycleOwner) { pokes ->
+                // Update the cached copy of the words in the adapter.
+                pokes.forEach { poke ->
+                    println("poke data ----------------> " + poke)
+                    collectionPoks.add(poke)
+                }
+            }
+            pokeViewModel.allSprites.observe(viewLifecycleOwner) { sprList ->
+                sprList.forEach { sprite ->
+                    showImg(sprite.front, sprite.spritesPokeId)
+//                   var bitmap = loadImage(sprite.front)
+//                    if (bitmap != null) {
+//                        collectionPokesImgDictionary[sprite.spritesPokeId] = bitmap
+//                    }
+//                    collectionPokesImg.add(bitmap)
+                }
+            }
+        }
         // get pokemon from main menu
         jsonData = arguments?.getString("defaultPokemon")
         var newPokemon = arguments?.getString("NewPoke")
@@ -69,12 +107,12 @@ class ChangeTeam : Fragment() {
         }
 
         // collection of the pokemon
-        if(listPokeInTeam != null){
-            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            if(listPokesInCurrentTeam !=null){
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
-            }
-        }
+//        if(listPokeInTeam != null){
+//            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Pokemon>>(listPokeInTeam, object : TypeToken<ArrayList<Pokemon>>() {}.type )
+//            if(listPokesInCurrentTeam !=null){
+//                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+//            }
+//        }
 
         // show list of pokemon in current team to player
         recyclerView = binding.recyclerView
@@ -105,17 +143,57 @@ class ChangeTeam : Fragment() {
         }
 
         binding.addPoke.setOnClickListener {
+            println("inside poke taem %%%%%%% "+ collectionPoks)
+            println("indide hashp "+ collectionPokesImgDictionary)
             var bundle = Bundle()
             var listPokes = adapter.getCurrentTeam()
             pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type )
 
+            var pokeCollections = gson.toJson(collectionPoks, object : TypeToken<ArrayList<Poke>>() {}.type )
+            var pokeCollectionsImgs = gson.toJson(collectionPokesImg, object : TypeToken<ArrayList<Bitmap>>() {}.type )
             bundle.putString("NewPoke", newPokemon)
             bundle.putString("teamPokes", pokemons)
+            bundle.putString("collectionPokes", pokeCollections)
+            bundle.putString("collectionPokesImgs", pokeCollectionsImgs)
+//            var collectionPokesImgDictionaryStr = gson.toJson(collectionPokesImg, object : TypeToken<HashMap<Int, Bitmap>>() {}.type )
+//            bundle.putString("collectionPokesImgDictionary", collectionPokesImgDictionaryStr)
+
             Navigation.findNavController(it).navigate(R.id.action_CurrentTeam_to_Collection, bundle)
             flag = 1
         }
     }
 
+    // show image
+    private fun showImg(pokemonImg: String, pokeId:Int) {
+
+        lifecycleScope.launch(Dispatchers.IO) {
+            var bitmap: Bitmap? = loadImage(pokemonImg)
+            withContext(Dispatchers.Main) {
+                if(bitmap != null){
+                    collectionPokesImgDictionary[pokeId] = bitmap
+                }
+            }
+        }
+    }
+
+    // load image
+    private fun loadImage(pokemonImg: String): Bitmap? {
+        var bitmap: Bitmap? = null
+        var inputStream: InputStream?
+        try {
+            val url = URL(pokemonImg)
+            val conn: HttpsURLConnection = url.openConnection() as HttpsURLConnection
+            conn.requestMethod = "GET"
+            conn.connect()
+            inputStream = conn.inputStream
+            bitmap = BitmapFactory.decodeStream(inputStream)
+            inputStream.close()
+            conn.disconnect()
+        } catch (e: IOException) {
+            e.printStackTrace()
+        }
+        return bitmap
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

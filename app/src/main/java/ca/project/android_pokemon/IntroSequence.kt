@@ -78,7 +78,7 @@ class IntroSequence () : Fragment() {
         when (binding.pokemonRg.checkedRadioButtonId){
             R.id.bulbasaur_btn-> species = "charmander"
             R.id.charmander_btn -> species = "bulbasaur"
-            R.id.squirtle_btn -> species = "torrent"
+            R.id.squirtle_btn -> species = "squirtle"
         }
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species,name)
@@ -86,19 +86,31 @@ class IntroSequence () : Fragment() {
         GlobalScope.launch{
 
             activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
+
+            activity?.let { handleThreading("charmander", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("squirtle", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("ivysaur", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("charmeleon", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("charizard", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("wartortle", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("blastoise", pokeViewModel, it.applicationContext) }
+
+
+
             pokeViewModel.updateName( name, species)
 
 //            pokeViewModel.updateLevel(10, name)
 //            pokeViewModel.updateHp(30, name )
 //            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
+
 //            withContext(Dispatchers.Main) {}
         }
         Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
-        lifecycleScope.launch{
-            pokeViewModel.findMovesBattleByID(1).observe(viewLifecycleOwner){
-                    poke-> Log.d("findByMoveBattle---------",poke.damageClass+", "+poke.name)
-            }
-        }
+//        lifecycleScope.launch{
+//            pokeViewModel.findMovesBattleByID(1).observe(viewLifecycleOwner){
+////                    poke-> Log.d("findByMoveBattle---------",poke.damageClass+", "+poke.name)
+//            }
+//        }
     }
 
 

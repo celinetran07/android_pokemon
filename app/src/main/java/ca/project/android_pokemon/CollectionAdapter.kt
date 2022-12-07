@@ -1,65 +1,82 @@
 package ca.project.android_pokemon
 
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.ScrollView
+import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
+import androidx.core.view.drawToBitmap
 import androidx.recyclerview.widget.RecyclerView
-import androidx.transition.Visibility
-import ca.project.android_pokemon.data.Poke
-import ca.project.android_pokemon.data.Pokemon
+import ca.project.android_pokemon.data.*
 
 
-class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList<Pokemon>):RecyclerView.Adapter<CollectionAdapter.ViewHolder> (){
-    companion object{
+class CollectionAdapter(
+    var collectionPokes: ArrayList<Poke>,
+    var current_pokemons: ArrayList<Poke>,
+    var listCurrentPokemonImg: HashMap<Int, Bitmap?>
+
+) : RecyclerView.Adapter<CollectionAdapter.ViewHolder>() {
+    companion object {
         private var pokemons = ArrayList<Pokemon>()
     }
-    class ViewHolder(v: View):RecyclerView.ViewHolder(v){
+
+
+    class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         val pokeCenter = v.findViewById<ConstraintLayout>(R.id.poke_center)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.poke_center_items,parent, false)
+        println(collectionPokes)
+        val v =
+            LayoutInflater.from(parent.context).inflate(R.layout.poke_center_items, parent, false)
         return ViewHolder(v)
     }
 
-
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val pokemon = pokemons[position]
+        val pokemon = collectionPokes[position]
+
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
-                "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
-                "Max HP: ${pokemon.maxHP}"
+                "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
+                "Current HP: ${pokemon.baseStateMaxHp}    Max HP: ${pokemon.baseStateMaxHp}"
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
+        holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage).setImageBitmap(listCurrentPokemonImg[pokemon.pokemonNumber])
+//        pokemon.pokemonNumber
+//        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).background = BitmapDrawable(listCurrentPokemonImg[position])
+
         var theme = holder.pokeCenter.resources.newTheme()
         var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
 
         var temp_team = current_pokemons
-        for (poke in temp_team){
-            poke.currentHP = poke.maxHP
-        }
+//        for (poke in temp_team){
+//            poke.currentHP = poke.maxHP
+//        }
         var flag = 0
-        if(temp_team.contains(pokemon)){
+        if (temp_team.contains(pokemon)) {
 //            holder.pokeCenter.visibility = View.GONE
-            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(Color.GRAY)
-            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(Color.BLACK)
-        }else{
-            holder.pokeCenter.setOnClickListener{
-                if(current_pokemons.size < 6){
-                    if(flag == 0){
-                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(color)
-                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(Color.WHITE)
+            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                .setBackgroundColor(Color.GRAY)
+            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                .setTextColor(Color.BLACK)
+        } else {
+            holder.pokeCenter.setOnClickListener {
+                if (current_pokemons.size < 6) {
+                    if (flag == 0) {
+                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                            .setBackgroundColor(color)
+                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                            .setTextColor(Color.WHITE)
                         current_pokemons.add(pokemon)
                         flag = 1
                     } else {
-                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setBackgroundColor(Color.WHITE)
-                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).setTextColor(Color.BLACK)
+                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                            .setBackgroundColor(Color.WHITE)
+                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                            .setTextColor(Color.BLACK)
                         current_pokemons.remove(pokemon)
                         flag = 0
                     }
@@ -68,19 +85,13 @@ class CollectionAdapter(var newPokemon: Pokemon?, var current_pokemons:ArrayList
         }
     }
 
-    override fun getItemCount(): Int = pokemons.size
+    override fun getItemCount(): Int = collectionPokes.size
 
-    fun addPoke(): ArrayList<Pokemon> {
+    fun addPoke(): ArrayList<Poke> {
         return current_pokemons
     }
-    fun savePoke():ArrayList<Pokemon>{
-        var tmp = newPokemon
-        if(newPokemon != null){
-            pokemons.add(newPokemon!!)
-            tmp!!.name = "wwwww"
-            tmp.currentHP = newPokemon!!.maxHP
-            pokemons.add(tmp!!)
-        }
-        return pokemons
-    }
+//    fun pokeImage(): HashMap<Int, Bitmap>{
+//        return ;
+//    }
 }
+
