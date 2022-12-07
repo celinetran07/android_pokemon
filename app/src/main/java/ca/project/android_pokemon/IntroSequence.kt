@@ -86,12 +86,19 @@ class IntroSequence () : Fragment() {
         GlobalScope.launch{
 
             activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
-            pokeViewModel.updateNewInfo(10, "william", 100,"bulbasaur")
-            pokeViewModel.updateHp(30, "william" )
+            pokeViewModel.updateName( name, species)
+
+//            pokeViewModel.updateLevel(10, name)
+//            pokeViewModel.updateHp(30, name )
+//            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
 //            withContext(Dispatchers.Main) {}
         }
         Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
-
+        lifecycleScope.launch{
+            pokeViewModel.findMovesBattleByID(1).observe(viewLifecycleOwner){
+                    poke-> Log.d("findByMoveBattle---------",poke.damageClass+", "+poke.name)
+            }
+        }
     }
 
 

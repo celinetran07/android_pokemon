@@ -11,17 +11,24 @@ interface PokeDao {
     @Query("SELECT * FROM sprites_table ORDER BY spritesPokeId ASC")
     fun getAllSprites() : Flow<List<Sprites>>
 
+    @Query("SELECT * FROM move_table ORDER BY movePokeId ASC")
+    fun getAllMoves(): Flow<List<Move>>
+
+    @Query("SELECT * FROM moves_battle_table ORDER BY movesBattlePokeId ASC")
+    fun getMovesBattle(): Flow<List<MovesBattle>>
+
     //join
     @Transaction
     @Query("SELECT * FROM poke_table")
     fun getPokeAndSprites(): Flow<List<PokeAndSprites>>
 
-    @Query("SELECT * FROM move_table ORDER BY movePokeId ASC")
-    fun getAllMoves(): Flow<List<Move>>
-
     @Transaction
     @Query("SELECT * FROM poke_table")
     fun getPokeWithMoves(): Flow<List<PokeWithMoves>>
+
+    @Transaction
+    @Query("SELECT * FROM moves_battle_table")
+    fun getPokeAndMovesBattle(): Flow<List<MovesBattle>>
 
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
@@ -30,26 +37,40 @@ interface PokeDao {
     suspend fun insertMove(move: Move)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertSprite(sprites: Sprites)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertMovesBattle(movesBattle: MovesBattle)
 
 
     @Query("SELECT * FROM poke_table WHERE pokemonNumber = :id")
     fun findByID(id:Int): Flow<Poke>?
 
-
-
     @Query("SELECT * FROM poke_table WHERE species = :specie")
     fun findBySpecies(specie:String): Flow<Poke>
+
+    @Query("SELECT * FROM moves_battle_table WHERE movesBattlePokeId = :id")
+    fun findMovesBattleByID(id:Int): Flow<MovesBattle>?
+
 
     @Query("DELETE FROM poke_table")
     suspend fun deleteAll()
 
 
-//    update level, name, experience
-    @Query("UPDATE poke_table SET level=:level, name=:name, experience=:experience " +
-            "WHERE species = :specie")
-    suspend fun updateNewInfo(level: Int, name:String, experience:Int, specie:String)
+//    update level
+    @Query("UPDATE poke_table SET level=:level WHERE name=:name")
+    suspend fun updateLevel(level: Int, name:String)
+
+    @Query("UPDATE poke_table SET name=:name WHERE species=:species")
+    suspend fun updateName(name: String, species:String)
+
 
     //   update level, name, experience
     @Query("UPDATE poke_table SET baseStateMaxHp =:hp WHERE name = :newname " )
     suspend fun updateHP(hp: Int, newname:String)
+
+    @Query("UPDATE poke_table SET baseExperienceReward=:experience, baseStatDefense=:defense, " +
+            "baseStatSpecialAttack=:specialAttack, baseStatSpecialDefense=:specialDefense, " +
+            "baseStatSpeed=:speed, baseStateAttack=:attack, baseStateMaxHp=:hp " +
+            "WHERE name=:newname ")
+    suspend fun updateStatistic(experience: Int, defense:Int, specialAttack:Int, specialDefense:Int,
+                                speed:Int, attack:Int, hp:Int, newname:String)
 }

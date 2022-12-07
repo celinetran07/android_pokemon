@@ -7,6 +7,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     val allPoke: LiveData<List<Poke>> = repository.allPoke.asLiveData()
     val allSprites: LiveData<List<Sprites>> = repository.allSprites.asLiveData()
     val allMove: LiveData<List<Move>> = repository.allMove.asLiveData()
+    val allPokeAndSprites: LiveData<List<PokeAndSprites>> = repository.allPokeAndSprites.asLiveData()
+    val allPokeWithMoves: LiveData<List<PokeWithMoves>> = repository.allPokeWithMoves.asLiveData()
+
 
     fun insertPoke(poke: Poke) = viewModelScope.launch {
         repository.insertPoke(poke)
@@ -19,8 +22,10 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun insertSprite(sprites: Sprites) = viewModelScope.launch {
         repository.insertSprite(sprites)
     }
+    fun insertMovesBattle(movesBattle: MovesBattle) = viewModelScope.launch {
+        repository.insertMovesBattle(movesBattle)
+    }
 
-    //    test1
     fun findByID(id: Int): LiveData<Poke> {
         return repository.findByID(id)
     }
@@ -28,13 +33,24 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun findBySpecies(specie:String):LiveData<Poke> {
         return repository.findBySpecies(specie)
     }
+    fun findMovesBattleByID(id: Int): LiveData<MovesBattle> {
+        return repository.findMovesBattleByID(id)
+    }
+    fun updateLevel(level: Int, name:String) = viewModelScope.launch {
+        repository.updateLevel(level, name)
+    }
 
-    fun updateNewInfo(level: Int, name:String, experience:Int, species:String) = viewModelScope.launch {
-        repository.updateNewInfo(level, name, experience,species)
+    fun updateName( name:String,  species:String) = viewModelScope.launch {
+        repository.updateName(name, species)
     }
     fun updateHp(HP: Int, name:String ) = viewModelScope.launch {
         repository.updateHP(HP, name)
     }
+    fun updateStatistic(experience: Int, defense:Int, specialAttack:Int, specialDefense:Int,
+                        speed:Int, attack:Int, hp:Int, newname:String) =viewModelScope.launch {
+         repository.updateStatistic(experience,defense,specialAttack,specialDefense,speed,attack,hp,newname)
+    }
+
 
 }
 

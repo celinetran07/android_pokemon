@@ -18,9 +18,9 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 //--------------------fetch from API-----------------------
-private fun getHttpConncetion(species: String) : String? {
+private fun getHttpConncetion(apiurl: String) : String? {
 
-    val url = URL("https://pokeapi.co/api/v2/pokemon/${species}")
+    val url = URL(apiurl)
     val conn = url.openConnection() as HttpURLConnection
     conn.requestMethod = "GET"
     conn.connect()
@@ -34,20 +34,20 @@ private fun getHttpConncetion(species: String) : String? {
 }
 public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel, context: Context ){
     var gson = Gson()
+    val apiurl = "https://pokeapi.co/api/v2/pokemon/${species}"
+
     withContext(Dispatchers.IO) {
-        var data = getHttpConncetion(species)
+        var data = getHttpConncetion(apiurl)
         var jObj = gson.fromJson(data, JsonObject::class.java)
         var pokemonJson = parsePokemonData(jObj)
         val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
-        pokeclass.level = 0
-        pokeclass.experience =0
+        pokeclass.level = 5
         pokeclass.name = ""
         var spritesJson = pokemonJson["sprites"]
         var spriteclass = gson.fromJson<Sprites>(spritesJson, Sprites::class.java)
         spriteclass.spritesPokeId = pokeclass.pokemonNumber
-        Log.d("spriteJson---------------------", spriteclass.toString())
         var moveJson = pokemonJson["moves"]
-        Log.d("moveJson---------------------", moveJson.isJsonArray.toString())
+//        Log.d("moveJson---------------------", moveJson.isJsonArray.toString())
         var movesclass = mutableListOf<Move>()
         moveJson.asJsonArray.forEach { type ->
             var move = gson.fromJson<Move>(type, Move::class.java)
@@ -57,6 +57,7 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         }
         pokeViewModel.insertPoke(pokeclass)
         pokeViewModel.insertSprite(spriteclass)
+        fetchMoves(pokeclass.pokemonNumber, pokeViewModel, context)
 //        return to main thread
         withContext(Dispatchers.Main) {
             if (data == null) {
@@ -66,6 +67,21 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         }
     }
 }
+
+suspend fun fetchMoves(id: Int, pokeViewModel: PokeViewModel, context: Context){
+    var gson = Gson()
+    val apiurl = "https://pokeapi.co/api/v2/move/${id}"
+
+    withContext(Dispatchers.IO) {
+        var data = getHttpConncetion(apiurl)
+        var json = gson.fromJson(data, JsonObject::class.java)
+        var jsonMove = parseMoveData(json)
+        val movesBattleClass = gson.fromJson<MovesBattle>(jsonMove, MovesBattle::class.java)
+        movesBattleClass.movesBattlePokeId = id
+        pokeViewModel.insertMovesBattle(movesBattleClass)
+    }
+}
+
 
 //     suspend fun checkDB(name: String): Boolean{
 //        var isCheck = false
