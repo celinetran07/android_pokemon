@@ -88,7 +88,6 @@ class IntroSequence () : Fragment() {
             activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
             pokeViewModel.updateName( name, species)
 
-
 //            pokeViewModel.updateLevel(10, name)
 //            pokeViewModel.updateHp(30, name )
 //            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
