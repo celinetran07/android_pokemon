@@ -16,7 +16,7 @@ import ca.project.android_pokemon.data.*
 
 class CollectionAdapter(
     var collectionPokes: ArrayList<Poke>,
-    var current_pokemons: ArrayList<Poke>,
+    var current_pokemons: ArrayList<Poke?>,
     var listCurrentPokemonImg: HashMap<Int, Bitmap?>
 
 ) : RecyclerView.Adapter<CollectionAdapter.ViewHolder>() {
@@ -87,11 +87,17 @@ class CollectionAdapter(
 
     override fun getItemCount(): Int = collectionPokes.size
 
-    fun addPoke(): ArrayList<Poke> {
+    fun addPoke(): ArrayList<Poke?> {
         return current_pokemons
     }
-//    fun pokeImage(): HashMap<Int, Bitmap>{
-//        return ;
-//    }
+    fun pokeImage(): HashMap<Int, Bitmap?>{
+        var bitMapHashMap = HashMap<Int, Bitmap?>()
+        for ( poke in current_pokemons){
+            if (poke != null) {
+                bitMapHashMap[poke.pokemonNumber] = listCurrentPokemonImg[poke.pokemonNumber]
+            }
+        }
+        return bitMapHashMap
+    }
 }
 

@@ -22,17 +22,17 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 class CollectionFragment : Fragment() {
+
+    private val binding get() = _binding!!
     private var _binding: FragmentCollectionBinding? = null
+
     private lateinit var recyclerView: RecyclerView
     private var gson = Gson()
     private lateinit var adapter: CollectionAdapter
 
-    private val binding get() = _binding!!
-    private var listCurrentPokemon: ArrayList<Poke> = ArrayList<Poke>()
-    private var listCurrentPokemonImg: ArrayList<Bitmap> = ArrayList<Bitmap>()
-
-    private var newPokemon: Pokemon? = null
-    private var collectionPokesImgDictionary:  HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
+    private var listCurrentPokemon: ArrayList<Poke?> = ArrayList<Poke?>()
+    private var collectionPokes: ArrayList<Poke> = ArrayList<Poke>()
+    private var collectionPokesImgDictionary: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
 
 
     override fun onCreateView(
@@ -46,51 +46,45 @@ class CollectionFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        var pokes = arguments?.getString("collectionPokes")
-        var listPokeInTeam = arguments?.getString("teamPokes")
-        var collectionPokesImgs = arguments?.getString("collectionPokesImgs")
+        // get image of all pokemons
         var collectionPokesImgDictionaryStr = arguments?.getString("collectionPokesImgDictionary")
-
-        if(collectionPokesImgDictionaryStr != null){
-            var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(collectionPokesImgDictionaryStr, object : TypeToken<HashMap<Int, Bitmap?>>() {}.type )
+        if (collectionPokesImgDictionaryStr != null) {
+            var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(
+                collectionPokesImgDictionaryStr,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
             collectionPokesImgDictionary = collectionPokesImgDictionaryTemporal
         }
+
+        // get collection of pokemons
+        var pokes = arguments?.getString("collectionPokes")
         if (pokes != null) {
-            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
+            var listPokes = gson.fromJson<ArrayList<Poke>>(
                 pokes,
                 object : TypeToken<ArrayList<Poke>>() {}.type
             )
-            if (listPokesInCurrentTeam != null) {
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
-            }
-        }
-        // added images
-        if (collectionPokesImgs != null) {
-            var listPokesImgs = gson.fromJson<ArrayList<Bitmap>>(
-                collectionPokesImgs,
-                object : TypeToken<ArrayList<Bitmap>>() {}.type
-            )
-            if (listPokeInTeam != null) {
-                listCurrentPokemonImg.addAll(listPokesImgs)
-            }
+            println("poke inside collection "+ listPokes)
+            collectionPokes.addAll(listPokes)
+
+//            println("poke inside collection "+ collectionPokes)
         }
 
+        // get current team of pokemons
+        var listPokeInTeam = arguments?.getString("teamPokes")
         if (listPokeInTeam != null) {
-//            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
-//                listPokeInTeam,
-//                object : TypeToken<ArrayList<Pokemon>>() {}.type
-//            )
-//            if (listPokesInCurrentTeam != null) {
-//                listCurrentPokemon.addAll(listPokesInCurrentTeam)
-//            }
+            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke?>>(
+                listPokeInTeam,
+                object : TypeToken<ArrayList<Poke?>>() {}.type
+            )
+            listCurrentPokemon.addAll(listPokesInCurrentTeam)
         }
 
 
         // show list of pokemon in current team to player
         recyclerView = binding.recyclerView
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        adapter = CollectionAdapter(listCurrentPokemon, listCurrentPokemon, collectionPokesImgDictionary)
+        adapter =
+            CollectionAdapter(collectionPokes, listCurrentPokemon, collectionPokesImgDictionary)
         recyclerView.adapter = adapter
 
 
@@ -126,44 +120,18 @@ class CollectionFragment : Fragment() {
     // go back to the current team
     fun backToTeam() {
         var teamPokes = adapter.addPoke()
+        var teamPokeImage = adapter.pokeImage()
         var pokemons = gson.toJson(teamPokes, object : TypeToken<ArrayList<Poke>>() {}.type)
+        var pokeImgs = gson.toJson(teamPokeImage, object : TypeToken<HashMap<Int, Bitmap>>() {}.type)
+
         var bundle = Bundle()
         bundle.putString("teamPokes", pokemons)
+        bundle.putString("teamPokesImgs", pokeImgs)
         findNavController().navigate(R.id.action_Collection_to_PokeCenter, bundle)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-    // show image
-    private fun showImg(pokemonImg: String) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            var bitmap: Bitmap? = loadImage(pokemonImg)
-            withContext(Dispatchers.Main) {
-                if (bitmap != null) {
-                   listCurrentPokemonImg.add(bitmap)
-                }
-            }
-        }
-    }
-
-    // load image
-    private fun loadImage(pokemonImg: String): Bitmap? {
-        var bitmap: Bitmap? = null
-        var inputStream: InputStream?
-        try {
-            val url = URL(pokemonImg)
-            val conn: HttpsURLConnection = url.openConnection() as HttpsURLConnection
-            conn.requestMethod = "GET"
-            conn.connect()
-            inputStream = conn.inputStream
-            bitmap = BitmapFactory.decodeStream(inputStream)
-            inputStream.close()
-            conn.disconnect()
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return bitmap
     }
 }
