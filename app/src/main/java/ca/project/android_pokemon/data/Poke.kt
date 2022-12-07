@@ -19,6 +19,7 @@ data class Poke(
     val types: List<String>,
     var name: String,
     var level: Int,
+    var currentHp: Int,
 
     )
 @Entity(tableName = "move_table", primaryKeys = ["move"])

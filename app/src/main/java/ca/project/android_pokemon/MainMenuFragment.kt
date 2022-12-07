@@ -76,9 +76,6 @@ class MainMenuFragment : Fragment(){
             flag ++
         }
 
-        binding.btnPokeMart.setOnClickListener {
-            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
-        }
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
