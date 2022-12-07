@@ -129,7 +129,9 @@ class ChangeTeam : Fragment() {
             var listPokes = adapter.getCurrentTeam()
             pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
 
+            var pokeImage = gson.toJson(collectionPokesImgDictionary, object : TypeToken<HashMap<Int, Bitmap?>>() {}.type)
             bundle.putString("teamPokes", pokemons)
+            bundle.putString("teamPokesImgs", pokeImage)
             println("list pokes " + pokemons)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
         }
