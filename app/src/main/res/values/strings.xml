@@ -55,5 +55,6 @@
 
     <string name="potion">20 HP</string>
     <string name="use_potion">Use</string>
+    <string name="notRemoveInfo">You can not remove your last pokemon</string>
 
 </resources>
