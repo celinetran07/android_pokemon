@@ -9,6 +9,9 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     val allPoke : Flow<List<Poke>> = pokeDao.getAllPoke()
     val allSprites : Flow<List<Sprites>> = pokeDao.getAllSprites()
     val allMove : Flow<List<Move>> = pokeDao.getAllMoves()
+    val allPokeAndSprites: Flow<List<PokeAndSprites>> = pokeDao.getPokeAndSprites()
+    val allPokeWithMoves : Flow<List<PokeWithMoves>> = pokeDao.getPokeWithMoves()
+    val allMovesBattles: Flow<List<MovesBattle>> = pokeDao.getMovesBattle()
 
     @Suppress("redundantSuspendModifier")
     @WorkerThread
@@ -26,6 +29,12 @@ class PokeRepository(private val pokeDao: PokeDao)  {
         pokeDao.insertMove(move)
     }
 
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun  insertMovesBattle(movesBattle: MovesBattle){
+        pokeDao.insertMovesBattle(movesBattle)
+    }
+
     //retrieve Item from the respository
     @Suppress("redundantSuspendModifier")
     @WorkerThread
@@ -38,12 +47,31 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     fun findBySpecies(specie: String):LiveData<Poke>{
         return pokeDao.findBySpecies(specie).asLiveData()
     }
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    fun findMovesBattleByID(id: Int): LiveData<MovesBattle> {
+        return pokeDao.findMovesBattleByID(id)?.asLiveData()!!
+    }
 
     @Suppress("redundantSuspendModifier")
     @WorkerThread
-    suspend fun updateNewInfo(level: Int, name:String, experience:Int, species:String){
-        pokeDao.updateNewInfo(level, name, experience, species)
+    suspend fun updateLevel(level: Int, name:String){
+        pokeDao.updateLevel(level, name)
     }
-
-
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun updateName( name:String,  species:String){
+        pokeDao.updateName(name, species)
+    }
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun updateHP(hp:Int, name:String){
+        pokeDao.updateHP(hp, name)
+    }
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun updateStatistic(experience: Int, defense:Int, specialAttack:Int, specialDefense:Int,
+                                speed:Int, attack:Int, hp:Int, newname:String){
+        pokeDao.updateStatistic(experience,defense,specialAttack,specialDefense,speed,attack,hp,newname)
+    }
 }   

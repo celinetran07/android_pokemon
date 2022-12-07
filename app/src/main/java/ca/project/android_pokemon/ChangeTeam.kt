@@ -155,8 +155,8 @@ class ChangeTeam : Fragment() {
             bundle.putString("teamPokes", pokemons)
             bundle.putString("collectionPokes", pokeCollections)
             bundle.putString("collectionPokesImgs", pokeCollectionsImgs)
-            var collectionPokesImgDictionaryStr = gson.toJson(collectionPokesImg, object : TypeToken<HashMap<Int, Bitmap>>() {}.type )
-            bundle.putString("collectionPokesImgDictionary", collectionPokesImgDictionaryStr)
+//            var collectionPokesImgDictionaryStr = gson.toJson(collectionPokesImg, object : TypeToken<HashMap<Int, Bitmap>>() {}.type )
+//            bundle.putString("collectionPokesImgDictionary", collectionPokesImgDictionaryStr)
 
             Navigation.findNavController(it).navigate(R.id.action_CurrentTeam_to_Collection, bundle)
             flag = 1

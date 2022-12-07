@@ -15,20 +15,17 @@ data class Poke(
     val baseStatSpeed: Int,
     val baseStateAttack: Int,
     val baseStateMaxHp: Int,
-//    val moves: List<Move>,
     val species: String ,
-//    val sprites: Sprites,
     val types: List<String>,
     var name: String,
     var level: Int,
-    var experience: Int,
 
-)
+    )
 @Entity(tableName = "move_table", primaryKeys = ["move"])
 data class Move(
     val level_learned_at: Int,
     val move: String,
-    var movePokeId: Int
+    var movePokeId: Int,
 )
 
 // one to many relationship
@@ -37,7 +34,6 @@ data class PokeWithMoves(
     @Relation(
         parentColumn = "pokemonNumber",
         entity = Move::class,
-//        add foreign key in Move to match primary key in Pokemon
         entityColumn = "movePokeId"
     )
     val moves: List<Move>
@@ -50,7 +46,7 @@ data class Sprites(
     var spritesPokeId: Int
 )
 
-// one to one replationshipA
+// one to one replationship
 data class PokeAndSprites(
     @Embedded val poke: Poke,
     @Relation(

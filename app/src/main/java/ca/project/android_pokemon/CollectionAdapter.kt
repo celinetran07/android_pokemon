@@ -6,6 +6,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.drawToBitmap
@@ -43,6 +44,7 @@ class CollectionAdapter(
                 "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
                 "Current HP: ${pokemon.baseStateMaxHp}    Max HP: ${pokemon.baseStateMaxHp}"
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
+        holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage).setImageBitmap(listCurrentPokemonImg[pokemon.pokemonNumber])
 //        pokemon.pokemonNumber
 //        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).background = BitmapDrawable(listCurrentPokemonImg[position])
 
@@ -88,8 +90,8 @@ class CollectionAdapter(
     fun addPoke(): ArrayList<Poke> {
         return current_pokemons
     }
-    fun pokeImage(): HashMap<Int, Bitmap>{
-        return ;
-    }
+//    fun pokeImage(): HashMap<Int, Bitmap>{
+//        return ;
+//    }
 }
 
