@@ -47,6 +47,9 @@ interface PokeDao {
     @Query("SELECT * FROM poke_table WHERE species = :specie")
     fun findBySpecies(specie:String): Flow<Poke>
 
+    @Query("SELECT * FROM poke_table WHERE name = :name")
+    fun findByName(name:String): Flow<Poke>
+
     @Query("SELECT * FROM moves_battle_table WHERE movesBattlePokeId = :id")
     fun findMovesBattleByID(id:Int): Flow<MovesBattle>?
 

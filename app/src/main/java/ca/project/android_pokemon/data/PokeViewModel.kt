@@ -33,6 +33,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun findBySpecies(specie:String):LiveData<Poke> {
         return repository.findBySpecies(specie)
     }
+    fun findByName(name:String):LiveData<Poke> {
+        return repository.findByName(name)
+    }
     fun findMovesBattleByID(id: Int): LiveData<MovesBattle> {
         return repository.findMovesBattleByID(id)
     }

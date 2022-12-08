@@ -7,14 +7,21 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.transition.Visibility
-import ca.project.android_pokemon.data.Pokemon
+import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -32,7 +39,11 @@ class MainMenuFragment : Fragment(){
     private var listPokeInTeam:String? = null
     private var listPokeInPokeCenter:String? = null
     private var gson = Gson()
-
+    private var pokeName : String? = null
+    private var myPoke : Poke? = null
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -41,6 +52,11 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
+
+        //shirley ----------test on pass name to get data----------------------
+        pokeName = arguments?.getString("defaultPokemon")
+
+
     }
 
     override fun onCreateView(
@@ -55,8 +71,30 @@ class MainMenuFragment : Fragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        //shirley ----------test on pass name to get data----------------------
+        lifecycleScope.launch{
+            pokeName?.let {
+                pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
+                    if(poke != null) {
+                        myPoke = poke
+                        Log.d("findByName in Main---------", myPoke?.name + ", " + myPoke?.types.toString())
+                    }
+                }
+            }
+//            withContext(Dispatchers.Main) {
+//                if (myPoke == null) {
+//                    Toast.makeText(context, "my pokemon is not exist", Toast.LENGTH_LONG).show()
+//                }else{
+//                    Toast.makeText(context, "my name is " + myPoke?.name, Toast.LENGTH_LONG).show()
+//                }
+//
+//            }
+        }
+        //---------------------------------------------------------
+
         listPokeInTeam = arguments?.getString("teamPokes")
-        if(flag > 0){
+        if(flag > 0 ){
             binding.btnPokeCenter.visibility = View.VISIBLE
         }
 

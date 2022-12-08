@@ -54,7 +54,7 @@
 
                 <RadioButton
                     android:id="@+id/bulbasaur_btn"
-                    android:text="@string/balbsaur_name"
+                    android:text="@string/bulbasaur"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:button="@drawable/bulbasaur">
