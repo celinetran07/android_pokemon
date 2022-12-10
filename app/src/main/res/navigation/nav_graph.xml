@@ -64,15 +64,13 @@
         tools:layout="@layout/fragment_change_team">
 
         <action
-            android:id="@+id/action_CurrentTeam_to_MainMenu"
-            app:destination="@id/MainMenuFragment"
-            app:popUpTo="@id/MainMenuFragment"
-            app:popUpToInclusive="true" />
-        <action
             android:id="@+id/action_CurrentTeam_to_Collection"
             app:destination="@id/CollectionFragment"
             app:popUpTo="@id/CollectionFragment"
             app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_ChangeTeamsFragment_to_battleFragment"
+            app:destination="@id/battleFragment" />
     </fragment>
 
     <fragment

@@ -131,7 +131,7 @@ class ChangeTeam : Fragment() {
 
             bundle.putString("teamPokes", pokemons)
             println("list pokes " + pokemons)
-            findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
+            findNavController().navigate(R.id.action_ChangeTeamsFragment_to_battleFragment, bundle)
         }
 
         binding.addPoke.setOnClickListener {
