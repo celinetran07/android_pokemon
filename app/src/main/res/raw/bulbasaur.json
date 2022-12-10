@@ -22,16 +22,16 @@
       "level_learned_at": 1
     },
     {
-      "move": "vine-whip",
+      "move": "vinewhip",
       "level_learned_at": 13
     },
     {
-      "move": "razor-leaf",
-      "level_learned_at": 27
+      "move": "tailwhip",
+      "level_learned_at": 1
     },
     {
-      "move": "solar-beam",
-      "level_learned_at": 48
+      "move": "bubble",
+      "level_learned_at": 2
     }
   ]
 }

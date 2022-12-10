@@ -23,10 +23,6 @@
     {
       "move": "ember",
       "level_learned_at": 9
-    },
-    {
-      "move": "slash",
-      "level_learned_at": 30
     }
   ]
 }

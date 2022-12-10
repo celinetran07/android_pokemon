@@ -17,20 +17,12 @@
       "level_learned_at": 1
     },
     {
-      "move": "tail-whip",
+      "move": "tailwhip",
       "level_learned_at": 1
     },
     {
       "move": "bubble",
       "level_learned_at": 8
-    },
-    {
-      "move": "water-gun",
-      "level_learned_at": 15
-    },
-    {
-      "move": "bite",
-      "level_learned_at": 22
     }
   ]
 }
