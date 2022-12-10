@@ -16,6 +16,5 @@ data class Pokemon(
     var specialDefense : Float,
     var speed : Float,
     val pokemonNumber : Int,
-    //val moves : JSONArray,
     val moves : ArrayList<Moves>,
 )
