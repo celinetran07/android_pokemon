@@ -62,6 +62,6 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="moveAddedMgs">Move added to moves list</string>
-    <string name="changeMoveMsg">Choose one of the existing moves to replace with </string>
+    <string name="changeMoveMsg">Change Move with </string>
     <string name="replaceMoveMsg"> has been replaced by </string>
 </resources>
