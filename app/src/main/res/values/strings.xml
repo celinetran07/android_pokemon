@@ -57,4 +57,11 @@
     <string name="use_potion">Use</string>
     <string name="notRemoveInfo">You can not remove your last pokemon</string>
 
+    <string name="newMove">Move: </string>
+    <string name="newMoveMsg">Would you like to learn this new move?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="moveAddedMgs">Move added to moves list</string>
+    <string name="changeMoveMsg">Choose one of the existing moves to replace with </string>
+    <string name="replaceMoveMsg"> has been replaced by </string>
 </resources>
