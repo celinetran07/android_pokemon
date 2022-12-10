@@ -1,7 +1,6 @@
 package ca.project.android_pokemon
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -19,7 +18,6 @@ import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.*
-import kotlin.math.floor
 import kotlin.math.pow
 
 
@@ -28,13 +26,13 @@ import kotlin.math.pow
  * Use the [IntroSequence.newInstance] factory method to
  * create an instance of this fragment.
  */
-class IntroSequence () : Fragment() {
+class IntroSequence() : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var outputJsonPokemon = JSONObject.NULL
-    private var outputJsonMoves = JSONObject.NULL
+    public var outputJsonMoves = JSONObject.NULL
     public lateinit var newPokemon: Pokemon
-    private lateinit var initialMoveSList: JSONArray
-    private var gson  = Gson()
+    public lateinit var initialMovesList: JSONArray
+    private var gson = Gson()
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
@@ -65,9 +63,9 @@ class IntroSequence () : Fragment() {
 //                }
 //                }
 
-                val pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type)
-                bundle.putString("defaultPokemon", pokemon)
-                view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
+            val pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type)
+            bundle.putString("defaultPokemon", pokemon)
+            view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
         }
     }
 
@@ -82,7 +80,7 @@ class IntroSequence () : Fragment() {
         val name = binding.pkNameEt.text.toString()
         createPokemon(5, species, name)
 
-        updateLevel(2621)
+        // updateLevel(2621)
 
 
 //shirley-----------------------------call fetch data-------------------------------
@@ -103,10 +101,10 @@ class IntroSequence () : Fragment() {
 //                Log.d("findByMoveBattle---------", poke.name)
 //            }
 //        }
-}
+    }
 
     //gets attributes from json file and provided name,level and species to create new pokemon
-    private fun createPokemon( level: Int, species: String, pName: String = "") {
+    private fun createPokemon(level: Int, species: String, pName: String = "") {
         readFile(species, "pokemon")
         var name = ""
         val jsonObject = outputJsonPokemon as JSONObject
@@ -117,14 +115,16 @@ class IntroSequence () : Fragment() {
         val currentHP = ((jsonObject.get("baseStateMaxHp") as Number).toFloat() * (50 + level) / 50)
         val attack = ((jsonObject.get("baseStateAttack") as Number).toFloat() * (50 + level) / 50)
         val defense = ((jsonObject.get("baseStatDefense") as Number).toFloat() * (50 + level) / 50)
-        val specialAttack = ((jsonObject.get("baseStatSpecialAttack") as Number).toFloat() * (50 + level) / 50)
-        val specialDefence = ((jsonObject.get("baseStatSpecialDefense") as Number).toFloat() * (50 + level) / 50)
+        val specialAttack =
+            ((jsonObject.get("baseStatSpecialAttack") as Number).toFloat() * (50 + level) / 50)
+        val specialDefence =
+            ((jsonObject.get("baseStatSpecialDefense") as Number).toFloat() * (50 + level) / 50)
         val speed = ((jsonObject.get("baseStatSpeed") as Number).toFloat() * (50 + level) / 50)
 
         val pokemonNumber = jsonObject.get("pokemonNumber") as Int
         val types = jsonObject.getJSONArray("types") as JSONArray
-        initialMoveSList = jsonObject.getJSONArray("moves") as JSONArray
-        val moves = getMoves(initialMoveSList, level)
+        initialMovesList = jsonObject.getJSONArray("moves") as JSONArray
+        val moves = getMoves(initialMovesList, level)
 
         if (pName == "")
             name = species
@@ -141,7 +141,7 @@ class IntroSequence () : Fragment() {
 
     //Reads the json file of the species or moves provided and initializes a global variable
     @SuppressLint("DiscouragedApi")
-    private fun readFile(filename: String, fileType: String) {
+    fun readFile(filename: String, fileType: String) {
         val jsonData = resources.openRawResource(
             resources.getIdentifier(filename, "raw", context?.packageName)
         ).bufferedReader().use { it.readText() }
@@ -177,114 +177,4 @@ class IntroSequence () : Fragment() {
         }
         return newPokemonMovesArray
     }
-
-    private fun addMove(jsonObject: JSONObject): Moves {
-        val accuracy = jsonObject.get("accuracy") as Int
-        val power = jsonObject.get("power") as Int
-        val damageClass = jsonObject.get("damageClass") as String
-        val type = jsonObject.get("type") as String
-        val target = jsonObject.get("target") as String
-        val ailmentChance = jsonObject.get("ailmentChance") as Int
-        val category = jsonObject.get("category") as String
-        val heal = jsonObject.get("heal") as Int
-        val maxPP = jsonObject.get("maxPP") as Int
-        val name = jsonObject.get("name") as String
-
-        return Moves(
-            accuracy, ailmentChance, category, damageClass,
-            heal, maxPP, name, power, type, target
-        )
-    }
-
-//
-    //call whenever the experience increases
-    private fun updateLevel(experience: Int) {
-        val newLevel = floor(experience.toDouble().pow(1 / 3.toDouble())).toInt()
-        val oldLevel = newPokemon.level
-        val oldMaxHP = newPokemon.maxHP
-        val oldAttack = newPokemon.attack
-        val oldDefense = newPokemon.defense
-        val oldSA = newPokemon.specialAttack
-        val oldSD = newPokemon.specialDefense
-        val oldSpeed = newPokemon.speed
-    //level has increased if it is not equal to the current level
-        if(newLevel > oldLevel){
-            newPokemon.level = newLevel
-            newPokemon.maxHP = oldMaxHP + (oldMaxHP/(50+oldLevel))
-            newPokemon.attack = oldAttack  + (oldAttack/(50+oldLevel))
-            newPokemon.defense = oldDefense + (oldDefense/(50+oldLevel))
-            newPokemon.specialAttack = oldSA + (oldSA/(50+oldLevel))
-            newPokemon.specialDefense = oldSD + (oldSD/(50+oldLevel))
-            newPokemon.speed = oldSpeed + (oldSpeed/(50+oldLevel))
-            updateMoves()
-        }
-    }
-
-//    If there is a move on this list for which the required level is equal to the pokemon’s new level, the pokemon can learn that move:
-//    o	Prompt the player with the name of the move, and ask if they would like to learn it
-//    o	If the player refuses to learn the move, nothing happens.
-//    o	If the player accepts to learn the move, and the pokemon has fewer than 4 moves, simply add the move to the pokemon’s list of moves.
-//    o	If the player accepts to learn the move but already has 4 moves, prompt the player to choose one of the pokemon’s existing moves to replace with.
-    private fun updateMoves(){
-            //loop through the moves old moves list
-            for (i in 0 until initialMoveSList.length()) {
-                val moveLevel = initialMoveSList.getJSONObject(i).get("level_learned_at") as Int
-            //check if the level of the move is equal to the pokemon level
-            if(moveLevel == newPokemon.level) {
-                openDialog(initialMoveSList.getJSONObject(i))
-
-
-            }
-                   }
-    }
-    @SuppressLint("SuspiciousIndentation")
-    private fun openDialog(moveObj: JSONObject){
-        val move = moveObj.get("move") as String
-        val builder = AlertDialog.Builder(activity)
-        builder.setTitle(getString(R.string.newMove)+ move)
-        //prompt player with name of move and ask if they want to learn it
-        builder.setMessage(getString(R.string.newMoveMsg))
-        //if he player accepts
-        builder.setPositiveButton(getString(R.string.yes)) { dialog, _ ->
-            //get total moves in current list
-            val totalMoves = newPokemon.moves.size
-            // if total moves is less than 4 moves, simply add the move to the pokemon’s list of moves.
-            if (totalMoves < 4) {
-                readFile(move, "move")
-                val jsonObject = outputJsonMoves as JSONObject
-                newPokemon.moves.add(addMove(jsonObject))
-                Toast.makeText(this.context, R.string.moveAddedMgs, Toast.LENGTH_SHORT).show()
-                dialog.cancel()
-            }
-            //else, prompt player to choose one of the pokemon’s existing moves to replace with.
-            else {
-                test(move)
-            }
-            dialog.cancel()
-        }
-        //If the player refuses to learn the move, nothing happens.
-        builder.setNegativeButton(getString(R.string.no)) { dialog, _ -> dialog.cancel() }
-        val alert = builder.create()
-        alert.show()
-    }
-
-private fun test(move:String){
-    val arrLOptions : ArrayList<String> = ArrayList()
-    //get existing list of moves print it
-    for (i in 0 until newPokemon.moves.size){
-        arrLOptions.add(newPokemon.moves[i].Name)
-    }
-    val alertDialog = AlertDialog.Builder(activity)
-    alertDialog.setTitle("${getString(R.string.changeMoveMsg)} $move")
-    alertDialog.setSingleChoiceItems(arrLOptions.toTypedArray(), 0) { dialog, i ->
-        readFile(move, "move")
-        val jsonObject = outputJsonMoves as JSONObject
-        newPokemon.moves.add(addMove(jsonObject))
-        newPokemon.moves.removeAt(i)
-        Toast.makeText(this.context,"${arrLOptions[i]}${getString(R.string.replaceMoveMsg)} $move", Toast.LENGTH_SHORT).show()
-        dialog.dismiss()
-    }
-    val customAlertDialog = alertDialog.create()
-    customAlertDialog.show()
 }
-    }
