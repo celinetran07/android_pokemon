@@ -44,6 +44,9 @@ interface PokeDao {
     @Query("SELECT * FROM poke_table WHERE pokemonNumber = :id")
     fun findByID(id:Int): Flow<Poke>?
 
+    @Query("SELECT * FROM poke_table WHERE name LIKE :name LIMIT 1")
+    fun findByName(name:String): Flow<Poke>?
+
     @Query("SELECT * FROM poke_table WHERE species = :specie")
     fun findBySpecies(specie:String): Flow<Poke>
 
