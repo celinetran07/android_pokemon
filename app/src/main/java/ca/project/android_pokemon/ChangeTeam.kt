@@ -11,6 +11,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 
 import androidx.recyclerview.widget.RecyclerView
@@ -24,6 +25,7 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.io.InputStream
 import java.net.URL
+import java.util.Collections
 import javax.net.ssl.HttpsURLConnection
 
 class ChangeTeam : Fragment() {
@@ -54,6 +56,25 @@ class ChangeTeam : Fragment() {
 
     companion object {
         private var flag: Int = 0
+    }
+
+    private var simpleCallback = object:ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP.or(ItemTouchHelper.DOWN, ),0){
+        override fun onMove(
+            recyclerView: RecyclerView,
+            viewHolder: RecyclerView.ViewHolder,
+            target: RecyclerView.ViewHolder
+        ): Boolean {
+            var start = viewHolder.adapterPosition
+            var end = target.adapterPosition
+            Collections.swap(listCurrentPokemon, start, end)
+            recyclerView.adapter?.notifyItemMoved(start, end )
+            return true
+        }
+
+        override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+            TODO("Not yet implemented")
+        }
+
     }
 
     override fun onCreateView(
@@ -112,16 +133,10 @@ class ChangeTeam : Fragment() {
         adapter = CurrentTeamAdapter(listCurrentPokemon, collectionPokesImgDictionary)
         recyclerView.adapter = adapter
 
+        // change order of team
+        val itemTouchHelper = ItemTouchHelper(simpleCallback)
+        itemTouchHelper.attachToRecyclerView(recyclerView)
 
-        // get position of pokemon
-        var pokemonPosition = adapter.orderPokemon()
-        println("pokemon position" + pokemonPosition)
-//        if(pokemonPosition.size == 2){
-//            var tmp = listCurrentPokemon[pokemonPosition[0]]
-//            listCurrentPokemon[pokemonPosition[0]] = listCurrentPokemon[pokemonPosition[1]]
-//            listCurrentPokemon[pokemonPosition[1]] = tmp
-//            adapter.notifyItemMoved(pokemonPosition[0], pokemonPosition[1])
-//        }
 
         // added current team to UI
         binding.goBackToMain.setOnClickListener {
