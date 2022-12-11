@@ -39,7 +39,6 @@ class CollectionFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         _binding = FragmentCollectionBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -65,8 +64,6 @@ class CollectionFragment : Fragment() {
             )
             println("poke inside collection "+ listPokes)
             collectionPokes.addAll(listPokes)
-
-//            println("poke inside collection "+ collectionPokes)
         }
 
         // get current team of pokemons
@@ -83,33 +80,11 @@ class CollectionFragment : Fragment() {
         // show list of pokemon in current team to player
         recyclerView = binding.recyclerView
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        adapter =
-            CollectionAdapter(collectionPokes, listCurrentPokemon, collectionPokesImgDictionary)
+        adapter = CollectionAdapter(collectionPokes, listCurrentPokemon, collectionPokesImgDictionary)
         recyclerView.adapter = adapter
 
 
-        // get pokemon from main menu
-
-//        var poke = arguments?.getString("NewPoke")
-
-//        var listPokeInTeam = arguments?.getString("teamPokes")
-//        // added default poke to the main team
-//        if (listPokeInTeam != null) {
-//            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
-//                listPokeInTeam,
-//                object : TypeToken<ArrayList<Pokemon>>() {}.type
-//            )
-//            if (listPokesInCurrentTeam != null) {
-//                listCurrentPokemon.addAll(listPokesInCurrentTeam)
-//            }
-//        }
-//
-//        if (poke != null) {
-//            newPokemon = gson.fromJson<Pokemon>(poke, object : TypeToken<Pokemon>() {}.type)
-//        }
-
-
-        // added current team to UI
+        // added poke to current team
         binding.goBackToChangeTeam.setOnClickListener {
             // get pokemon in the current team
             backToTeam()
