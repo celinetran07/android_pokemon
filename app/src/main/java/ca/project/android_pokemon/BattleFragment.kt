@@ -8,16 +8,11 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import androidx.fragment.app.add
 import android.widget.Toast
-import androidx.navigation.fragment.findNavController
-import ca.project.android_pokemon.data.Moves
-import ca.project.android_pokemon.data.Poke
-import ca.project.android_pokemon.data.Pokemon
-import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
+import androidx.fragment.app.viewModels
+import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
-import java.util.ArrayList
+import kotlin.collections.ArrayList
 
 
 class BattleFragment : Fragment() {
@@ -27,6 +22,11 @@ class BattleFragment : Fragment() {
     private var gson = Gson()
     lateinit var opponentPokemon: Poke
     lateinit var activePokemon: Poke
+
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
          var jsonPoke = arguments?.getString("myPoke")
@@ -42,6 +42,7 @@ class BattleFragment : Fragment() {
         var bundle = Bundle()
         bundle.putString("teamPokes", listPokeInTeamJson)
         bundle.putString("teamPokesImgs", pokemonImgJson)
+
 
         val ft = childFragmentManager.beginTransaction()
         statusFragment.arguments = bundle
@@ -98,6 +99,7 @@ class BattleFragment : Fragment() {
         val alert = builder.create()
         alert.show()
     }
+
 
     private fun test(move: Moves) {
         val pokemon = IntroSequence().newPokemon
