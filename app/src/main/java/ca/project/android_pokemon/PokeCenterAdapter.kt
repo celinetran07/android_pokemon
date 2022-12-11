@@ -27,7 +27,7 @@ class PokeCenterAdapter(val list_pokemons:ArrayList<Pokemon>):RecyclerView.Adapt
         val pokemon = list_pokemons[position]
         val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
-                "Attack: ${pokemon.attack} Defense: ${pokemon.defense} \n" +
+                "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
                 "Current HP: ${pokemon.currentHP}"
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
     }
