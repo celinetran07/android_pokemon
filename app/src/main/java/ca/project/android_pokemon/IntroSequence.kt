@@ -1,23 +1,27 @@
 package ca.project.android_pokemon
 
 import android.os.Bundle
+import android.provider.Settings.Global
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
-import ca.project.android_pokemon.data.createPokemon
 import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import java.util.*
+import kotlinx.coroutines.*
+import org.json.JSONArray
+import org.json.JSONObject
+import kotlin.math.pow
 
 
 /**
@@ -26,11 +30,16 @@ import java.util.*
  * create an instance of this fragment.
  */
 class IntroSequence() : Fragment() {
-    lateinit var newPokemon : Pokemon
+    //---celine--------------------------------
+    lateinit var newPokemon: Pokemon
+    //-----------------------------------------
+
     private var _binding: FragmentIntroSequenceBinding? = null
+    private var newPoke:Poke? = null
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
+    val bundle = Bundle()
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -39,6 +48,7 @@ class IntroSequence() : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+
         // Inflate the layout for this fragment
         _binding = FragmentIntroSequenceBinding.inflate(inflater, container, false)
         return binding.root
@@ -46,21 +56,24 @@ class IntroSequence() : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+//
 
         binding.buttonSecond.setOnClickListener {
-            val bundle = Bundle()
-            createFirstPKM()
-//                if ( view != null){
-//                pokeViewModel.findByName(name).observe(viewLifecycleOwner) { poke ->
-//                    if (poke != null) {
-//                        println("----------" + poke.name + ", " + poke.level)
-//                    }
-//                }
-//                }
+            GlobalScope.launch {
+                createFirstPKM()
+            }
+            view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
 
-            //val pokemon = gson.toJson(newPokemon, object : TypeToken<Pokemon>() {}.type)
-            //bundle.putString("defaultPokemon", pokemon)
-            view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu)
+        }
+    }
+
+    //no use
+    private suspend fun checkFetchDataInDB(name: String) {
+        pokeViewModel.findByName(name).observe(viewLifecycleOwner) { poke ->
+            if (poke == null) {
+                newPoke = poke
+                Toast.makeText(context, "Pokemon is not created", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -68,37 +81,50 @@ class IntroSequence() : Fragment() {
     private fun createFirstPKM() {
         var species = ""
         when (binding.pokemonRg.checkedRadioButtonId) {
-            R.id.bulbasaur_btn -> species = "bulbasaur"
-            R.id.charmander_btn -> species = "charmander"
+            R.id.bulbasaur_btn -> species = "charmander"
+            R.id.charmander_btn -> species = "bulbasaur"
             R.id.squirtle_btn -> species = "squirtle"
         }
         val name = binding.pkNameEt.text.toString()
 
+        ////---celine ------------------------------------------
         CoroutineScope(Dispatchers.IO).launch {
             newPokemon = createPokemon(5, species, name)
             println("-----------"+newPokemon)
             //updateLevel(2621)
         }
+        //////-------------------------------------------------
 
+        bundle.putString("defaultPokemon", name)
 
+        //fetch the pokemon from API and save in the database
+        var job = lifecycleScope.launch(Dispatchers.IO) {
+            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
+            //            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
 
-//shirley-----------------------------call fetch data-------------------------------
-        lifecycleScope.launch {
             activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
             pokeViewModel.updateName(name, species)
-        }
 //            pokeViewModel.updateLevel(10, name)
 //            pokeViewModel.updateHp(30, name )
-//            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
-//            }
-//        }
 
-        Toast.makeText(this.context, R.string.createdMsg, Toast.LENGTH_SHORT).show()
+//            withContext(Dispatchers.Main) {}
+            GlobalScope.launch {
 
-//        lifecycleScope.launch {
-//            pokeViewModel.findMovesBattleByID(1).observe(viewLifecycleOwner) { poke ->
-//                Log.d("findByMoveBattle---------", poke.name)
-//            }
-//        }
+//            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
+
+                activity?.let { handleThreading("charmander", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("squirtle", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("ivysaur", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("charmeleon", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("charizard", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("wartortle", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("blastoise", pokeViewModel, it.applicationContext) }
+                activity?.let { handleThreading("13", pokeViewModel, it.applicationContext) }
+            }
+        }
+
     }
+
+//            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
+
 }
