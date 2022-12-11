@@ -2,7 +2,6 @@ package ca.project.android_pokemon
 
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.media.Image
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,19 +12,18 @@ import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.Poke
-import ca.project.android_pokemon.data.Pokemon
 
 
 class CurrentTeamAdapter(
     val list_pokemons: ArrayList<Poke>,
-    var collectionPokesImgDictionary: HashMap<Int, Bitmap?>
+    var currentPokeImage: HashMap<Int, Bitmap?>
 ) : RecyclerView.Adapter<CurrentTeamAdapter.ViewHolder>() {
     companion object {
         private var pokemonOrder: ArrayList<Int> = arrayListOf()
     }
 
     class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
-        val onePokemon = v.findViewById<ConstraintLayout>(R.id.one_pokemon)
+        val pokemon = v.findViewById<ConstraintLayout>(R.id.one_pokemon)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -39,12 +37,12 @@ class CurrentTeamAdapter(
                 "Species: ${pokemon.species}    Level: ${pokemon.level}\n" +
                 "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
                 "Current HP: pokemon.curent not workong yet   Max HP: ${pokemon.baseStateMaxHp}"
-        holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
-        holder.onePokemon.findViewById<ImageView>(R.id.one_pokemon_image)
-            .setImageBitmap(collectionPokesImgDictionary[pokemon.pokemonNumber])
-        holder.onePokemon.findViewById<Button>(R.id.replace_pokemon).setOnClickListener {
+        holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
+        holder.pokemon.findViewById<ImageView>(R.id.one_pokemon_image)
+            .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])
+        holder.pokemon.findViewById<Button>(R.id.replace_pokemon).setOnClickListener {
             if (list_pokemons.size == 1) {
-                Toast.makeText(holder.onePokemon.context, R.string.notRemoveInfo, Toast.LENGTH_SHORT).show()
+                Toast.makeText(holder.pokemon.context, R.string.notRemoveInfo, Toast.LENGTH_SHORT).show()
             } else {
                 println(position)
                 list_pokemons.removeAt(position)
@@ -52,15 +50,15 @@ class CurrentTeamAdapter(
             this.notifyItemRemoved(position)
         }
 
-        var theme = holder.onePokemon.resources.newTheme()
-        var color = holder.onePokemon.resources.getColor(R.color.poke_center_selected, theme)
+        var theme = holder.pokemon.resources.newTheme()
+        var color = holder.pokemon.resources.getColor(R.color.poke_center_selected, theme)
 
         var flag = 0
-        holder.onePokemon.setOnClickListener {
+        holder.pokemon.setOnClickListener {
             if (flag % 2 == 0) {
-                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
+                holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
                     .setBackgroundColor(color)
-                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
+                holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
                     .setTextColor(Color.WHITE)
                 flag++
                 pokemonOrder.add(holder.adapterPosition)
@@ -70,9 +68,9 @@ class CurrentTeamAdapter(
             } else {
                 flag++
                 pokemonOrder.remove(holder.adapterPosition)
-                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
+                holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
                     .setBackgroundColor(Color.WHITE)
-                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
+                holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
                     .setTextColor(Color.GRAY)
             }
 
@@ -82,9 +80,9 @@ class CurrentTeamAdapter(
                 list_pokemons[pokemonOrder[1]] = tmp
                 this.notifyDataSetChanged()
                 pokemonOrder.clear()
-                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
+                holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
                     .setBackgroundColor(Color.WHITE)
-                holder.onePokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
+                holder.pokemon.findViewById<TextView>(R.id.one_pokemon_text_view)
                     .setTextColor(Color.GRAY)
             }
         }

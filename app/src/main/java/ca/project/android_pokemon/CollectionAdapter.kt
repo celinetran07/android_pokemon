@@ -1,5 +1,6 @@
 package ca.project.android_pokemon
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
@@ -18,14 +19,14 @@ import ca.project.android_pokemon.data.*
 class CollectionAdapter(
     var collectionPokes: ArrayList<Poke>,
     var current_pokemons: ArrayList<Poke?>,
-    var listCurrentPokemonImg: HashMap<Int, Bitmap?>
+    var listCurrentPokemonImg: HashMap<Int, Bitmap?>,
+    private var tempPoke: ArrayList<Poke?> = ArrayList<Poke?>(current_pokemons)
 ) : RecyclerView.Adapter<CollectionAdapter.ViewHolder>() {
     class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         val pokeCenter = v.findViewById<ConstraintLayout>(R.id.poke_center)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        println(collectionPokes)
         val v =
             LayoutInflater.from(parent.context).inflate(R.layout.poke_center_items, parent, false)
         return ViewHolder(v)
@@ -34,7 +35,7 @@ class CollectionAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val pokemon = collectionPokes[position]
 
-        val infoPokmon = "Name: ${pokemon.name} \n" +
+        val infoPokmon = "Name: ${pokemon.species} \n" +
                 "Species: ${pokemon.species} \n" +
                 "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
                 "Max HP: ${pokemon.baseStateMaxHp}"
@@ -46,9 +47,13 @@ class CollectionAdapter(
         var theme = holder.pokeCenter.resources.newTheme()
         var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
 
+
         var flag = 0
-        if (current_pokemons.contains(pokemon)) {
+
+        if (tempPoke.contains(pokemon)) {
+            holder.pokeCenter.isClickable = false
             setPokeCardColor(holder, Color.WHITE, Color.GRAY)
+
         } else {
             holder.pokeCenter.setOnClickListener {
                 if (flag == 0) {

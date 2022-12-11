@@ -47,6 +47,9 @@ interface PokeDao {
     @Query("SELECT * FROM poke_table WHERE species = :specie")
     fun findBySpecies(specie:String): Flow<Poke>
 
+    @Query("SELECT * FROM poke_table WHERE name = :name")
+    fun findByName(name:String): Flow<Poke>
+
     @Query("SELECT * FROM moves_battle_table WHERE movesBattlePokeId = :id")
     fun findMovesBattleByID(id:Int): Flow<MovesBattle>?
 
@@ -63,13 +66,13 @@ interface PokeDao {
     suspend fun updateName(name: String, species:String)
 
 
-    //   update level, name, experience
-    @Query("UPDATE poke_table SET baseStateMaxHp =:hp WHERE name = :newname " )
+    //   update current hp by name
+    @Query("UPDATE poke_table SET currentHp =:hp WHERE name = :newname " )
     suspend fun updateHP(hp: Int, newname:String)
 
     @Query("UPDATE poke_table SET baseExperienceReward=:experience, baseStatDefense=:defense, " +
             "baseStatSpecialAttack=:specialAttack, baseStatSpecialDefense=:specialDefense, " +
-            "baseStatSpeed=:speed, baseStateAttack=:attack, baseStateMaxHp=:hp " +
+            "baseStatSpeed=:speed, baseStateAttack=:attack, currentHp=:hp " +
             "WHERE name=:newname ")
     suspend fun updateStatistic(experience: Int, defense:Int, specialAttack:Int, specialDefense:Int,
                                 speed:Int, attack:Int, hp:Int, newname:String)
