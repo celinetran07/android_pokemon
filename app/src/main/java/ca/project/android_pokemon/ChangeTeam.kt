@@ -7,11 +7,13 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.ItemTouchHelper.ACTION_STATE_DRAG
 import androidx.recyclerview.widget.LinearLayoutManager
 
 import androidx.recyclerview.widget.RecyclerView
@@ -62,6 +64,17 @@ class ChangeTeam : Fragment() {
         ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
             .or((ItemTouchHelper.END)), 0
     ) {
+        override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+            super.onSelectedChanged(viewHolder, actionState)
+            if(actionState == ACTION_STATE_DRAG){
+                viewHolder?.itemView?.alpha = 0.5f
+            }
+        }
+
+        override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+            super.clearView(recyclerView, viewHolder)
+            viewHolder?.itemView?.alpha = 1.0f
+        }
         override fun onMove(
             recyclerView: RecyclerView,
             viewHolder: RecyclerView.ViewHolder,
@@ -92,6 +105,7 @@ class ChangeTeam : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        Toast.makeText(this.context, R.string.notificationForMovePoke,Toast.LENGTH_LONG).show()
         lifecycleScope.launch {
             // get all pokemons in DB
             pokeViewModel.allPoke.observe(viewLifecycleOwner) { pokes ->
