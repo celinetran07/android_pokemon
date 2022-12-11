@@ -4,9 +4,57 @@
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+    <string name="teammates">\n Céline Tran \n Shirley Maa \n Wanting Huang \n</string>
+    <string name="next">New Game</string>
 
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+    <string name="hello_first_fragment">Pokemon Game</string>
+    <string name="main_menu_fragment_label">Main Menu</string>
+    <string name="hello_second_fragment">Main menu</string>
+
+    <!--  for  Intro Sequence string here -->
+    <string name="userName">enter user name</string>
+    <string name="userID">User ID: </string>
+    <string name="defaultPokemon">Select your first Pokemon: </string>
+    <string name="balbsaur_name">Bulbasaur</string>
+    <string name="squirtle_name">Squirtle</string>
+    <string name="charmander_name">Charmander</string>
+    <string name="pk_name">Pokemon Name:</string>
+    <string name="confirm">Confirm</string>
+    <string name="createdMsg">Pokemon Created!</string>
+
+    <!--  for   Main menu string here -->
+    <string name="wild_pokemon_battle">Wild Pokemon Battle</string>
+    <string name="trainer_battles">Trainer Battles</string>
+    <string name="poke_center">Poke Center</string>
+    <string name="poke_mart">Poke Mart</string>
+    <string name="change_teams">Change Teams</string>
+    <string name="save">Save</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="pokemarkTextview">Wellcome to Porkemon Mart </string>
+    <string name="intro_sequence_label">Intro Sequence</string>
+    <string name="team_list">"Pokemon in current team: "</string>
+    <string name="pokemon_name">balbasaur</string>
+    <string name="replace">Move</string>
+    <string name="pokemon_center_fragment_label">Pokemon center</string>
+    <string name="add_current_pokemon">Add Poke</string>
+    <string name="poke_center_text_view">"Pokemon center: "</string>
+    <string name="move_pokemon">move</string>
+
+    <string name="resetHP">Reset HP</string>
+    <string name="go_back">Go Back</string>
+    <string name="noPokemon">No Pokemon in current team, you may need add them</string>
+    <string name="collection">Collection Pokemon</string>
+    <string name="fight">fight</string>
+    <string name="pukm">PUKM</string>
+    <string name="item">ITEM</string>
+    <string name="run">RUN</string>
+    <string name="player">Player</string>
+    <string name="opponent">OPPONENT</string>
+    <string name="level_hp">level HP</string>
+
+    <string name="potion">20 HP</string>
+    <string name="use_potion">Use</string>
+    <string name="notRemoveInfo">You can not remove your last pokemon</string>
+
 </resources>

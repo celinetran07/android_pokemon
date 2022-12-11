@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".PokeMart">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="20dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/pokemarkTextview"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/use_item"
+            android:layout_width="100dp"
+            android:layout_height="50dp"
+            android:layout_gravity="right"
+            android:layout_margin="20dp"
+            android:text="@string/use_potion" />
+
+        <TextView
+            android:id="@+id/potion"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="20dp"
+            android:background="@color/poke_cokor"
+            android:drawableLeft="@drawable/potion"
+            android:text="@string/potion"
+            android:textAlignment="center" />
+
+        <TextView
+            android:id="@+id/poke_ball"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="20dp"
+            android:background="@color/poke_cokor"
+            android:drawableBottom="@drawable/poke_ball"
+            android:textAlignment="center" />
+    </LinearLayout>
+
+</FrameLayout>
