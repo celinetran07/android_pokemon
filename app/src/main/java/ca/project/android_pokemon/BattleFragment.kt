@@ -8,8 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import ca.project.android_pokemon.data.addMove
-import org.json.JSONObject
+import ca.project.android_pokemon.data.Moves
 import java.util.ArrayList
 
 
@@ -36,10 +35,9 @@ class BattleFragment : Fragment() {
     }
 
     @SuppressLint("SuspiciousIndentation")
-    public fun openDialog(moveObj: JSONObject) {
-        val move = moveObj.get("move") as String
+    fun openDialog(move: Moves) {
         val builder = AlertDialog.Builder(activity)
-        builder.setTitle(getString(R.string.newMove) + move)
+        builder.setTitle(getString(R.string.newMove) + move.Name)
         //prompt player with name of move and ask if they want to learn it
         builder.setMessage(getString(R.string.newMoveMsg))
         //if he player accepts
@@ -48,9 +46,7 @@ class BattleFragment : Fragment() {
             val totalMoves = IntroSequence().newPokemon.moves.size
             // if total moves is less than 4 moves, simply add the move to the pokemon’s list of moves.
             if (totalMoves < 4) {
-                IntroSequence().readFile(move, "move")
-                val jsonObject = IntroSequence().outputJsonMoves as JSONObject
-                IntroSequence().newPokemon.moves.add(addMove(jsonObject))
+                IntroSequence().newPokemon.moves.add(move)
                 Toast.makeText(this.context, R.string.moveAddedMgs, Toast.LENGTH_SHORT).show()
                 dialog.cancel()
             }
@@ -66,7 +62,7 @@ class BattleFragment : Fragment() {
         alert.show()
     }
 
-    private fun test(move: String) {
+    private fun test(move: Moves) {
         val pokemon = IntroSequence().newPokemon
         val arrLOptions: ArrayList<String> = ArrayList()
         //get existing list of moves print it
@@ -76,9 +72,7 @@ class BattleFragment : Fragment() {
         val alertDialog = AlertDialog.Builder(activity)
         alertDialog.setTitle("${getString(R.string.changeMoveMsg)} $move")
         alertDialog.setSingleChoiceItems(arrLOptions.toTypedArray(), 0) { dialog, i ->
-            IntroSequence().readFile(move, "move")
-            val jsonObject = IntroSequence().outputJsonMoves as JSONObject
-            pokemon.moves.add(addMove(jsonObject))
+            pokemon.moves.add(move)
             pokemon.moves.removeAt(i)
             Toast.makeText(
                 this.context,
