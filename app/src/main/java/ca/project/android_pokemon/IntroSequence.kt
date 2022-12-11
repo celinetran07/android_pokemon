@@ -32,9 +32,10 @@ import kotlin.math.pow
 class IntroSequence() : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var newPoke:Poke? = null
+
     //-----celine--------------------------------
     lateinit var newPokemon: Pokemon
-//-----------------------------------------
+    //-----------------------------------------
 
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)

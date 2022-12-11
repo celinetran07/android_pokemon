@@ -65,6 +65,9 @@ interface PokeDao {
     @Query("UPDATE poke_table SET name=:name WHERE species=:species")
     suspend fun updateName(name: String, species:String)
 
+    @Query("UPDATE move_table SET learn=:learn WHERE movePokeId=:id")
+    suspend fun updateMoveLearnByID(learn:Boolean, id:Int)
+
 
     //   update current hp by name
     @Query("UPDATE poke_table SET currentHp =:hp WHERE name = :newname " )

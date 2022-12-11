@@ -79,4 +79,10 @@ class PokeRepository(private val pokeDao: PokeDao)  {
                                 speed:Int, attack:Int, hp:Int, newname:String){
         pokeDao.updateStatistic(experience,defense,specialAttack,specialDefense,speed,attack,hp,newname)
     }
+
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
+    suspend fun updateMoveLearnByID(learn:Boolean, id:Int){
+        updateMoveLearnByID(learn, id)
+    }
 }   
