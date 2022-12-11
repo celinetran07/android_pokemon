@@ -26,6 +26,7 @@ data class Poke(
 data class Move(
     val level_learned_at: Int,
     val move: String,
+
     var movePokeId: Int,
 )
 
