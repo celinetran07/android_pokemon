@@ -7,9 +7,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
+import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentPokemartBinding
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.android.awaitFrame
+import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 class PokeMart : Fragment() {
@@ -17,7 +24,16 @@ class PokeMart : Fragment() {
     private var _binding: FragmentPokemartBinding? = null
     private val binding get() = _binding!!
     private var canCapture:Boolean? = null
+    private var gson = Gson()
+    private lateinit var currentPoke:Poke
     private var addHP:Int? = null
+    private var theme = resources.newTheme()
+    private var color = resources.getColor(R.color.potion_color, theme)
+    private var defaultColor = resources.getColor(R.color.poke_cokor, theme)
+
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
     private var currentHp:Int? = null
     private var maxHp:Int? = null
     override fun onCreateView(
@@ -31,9 +47,8 @@ class PokeMart : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        var theme = resources.newTheme()
-        var color = resources.getColor(R.color.potion_color, theme)
-        var defaultColor = resources.getColor(R.color.poke_cokor, theme)
+        // get data of current pokemon
+        getDataofCurrentPoke()
 
         // check if item is clicked
         var flexBall = 0
@@ -87,7 +102,15 @@ class PokeMart : Fragment() {
                         Toast.LENGTH_SHORT).show()
                 }
             }else if(addHP != null){
-                // increase current hp by 20
+                // increase current hp by 20, update data to database
+                lifecycleScope.launch(Dispatchers.Default) {
+                        var tempHp = currentPoke.currentHp+ addHP!!
+                        if(tempHp > currentPoke.baseStateMaxHp){
+                            pokeViewModel.updateHp(currentPoke.baseStateMaxHp, currentPoke.name)
+                        }else{
+                            pokeViewModel.updateHp(tempHp, currentPoke.name)
+                        }
+                }
                 bundle.putInt("addHP", addHP!!)
                 view.findNavController().navigate(R.id.action_PokeMart_to_battleFragment, bundle)
                 Toast.makeText(context, "Increase Current HP by 20",
@@ -103,5 +126,16 @@ class PokeMart : Fragment() {
         var rand = Random.nextDouble()*100
 //        println(rand)
         return rand <= percentagePoke
+    }
+
+    // get data of current pokemon
+    fun getDataofCurrentPoke(){
+        var currentPokeJson = arguments?.getString("currentPoke")
+        if (currentPokeJson != null) {
+            var  pokeTemp= gson.fromJson<Poke>(currentPokeJson, object : TypeToken<Poke>() {}.type)
+            if (pokeTemp != null) {
+                currentPoke = pokeTemp
+            }
+        }
     }
 }

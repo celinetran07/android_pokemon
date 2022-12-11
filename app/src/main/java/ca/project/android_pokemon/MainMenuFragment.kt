@@ -27,10 +27,7 @@ class MainMenuFragment : Fragment(){
 
     }
     private var _binding: FragmentMainMenuBinding? = null
-    private var jsonData: String? = null
-    private var addPokmonsToTeam:String? = null
     private var listPokeInTeam:String? = null
-    private var listPokeInPokeCenter:String? = null
     private var pokemonImg: String? = null
     private var gson = Gson()
     private var pokeName : String? = null
@@ -45,8 +42,6 @@ class MainMenuFragment : Fragment(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        jsonData = arguments?.getString("defaultPokemon")
-
         //shirley ----------test on pass name to get data----------------------
         pokeName = arguments?.getString("defaultPokemon")
     }
@@ -82,10 +77,9 @@ class MainMenuFragment : Fragment(){
            lifecycleScope.launch{
             getMyPoke()
         }
-        //---------------------------------------------------------
+        //---------------get the pokemon in current team------------------------------------------
 
         listPokeInTeam = arguments?.getString("teamPokes")
-
         pokemonImg = arguments?.getString("teamPokesImgs")
 
 
@@ -96,6 +90,8 @@ class MainMenuFragment : Fragment(){
         binding.btnWildPokemonBattle.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("myPoke", gson.toJson(myPoke))
+            bundle.putString("teamPokes", listPokeInTeam)
+            bundle.putString("teamPokesImgs", pokemonImg)
             findNavController().navigate(R.id.battleFragment, bundle)
         }
 
@@ -106,8 +102,7 @@ class MainMenuFragment : Fragment(){
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("teamPokes", listPokeInTeam)
-
-            println(listPokeInTeam)
+            bundle.putString("teamPokesImgs", pokemonImg)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
             flag ++
         }
@@ -115,13 +110,10 @@ class MainMenuFragment : Fragment(){
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
-            bundle.putString("defaultPokemon", jsonData)
             bundle.putString("teamPokes", listPokeInTeam)
             bundle.putString("teamPokesImgs", pokemonImg)
-            // add pokemon to collection
-            bundle.putString("NewPoke", jsonData)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
-            flag ++
+            flag = 1
         }
 
         binding.btnSave.setOnClickListener {
@@ -129,22 +121,8 @@ class MainMenuFragment : Fragment(){
         }
     }
 
-    fun addPokeToCollection(pokeData: String): String? {
-        var listPokemon = ArrayList<Pokemon>()
-        if(pokeData != null){
-            var listPokes = gson.fromJson<ArrayList<Pokemon>>(pokeData, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-            if(listPokes !=null){
-                listPokemon.addAll(listPokes)
-            }
-        }
-        var pokemons = gson.toJson(listPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type )
-        return pokemons
-    }
-
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putString(DefaultPokemon, jsonData)
-
     }
     override fun onDestroyView() {
         super.onDestroyView()
