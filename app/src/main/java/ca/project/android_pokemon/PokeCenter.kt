@@ -72,7 +72,7 @@ class PokeCenter : Fragment() {
 
         binding.goBackToMain.setOnClickListener {
             var pokemons =
-                gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type)
+                gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
             bundle.putString("teamPokes", pokemons)
             var pokeImage = gson.toJson(
                 listCurrentPokemonImgs,
