@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.drawToBitmap
 import androidx.recyclerview.widget.RecyclerView
@@ -64,22 +65,25 @@ class CollectionAdapter(
                 .setTextColor(Color.BLACK)
         } else {
             holder.pokeCenter.setOnClickListener {
-                if (current_pokemons.size < 6) {
-                    if (flag == 0) {
+                if (flag == 0) {
+                    // check the number of pokemon inside current team
+                    if (current_pokemons.size < 6){
                         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
                             .setBackgroundColor(color)
                         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
                             .setTextColor(Color.WHITE)
                         current_pokemons.add(pokemon)
-                        flag = 1
-                    } else {
-                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-                            .setBackgroundColor(Color.WHITE)
-                        holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-                            .setTextColor(Color.BLACK)
-                        current_pokemons.remove(pokemon)
-                        flag = 0
+                    }else{
+                        Toast.makeText(holder.pokeCenter.context, R.string.limitaionPokeNumber, Toast.LENGTH_SHORT).show()
                     }
+                    flag = 1
+                } else {
+                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                        .setBackgroundColor(Color.WHITE)
+                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                        .setTextColor(Color.BLACK)
+                    current_pokemons.remove(pokemon)
+                    flag = 0
                 }
             }
         }
