@@ -1,6 +1,7 @@
 package ca.project.android_pokemon
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -38,6 +39,7 @@ class MainMenuFragment : Fragment(){
     private var addPokmonsToTeam:String? = null
     private var listPokeInTeam:String? = null
     private var listPokeInPokeCenter:String? = null
+    private var pokemonImg: String? = null
     private var gson = Gson()
     private var pokeName : String? = null
     private var myPoke : Poke? = null
@@ -90,7 +92,13 @@ class MainMenuFragment : Fragment(){
         //---------------------------------------------------------
 
         listPokeInTeam = arguments?.getString("teamPokes")
+<<<<<<< HEAD
         if(flag > 0 ){
+=======
+        pokemonImg = arguments?.getString("teamPokesImgs")
+
+        if(flag > 0){
+>>>>>>> 09dd7222c81c97ae7b28a1d117099fc593d42331
             binding.btnPokeCenter.visibility = View.VISIBLE
         }
 
@@ -107,6 +115,7 @@ class MainMenuFragment : Fragment(){
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("teamPokes", listPokeInTeam)
+
             println(listPokeInTeam)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
             flag ++
@@ -117,6 +126,7 @@ class MainMenuFragment : Fragment(){
             val bundle = Bundle()
             bundle.putString("defaultPokemon", jsonData)
             bundle.putString("teamPokes", listPokeInTeam)
+            bundle.putString("teamPokesImgs", pokemonImg)
             // add pokemon to collection
             bundle.putString("NewPoke", jsonData)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
