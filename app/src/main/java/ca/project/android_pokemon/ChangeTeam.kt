@@ -37,14 +37,8 @@ class ChangeTeam : Fragment() {
     private var gson = Gson()
     private lateinit var adapter: CurrentTeamAdapter
 
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
-    private lateinit var defaultPokemon: Pokemon
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
-    private var listPokemon: ArrayList<Pokemon> = arrayListOf<Pokemon>()
-    private var jsonData: String? = null
-    private var bundle: Bundle = Bundle()
     private var pokemons: String? = null
 
     private var collectionPoks: ArrayList<Poke> = arrayListOf<Poke>()
@@ -53,19 +47,14 @@ class ChangeTeam : Fragment() {
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
-
-
-    companion object {
-        private var flag: Int = 0
-    }
-
+    
     private var simpleCallback = object : ItemTouchHelper.SimpleCallback(
         ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
             .or((ItemTouchHelper.END)), 0
     ) {
         override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
             super.onSelectedChanged(viewHolder, actionState)
-            if(actionState == ACTION_STATE_DRAG){
+            if (actionState == ACTION_STATE_DRAG) {
                 viewHolder?.itemView?.alpha = 0.5f
             }
         }
@@ -74,6 +63,7 @@ class ChangeTeam : Fragment() {
             super.clearView(recyclerView, viewHolder)
             viewHolder?.itemView?.alpha = 1.0f
         }
+
         override fun onMove(
             recyclerView: RecyclerView,
             viewHolder: RecyclerView.ViewHolder,
@@ -104,23 +94,11 @@ class ChangeTeam : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         // notification for player
-        Toast.makeText(this.context, R.string.notificationForMovePoke,Toast.LENGTH_LONG).show()
-        Toast.makeText(this.context, R.string.timeForPressing,Toast.LENGTH_LONG).show()
+        Toast.makeText(this.context, R.string.notificationForMovePoke, Toast.LENGTH_LONG).show()
+        Toast.makeText(this.context, R.string.timeForPressing, Toast.LENGTH_LONG).show()
 
-        lifecycleScope.launch {
-            // get all pokemons in DB
-            pokeViewModel.allPoke.observe(viewLifecycleOwner) { pokes ->
-                pokes.forEach { poke ->
-                    collectionPoks.add(poke)
-                }
-            }
-            // get all images of Pokemons
-            pokeViewModel.allSprites.observe(viewLifecycleOwner) { sprList ->
-                sprList.forEach { sprite ->
-                    showImg(sprite.front, sprite.spritesPokeId)
-                }
-            }
-        }
+        // get all pokemons in the databse
+        getPokeCollections()
 
         // get pokmon data in current team
         getCurrentTeamPoke()
@@ -141,43 +119,69 @@ class ChangeTeam : Fragment() {
 
         // added current team to UI
         binding.goBackToMain.setOnClickListener {
-            // get pokemon in the current team
-            var listPokes = adapter.getCurrentTeam()
-            pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
-
-            var pokeImage = gson.toJson(
-                collectionPokesImgDictionary,
-                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
-            )
-            bundle.putString("teamPokes", pokemons)
-            bundle.putString("teamPokesImgs", pokeImage)
-            println("list pokes " + pokemons)
+            var bundle = Bundle()
+            sendDataToMainMenu(bundle)
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
         }
 
         // click add btn will select new pokemon from pokemon collections
         binding.addPoke.setOnClickListener {
             var bundle = Bundle()
-            var listPokes = adapter.getCurrentTeam()
-            pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
-
-            // pokemon collection data
-            var pokeCollections =
-                gson.toJson(collectionPoks, object : TypeToken<ArrayList<Poke>>() {}.type)
-            bundle.putString("teamPokes", pokemons)
-            bundle.putString("collectionPokes", pokeCollections)
-            var collectionPokesImgDictionaryStr = gson.toJson(
-                collectionPokesImgDictionary,
-                object : TypeToken<HashMap<Int, Bitmap>>() {}.type
-            )
-            bundle.putString("collectionPokesImgDictionary", collectionPokesImgDictionaryStr)
-
+            sendDataToCollection(bundle)
             Navigation.findNavController(it).navigate(R.id.action_CurrentTeam_to_Collection, bundle)
         }
     }
 
+    private fun getPokeCollections() {
+        lifecycleScope.launch {
+            // get all pokemons in DB
+            pokeViewModel.allPoke.observe(viewLifecycleOwner) { pokes ->
+                pokes.forEach { poke ->
+                    collectionPoks.add(poke)
+                }
+            }
+            // get all images of Pokemons
+            pokeViewModel.allSprites.observe(viewLifecycleOwner) { sprList ->
+                sprList.forEach { sprite ->
+                    showImg(sprite.front, sprite.spritesPokeId)
+                }
+            }
+        }
+    }
+
+    // send data of current team poke to main menu
+    private fun sendDataToMainMenu(bundle: Bundle) {
+        // get pokemon in the current team
+        var listPokes = adapter.getCurrentTeam()
+        pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
+
+        var pokeImage = gson.toJson(
+            collectionPokesImgDictionary,
+            object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+        )
+        bundle.putString("teamPokes", pokemons)
+        bundle.putString("teamPokesImgs", pokeImage)
+    }
+
+    // send data of collection pokemon and current team to collection fragement
+    private fun sendDataToCollection(bundle: Bundle) {
+        var listPokes = adapter.getCurrentTeam()
+        pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
+
+        // pokemon collection data
+        var pokeCollections =
+            gson.toJson(collectionPoks, object : TypeToken<ArrayList<Poke>>() {}.type)
+        bundle.putString("teamPokes", pokemons)
+        bundle.putString("collectionPokes", pokeCollections)
+        var collectionPokesImgDictionaryStr = gson.toJson(
+            collectionPokesImgDictionary,
+            object : TypeToken<HashMap<Int, Bitmap>>() {}.type
+        )
+        bundle.putString("collectionPokesImgDictionary", collectionPokesImgDictionaryStr)
+    }
+
     // get pokemon of current team
-    private fun getCurrentTeamPoke(){
+    private fun getCurrentTeamPoke() {
         // get pokmon in current team
         var listPokeInTeam = arguments?.getString("teamPokes")
         if (listPokeInTeam != null) {
@@ -192,7 +196,7 @@ class ChangeTeam : Fragment() {
     }
 
     // get image of current team poke
-    private fun getCurrentTeamImage(){
+    private fun getCurrentTeamImage() {
         var pokemonImg = arguments?.getString("teamPokesImgs")
         if (pokemonImg != null) {
             var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(
