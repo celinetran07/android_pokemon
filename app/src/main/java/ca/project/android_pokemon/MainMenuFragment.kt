@@ -106,7 +106,6 @@ class MainMenuFragment : Fragment(){
             val bundle = Bundle()
             bundle.putString("teamPokes", listPokeInTeam)
             bundle.putString("teamPokesImgs", pokemonImg)
-            println(listPokeInTeam)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
             flag ++
         }
@@ -114,13 +113,13 @@ class MainMenuFragment : Fragment(){
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
-            bundle.putString("defaultPokemon", jsonData)
+//            bundle.putString("defaultPokemon", jsonData)
             bundle.putString("teamPokes", listPokeInTeam)
             bundle.putString("teamPokesImgs", pokemonImg)
-            // add pokemon to collection
-            bundle.putString("NewPoke", jsonData)
+//            // add pokemon to collection
+//            bundle.putString("NewPoke", jsonData)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
-            flag ++
+            flag = 1
         }
 
         binding.btnSave.setOnClickListener {

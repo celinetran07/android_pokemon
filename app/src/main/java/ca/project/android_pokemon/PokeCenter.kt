@@ -25,14 +25,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 class PokeCenter : Fragment() {
-
-
     private var _binding: FragmentPokeCenterBinding? = null
+    private val binding get() = _binding!!
+    private var bundle = Bundle()
     private lateinit var recyclerView: RecyclerView
     private var gson = Gson()
     private lateinit var adapter: PokeCenterAdapter
-    private val binding get() = _binding!!
-    private var bundle = Bundle()
 
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
     private var listCurrentPokemonImgs: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
@@ -87,6 +85,7 @@ class PokeCenter : Fragment() {
 
     // reset hp of current pokemon
     fun resetPokeHp() {
+        //update pokemon current hp
         for (pokemon in listCurrentPokemon) {
             pokemon.currentHp = pokemon.baseStateMaxHp
         }
@@ -99,15 +98,7 @@ class PokeCenter : Fragment() {
                 pokeViewModel.updateHp(pokemon.baseStateMaxHp, pokemon.name)
             }
         }
-        var pokemons =
-            gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Pokemon>>() {}.type)
-        bundle.putString("teamPokes", pokemons)
-        var pokeImage = gson.toJson(
-            listCurrentPokemonImgs,
-            object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
-        )
-        bundle.putString("teamPokes", pokemons)
-        bundle.putString("teamPokesImgs", pokeImage)
+        // notify use current hp update
         Toast.makeText(this.context, R.string.resetHP, Toast.LENGTH_SHORT).show()
     }
 
