@@ -58,7 +58,10 @@ class ChangeTeam : Fragment() {
         private var flag: Int = 0
     }
 
-    private var simpleCallback = object:ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP.or(ItemTouchHelper.DOWN, ),0){
+    private var simpleCallback = object : ItemTouchHelper.SimpleCallback(
+        ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
+            .or((ItemTouchHelper.END)), 0
+    ) {
         override fun onMove(
             recyclerView: RecyclerView,
             viewHolder: RecyclerView.ViewHolder,
@@ -67,7 +70,7 @@ class ChangeTeam : Fragment() {
             var start = viewHolder.adapterPosition
             var end = target.adapterPosition
             Collections.swap(listCurrentPokemon, start, end)
-            recyclerView.adapter?.notifyItemMoved(start, end )
+            recyclerView.adapter?.notifyItemMoved(start, end)
             return true
         }
 
@@ -144,7 +147,10 @@ class ChangeTeam : Fragment() {
             var listPokes = adapter.getCurrentTeam()
             pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
 
-            var pokeImage = gson.toJson(collectionPokesImgDictionary, object : TypeToken<HashMap<Int, Bitmap?>>() {}.type)
+            var pokeImage = gson.toJson(
+                collectionPokesImgDictionary,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
             bundle.putString("teamPokes", pokemons)
             bundle.putString("teamPokesImgs", pokeImage)
             println("list pokes " + pokemons)
