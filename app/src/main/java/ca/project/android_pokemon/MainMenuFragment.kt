@@ -86,6 +86,9 @@ class MainMenuFragment : Fragment(){
 
         listPokeInTeam = arguments?.getString("teamPokes")
 
+        pokemonImg = arguments?.getString("teamPokesImgs")
+
+
         if(flag > 0){
             binding.btnPokeCenter.visibility = View.VISIBLE
         }
