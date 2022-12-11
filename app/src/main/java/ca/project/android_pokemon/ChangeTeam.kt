@@ -47,7 +47,7 @@ class ChangeTeam : Fragment() {
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
-    
+
     private var simpleCallback = object : ItemTouchHelper.SimpleCallback(
         ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
             .or((ItemTouchHelper.END)), 0
