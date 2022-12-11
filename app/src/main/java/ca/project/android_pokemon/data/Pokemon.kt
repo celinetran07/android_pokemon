@@ -1,21 +1,22 @@
 package ca.project.android_pokemon.data
 
-import org.json.JSONArray
+import androidx.room.ColumnInfo
+import androidx.room.PrimaryKey
 
 data class Pokemon(
-    val species : String,
+    val species: String,
     var name: String,
-    val level: Int,
-    val experience: Int,
-    val types : JSONArray,
-    val maxHP : Int,
-    var currentHP: Int,
-    val attack : Int,
-    val defense : Int,
-    val specialAttack : Int,
-    val specialDefense : Int,
-    val speed : Int,
-    val pokemonNumber : Int,
-    //val moves : JSONArray,
-    val moves : ArrayList<Moves>,
+    var level: Int,
+    @PrimaryKey @ColumnInfo(name = "pokemonNumber") val pokemonNumber: Int,
+    @ColumnInfo(name = "baseExperienceReward") val baseExperienceReward: Float,
+    @ColumnInfo(name = "baseStatDefense") var baseStatDefense: Float,
+    @ColumnInfo(name = "baseStateAttack") var baseStateAttack: Float,
+    @ColumnInfo(name = "baseStateMaxHp") var baseStateMaxHp: Float,
+    @ColumnInfo(name = "baseStatSpecialAttack") var baseStatSpecialAttack: Float,
+    @ColumnInfo(name = "baseStatSpecialDefense") var baseStatSpecialDefense: Float,
+    @ColumnInfo(name = "baseStatSpeed") var baseStatSpeed: Float,
+    @ColumnInfo(name = "types") val types: ArrayList<String>,
+    @ColumnInfo(name = "sprites") val sprites: Sprites,
+    @ColumnInfo(name = "moves") val moves: ArrayList<Moves>,
+    var currentHP: Float
 )
