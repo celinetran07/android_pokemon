@@ -10,6 +10,7 @@ data class Moves(
     val Name: String,
     val Power: Int,
     val Type: String,
-    val Target: String
+    val Target: String,
+    val level_learned_at: Int
 )
 
