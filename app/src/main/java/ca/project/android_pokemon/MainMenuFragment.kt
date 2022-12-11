@@ -46,6 +46,7 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
+
         //shirley ----------test on pass name to get data----------------------
         pokeName = arguments?.getString("defaultPokemon")
     }
