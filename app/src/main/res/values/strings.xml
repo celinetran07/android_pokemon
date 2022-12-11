@@ -2,22 +2,22 @@
     <string name="app_name">Android_Pokemon</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
+    <string name="first_fragment_label">Pokemon Game</string>
+    <string name="second_fragment_label">Game Start</string>
     <string name="teammates">\n Céline Tran \n Shirley Maa \n Wanting Huang \n</string>
     <string name="next">New Game</string>
 
     <string name="hello_first_fragment">Pokemon Game</string>
     <string name="main_menu_fragment_label">Main Menu</string>
-    <string name="hello_second_fragment">Main menu</string>
+    <string name="hello_second_fragment">Teams</string>
 
     <!--  for  Intro Sequence string here -->
     <string name="userName">enter user name</string>
     <string name="userID">User ID: </string>
     <string name="defaultPokemon">Select your first Pokemon: </string>
-    <string name="balbsaur_name">Bulbasaur</string>
-    <string name="squirtle_name">Squirtle</string>
-    <string name="charmander_name">Charmander</string>
+    <string name="balbsaur_name">bulbasaur</string>
+    <string name="squirtle_name">squirtle</string>
+    <string name="charmander_name">charmander</string>
     <string name="pk_name">Pokemon Name:</string>
     <string name="confirm">Confirm</string>
     <string name="createdMsg">Pokemon Created!</string>
@@ -56,5 +56,6 @@
     <string name="potion">20 HP</string>
     <string name="use_potion">Use</string>
     <string name="notRemoveInfo">You can not remove your last pokemon</string>
+    <string name="bulbasaur">bulbasaur</string>
 
 </resources>

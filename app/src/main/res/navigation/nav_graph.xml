@@ -108,7 +108,7 @@
     <fragment
         android:id="@+id/battleStatusFragment"
         android:name="ca.project.android_pokemon.BattleStatusFragment"
-        android:label="fragment_battle_status"
+        android:label="Status"
         tools:layout="@layout/fragment_battle_status">
         <action
             android:id="@+id/action_battleStatusFragment_to_battleFragment"

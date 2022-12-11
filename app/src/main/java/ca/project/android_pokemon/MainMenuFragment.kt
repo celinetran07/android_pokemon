@@ -8,14 +8,21 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import androidx.transition.Visibility
-import ca.project.android_pokemon.data.Pokemon
+import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -34,7 +41,11 @@ class MainMenuFragment : Fragment(){
     private var listPokeInPokeCenter:String? = null
     private var pokemonImg: String? = null
     private var gson = Gson()
-
+    private var pokeName : String? = null
+    private var myPoke : Poke? = null
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -43,6 +54,8 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
+        //shirley ----------test on pass name to get data----------------------
+        pokeName = arguments?.getString("defaultPokemon")
     }
 
     override fun onCreateView(
@@ -55,17 +68,44 @@ class MainMenuFragment : Fragment(){
 
     }
 
+    private suspend fun getMyPoke(){
+        pokeName?.let {
+            pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
+                if (poke != null) {
+                    myPoke = poke
+                    Log.d(
+                        "findByName in Main---------",
+                        myPoke?.name + ", " + myPoke?.types.toString()
+                    )
+                }
+            }
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        //shirley ----------test on pass name to get data----------------------
+           lifecycleScope.launch{
+            getMyPoke()
+        }
+        //---------------------------------------------------------
+
         listPokeInTeam = arguments?.getString("teamPokes")
+<<<<<<< HEAD
+        if(flag > 0 ){
+=======
         pokemonImg = arguments?.getString("teamPokesImgs")
 
         if(flag > 0){
+>>>>>>> 09dd7222c81c97ae7b28a1d117099fc593d42331
             binding.btnPokeCenter.visibility = View.VISIBLE
         }
 
         binding.btnWildPokemonBattle.setOnClickListener {
-            findNavController().navigate(R.id.battleFragment)
+            val bundle = Bundle()
+            bundle.putString("myPoke", gson.toJson(myPoke))
+            findNavController().navigate(R.id.battleFragment, bundle)
         }
 
         binding.btnTrainerBattles.setOnClickListener {
@@ -81,9 +121,6 @@ class MainMenuFragment : Fragment(){
             flag ++
         }
 
-        binding.btnPokeMart.setOnClickListener {
-            //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
-        }
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()

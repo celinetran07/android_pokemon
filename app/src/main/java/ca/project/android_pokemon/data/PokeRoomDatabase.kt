@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
     Sprites::class,
     Move::class,
     MovesBattle::class],
-    version = 9)
+    version = 1)
 
 @TypeConverters(Converters::class)
 abstract class PokeRoomDatabase:RoomDatabase(){

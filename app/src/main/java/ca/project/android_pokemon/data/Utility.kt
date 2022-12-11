@@ -27,7 +27,7 @@ private fun getHttpConncetion(apiurl: String) : String? {
     var response : String? = null
     if( conn.responseCode == HttpURLConnection.HTTP_OK){
         response = conn.inputStream.reader().readText()
-        Log.d("connection status : ",   response)
+        Log.d("connection status : ----------------",   response)
     }
     conn.disconnect()
     return response
@@ -43,11 +43,11 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
         pokeclass.level = 5
         pokeclass.name = ""
+        pokeclass.currentHp = 0
         var spritesJson = pokemonJson["sprites"]
         var spriteclass = gson.fromJson<Sprites>(spritesJson, Sprites::class.java)
         spriteclass.spritesPokeId = pokeclass.pokemonNumber
         var moveJson = pokemonJson["moves"]
-//        Log.d("moveJson---------------------", moveJson.isJsonArray.toString())
         var movesclass = mutableListOf<Move>()
         moveJson.asJsonArray.forEach { type ->
             var move = gson.fromJson<Move>(type, Move::class.java)
