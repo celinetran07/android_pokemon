@@ -77,7 +77,7 @@ class PokeCenter : Fragment() {
 
     fun resetPokeHp(){
         for (pokemon in listCurrentPokemon){
-            pokemon.currentHP = pokemon.baseStateMaxHp
+            pokemon.currentHP = pokemon.maxHP
         }
         adapter.notifyDataSetChanged()
         recyclerView.adapter = adapter

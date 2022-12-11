@@ -24,8 +24,8 @@ class BattleFragment : Fragment() {
     private val fightFragment = FightFragment()
     private var myPoke: Poke? = null
     private var gson = Gson()
-    lateinit var opponentPokemon: Pokemon
-    lateinit var activePokemon: Pokemon
+    lateinit var opponentPokemon: Poke
+    lateinit var activePokemon: Poke
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
          var jsonPoke = arguments?.getString("myPoke")

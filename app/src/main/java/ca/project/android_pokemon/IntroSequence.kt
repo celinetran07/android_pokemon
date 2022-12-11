@@ -87,13 +87,6 @@ class IntroSequence() : Fragment() {
         val name = binding.pkNameEt.text.toString()
         bundle.putString("defaultPokemon", name)
 
-        ////---celine ------------------------------------------
-        CoroutineScope(Dispatchers.IO).launch {
-            newPokemon = createPokemon(5, species, name)
-            println("-----------"+newPokemon)
-            //updateLevel(2621)
-        }
-        //////-------------------------------------------------
 
         //fetch the pokemon from API and save in the database
         var job = lifecycleScope.launch(Dispatchers.IO) {
