@@ -52,11 +52,8 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
-
         //shirley ----------test on pass name to get data----------------------
         pokeName = arguments?.getString("defaultPokemon")
-
-
     }
 
     override fun onCreateView(
@@ -69,27 +66,26 @@ class MainMenuFragment : Fragment(){
 
     }
 
+    private suspend fun getMyPoke(){
+        pokeName?.let {
+            pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
+                if (poke != null) {
+                    myPoke = poke
+                    Log.d(
+                        "findByName in Main---------",
+                        myPoke?.name + ", " + myPoke?.types.toString()
+                    )
+                }
+            }
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         //shirley ----------test on pass name to get data----------------------
-        lifecycleScope.launch{
-            pokeName?.let {
-                pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
-                    if(poke != null) {
-                        myPoke = poke
-                        Log.d("findByName in Main---------", myPoke?.name + ", " + myPoke?.types.toString())
-                    }
-                }
-            }
-//            withContext(Dispatchers.Main) {
-//                if (myPoke == null) {
-//                    Toast.makeText(context, "my pokemon is not exist", Toast.LENGTH_LONG).show()
-//                }else{
-//                    Toast.makeText(context, "my name is " + myPoke?.name, Toast.LENGTH_LONG).show()
-//                }
-//
-//            }
+           lifecycleScope.launch{
+            getMyPoke()
         }
         //---------------------------------------------------------
 
@@ -99,7 +95,9 @@ class MainMenuFragment : Fragment(){
         }
 
         binding.btnWildPokemonBattle.setOnClickListener {
-            findNavController().navigate(R.id.battleFragment)
+            val bundle = Bundle()
+            bundle.putString("myPoke", gson.toJson(myPoke))
+            findNavController().navigate(R.id.battleFragment, bundle)
         }
 
         binding.btnTrainerBattles.setOnClickListener {
