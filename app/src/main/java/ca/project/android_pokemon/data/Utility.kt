@@ -61,7 +61,10 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
 //        return to main thread
         withContext(Dispatchers.Main) {
             if (data == null) {
-                Toast.makeText(context, "no connection", Toast.LENGTH_SHORT)
+                Toast.makeText(context, "no connection", Toast.LENGTH_LONG)
+                    .show()
+            }else{
+                Toast.makeText(context, "Pokemon created", Toast.LENGTH_LONG)
                     .show()
             }
         }

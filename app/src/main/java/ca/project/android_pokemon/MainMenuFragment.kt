@@ -1,28 +1,20 @@
 package ca.project.android_pokemon
 
-import android.content.Context
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
-import androidx.transition.Visibility
 import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -54,6 +46,7 @@ class MainMenuFragment : Fragment(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         jsonData = arguments?.getString("defaultPokemon")
+
         //shirley ----------test on pass name to get data----------------------
         pokeName = arguments?.getString("defaultPokemon")
     }
@@ -92,7 +85,9 @@ class MainMenuFragment : Fragment(){
         //---------------------------------------------------------
 
         listPokeInTeam = arguments?.getString("teamPokes")
+
         pokemonImg = arguments?.getString("teamPokesImgs")
+
 
         if(flag > 0){
             binding.btnPokeCenter.visibility = View.VISIBLE
