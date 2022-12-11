@@ -82,10 +82,9 @@ class MainMenuFragment : Fragment(){
            lifecycleScope.launch{
             getMyPoke()
         }
-        //---------------------------------------------------------
+        //---------------get the pokemon in current team------------------------------------------
 
         listPokeInTeam = arguments?.getString("teamPokes")
-
         pokemonImg = arguments?.getString("teamPokesImgs")
 
 
@@ -106,7 +105,7 @@ class MainMenuFragment : Fragment(){
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("teamPokes", listPokeInTeam)
-
+            bundle.putString("teamPokesImgs", pokemonImg)
             println(listPokeInTeam)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_PokeCenter, bundle)
             flag ++

@@ -35,7 +35,7 @@ class CollectionAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val pokemon = collectionPokes[position]
 
-        val infoPokmon = "Name: ${pokemon.species} \n" +
+        val infoPokmon = "Name: ${pokemon.name} \n" +
                 "Species: ${pokemon.species} \n" +
                 "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
                 "Max HP: ${pokemon.baseStateMaxHp}"
