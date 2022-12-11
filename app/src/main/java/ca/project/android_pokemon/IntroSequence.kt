@@ -32,11 +32,9 @@ import kotlin.math.pow
 class IntroSequence() : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var newPoke:Poke? = null
-//    private var outputJsonPokemon = JSONObject.NULL
-//    private var outputJsonMoves = JSONObject.NULL
-//    private lateinit var newPokemon: Pokemon
-//    private lateinit var newPoke: Poke
-//    private var gson  = Gson()
+//-----celine--------------------------------
+    lateinit var newPokemon: Pokemon
+//-----------------------------------------
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
@@ -88,6 +86,7 @@ class IntroSequence() : Fragment() {
         }
         val name = binding.pkNameEt.text.toString()
         bundle.putString("defaultPokemon", name)
+
 
         //fetch the pokemon from API and save in the database
         var job = lifecycleScope.launch(Dispatchers.IO) {
