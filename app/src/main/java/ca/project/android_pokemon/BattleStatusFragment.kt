@@ -1,5 +1,6 @@
 package ca.project.android_pokemon
 
+import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -8,14 +9,22 @@ import android.view.ViewGroup
 import android.widget.Button
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
+import ca.project.android_pokemon.data.Poke
+import ca.project.android_pokemon.data.Pokemon
 import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 //import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 
 
 class BattleStatusFragment : Fragment() {
-//    var binding : FragmentBattleStatusBinding =
+    //    var binding : FragmentBattleStatusBinding =
 //        FragmentBattleStatusBinding.inflate(layoutInflater)
+    private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
+    private var listCurrentPokemonImgs: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
+    private var listPokemonIds: ArrayList<Int> = arrayListOf<Int>()
+    private var gson = Gson()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -27,21 +36,65 @@ class BattleStatusFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<Button>(R.id.fightBtn).setOnClickListener{
+        // get data of current team
+        getCurrentTeamImage()
+        getCurrentTeamPoke()
+
+        println("list pokemon in ======================> " + listCurrentPokemon)
+        view.findViewById<Button>(R.id.fightBtn).setOnClickListener {
+            
             findNavController().navigate(R.id.fightFragment)
         }
 
-        view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener{
+        view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener {
             view.findNavController().navigate(R.id.ChangeTeamsFragment)
         }
-        view.findViewById<Button>(R.id.itemBtn).setOnClickListener{
+        view.findViewById<Button>(R.id.itemBtn).setOnClickListener {
+//            getListIdsOfPokemon()
+//            var bundle = Bundle()
+//            if (listCurrentPokemon.size != 0) {
+//                var currenPoke =
+//                    gson.toJson(listCurrentPokemon[0], object : TypeToken<Poke>() {}.type)
+//                bundle.putString("currentPoke", currenPoke)
+//            }
             view.findNavController().navigate(R.id.PokeMartFragment)
         }
-        view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener{
+        view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener {
             findNavController().navigate(R.id.MainMenuFragment)
         }
 
     }
 
+    // get pokemon of current team
+    private fun getCurrentTeamPoke() {
+        // get pokmon in current team
+        var listPokeInTeam = arguments?.getString("teamPokes")
+        if (listPokeInTeam != null) {
+            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
+                listPokeInTeam,
+                object : TypeToken<ArrayList<Poke>>() {}.type
+            )
+            if (listPokesInCurrentTeam != null) {
+                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+            }
+        }
+    }
 
+    // get image of current team poke
+    private fun getCurrentTeamImage() {
+        var pokemonImg = arguments?.getString("teamPokesImgs")
+        if (pokemonImg != null) {
+            var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(
+                pokemonImg,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
+            listCurrentPokemonImgs = collectionPokesImgDictionaryTemporal
+        }
+    }
+
+    fun getListIdsOfPokemon() {
+        for (poke in listCurrentPokemon) {
+            listPokemonIds.add(poke.pokemonNumber)
+        }
+    }
 }

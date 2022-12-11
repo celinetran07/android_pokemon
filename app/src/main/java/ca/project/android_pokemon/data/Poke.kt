@@ -2,6 +2,7 @@ package ca.project.android_pokemon.data
 
 import android.os.Parcelable
 import androidx.room.*
+
 import androidx.versionedparcelable.VersionedParcelize
 
 @Entity( tableName = "poke_table")

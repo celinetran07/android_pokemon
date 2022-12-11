@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.fragment.app.add
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.data.Moves
@@ -32,8 +33,19 @@ class BattleFragment : Fragment() {
         myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
         Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
+
+
+
+        var listPokeInTeamJson = arguments?.getString("teamPokes")
+        var pokemonImgJson = arguments?.getString("teamPokesImgs")
+
+        var bundle = Bundle()
+        bundle.putString("teamPokes", listPokeInTeamJson)
+        bundle.putString("teamPokesImgs", pokemonImgJson)
+
         val ft = childFragmentManager.beginTransaction()
-        ft.replace(R.id.stateFly, statusFragment)//
+        statusFragment.arguments = bundle
+        ft.replace(R.id.stateFly, statusFragment)
         ft.commit()
     }
 
