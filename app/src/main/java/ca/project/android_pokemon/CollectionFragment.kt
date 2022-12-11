@@ -62,7 +62,6 @@ class CollectionFragment : Fragment() {
                 pokes,
                 object : TypeToken<ArrayList<Poke>>() {}.type
             )
-            println("poke inside collection "+ listPokes)
             collectionPokes.addAll(listPokes)
         }
 

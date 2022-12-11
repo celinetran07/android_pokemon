@@ -46,7 +46,7 @@ class CurrentTeamAdapter(
             if (list_pokemons.size == 1) {
                 Toast.makeText(context, R.string.notRemoveInfo, Toast.LENGTH_SHORT).show()
             } else {
-                list_pokemons.removeAt(position)
+                list_pokemons.remove(pokemon)
             }
             this.notifyDataSetChanged()
         }

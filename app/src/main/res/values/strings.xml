@@ -59,6 +59,7 @@
     <string name="limitaionPokeNumber">The max number of pokemon in team is 6</string>
     <string name="bulbasaur">bulbasaur</string>
     <string name="notificationForMovePoke">You can change the order of item by long pressing on the Pokemon you selected</string>
+    <string name="timeForPressing">pressing on item for 3 sencond</string>
 
 
 </resources>

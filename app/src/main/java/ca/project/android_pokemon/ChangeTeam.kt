@@ -48,7 +48,6 @@ class ChangeTeam : Fragment() {
     private var pokemons: String? = null
 
     private var collectionPoks: ArrayList<Poke> = arrayListOf<Poke>()
-    private var collectionPokesImg: ArrayList<Bitmap?> = ArrayList<Bitmap?>()
     private var collectionPokesImgDictionary: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
 
     private val pokeViewModel: PokeViewModel by viewModels {
@@ -104,8 +103,10 @@ class ChangeTeam : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        // notification for player
         Toast.makeText(this.context, R.string.notificationForMovePoke,Toast.LENGTH_LONG).show()
+        Toast.makeText(this.context, R.string.timeForPressing,Toast.LENGTH_LONG).show()
+
         lifecycleScope.launch {
             // get all pokemons in DB
             pokeViewModel.allPoke.observe(viewLifecycleOwner) { pokes ->
@@ -121,28 +122,11 @@ class ChangeTeam : Fragment() {
             }
         }
 
-        // get pokmon in current team
-        var listPokeInTeam = arguments?.getString("teamPokes")
-        if (listPokeInTeam != null) {
-            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
-                listPokeInTeam,
-                object : TypeToken<ArrayList<Poke>>() {}.type
-            )
-            if (listPokesInCurrentTeam != null) {
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
-            }
-        }
+        // get pokmon data in current team
+        getCurrentTeamPoke()
 
-        var pokemonImg = arguments?.getString("teamPokesImgs")
-        if (pokemonImg != null) {
-            var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(
-                pokemonImg,
-                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
-            )
-            collectionPokesImgDictionary = collectionPokesImgDictionaryTemporal
-        }
-
-        // get all images for current team pokemons
+        // get image of current team
+        getCurrentTeamImage()
 
         // show list of pokemon in current team to player
         recyclerView = binding.recyclerView
@@ -150,7 +134,7 @@ class ChangeTeam : Fragment() {
         adapter = CurrentTeamAdapter(listCurrentPokemon, collectionPokesImgDictionary)
         recyclerView.adapter = adapter
 
-        // change order of team
+        // change order of team when player pressing on a pokemon
         val itemTouchHelper = ItemTouchHelper(simpleCallback)
         itemTouchHelper.attachToRecyclerView(recyclerView)
 
@@ -171,21 +155,17 @@ class ChangeTeam : Fragment() {
             findNavController().navigate(R.id.action_CurrentTeam_to_MainMenu, bundle)
         }
 
+        // click add btn will select new pokemon from pokemon collections
         binding.addPoke.setOnClickListener {
-            println("inside poke taem %%%%%%% " + collectionPoks)
-            println("indide hashp " + collectionPokesImgDictionary)
             var bundle = Bundle()
             var listPokes = adapter.getCurrentTeam()
             pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
 
+            // pokemon collection data
             var pokeCollections =
                 gson.toJson(collectionPoks, object : TypeToken<ArrayList<Poke>>() {}.type)
-            var pokeCollectionsImgs =
-                gson.toJson(collectionPokesImg, object : TypeToken<ArrayList<Bitmap>>() {}.type)
-
             bundle.putString("teamPokes", pokemons)
             bundle.putString("collectionPokes", pokeCollections)
-            bundle.putString("collectionPokesImgs", pokeCollectionsImgs)
             var collectionPokesImgDictionaryStr = gson.toJson(
                 collectionPokesImgDictionary,
                 object : TypeToken<HashMap<Int, Bitmap>>() {}.type
@@ -193,7 +173,33 @@ class ChangeTeam : Fragment() {
             bundle.putString("collectionPokesImgDictionary", collectionPokesImgDictionaryStr)
 
             Navigation.findNavController(it).navigate(R.id.action_CurrentTeam_to_Collection, bundle)
-            flag = 1
+        }
+    }
+
+    // get pokemon of current team
+    private fun getCurrentTeamPoke(){
+        // get pokmon in current team
+        var listPokeInTeam = arguments?.getString("teamPokes")
+        if (listPokeInTeam != null) {
+            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
+                listPokeInTeam,
+                object : TypeToken<ArrayList<Poke>>() {}.type
+            )
+            if (listPokesInCurrentTeam != null) {
+                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+            }
+        }
+    }
+
+    // get image of current team poke
+    private fun getCurrentTeamImage(){
+        var pokemonImg = arguments?.getString("teamPokesImgs")
+        if (pokemonImg != null) {
+            var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(
+                pokemonImg,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
+            collectionPokesImgDictionary = collectionPokesImgDictionaryTemporal
         }
     }
 
