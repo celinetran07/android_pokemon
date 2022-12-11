@@ -1,6 +1,6 @@
 package ca.project.android_pokemon
 
-import android.nfc.Tag
+import android.location.GnssAutomaticGainControl
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -10,23 +10,17 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.findNavController
 import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentIntroSequenceBinding
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.*
-import org.json.JSONArray
-import org.json.JSONObject
-import kotlin.math.pow
 
 /**
  * A simple [Fragment] subclass.
  * Use the [IntroSequence.newInstance] factory method to
  * create an instance of this fragment.
  */
-class IntroSequence () : Fragment() {
+class IntroSequence : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private lateinit var newPoke: Poke
 
@@ -41,25 +35,16 @@ class IntroSequence () : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         // Inflate the layout for this fragment
         _binding = FragmentIntroSequenceBinding.inflate(inflater, container, false)
         return binding.root
-//        lifecycleScope.launch {
-//            activity?.let { handleThreading("charmander", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("squirtle", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("ivysaur", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("charmeleon", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("charizard", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("wartortle", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("blastoise", pokeViewModel, it.applicationContext) }
-//            activity?.let { handleThreading("bulbasaur", pokeViewModel, it.applicationContext) }
-//
-//        }
+
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.buttonSecond.setOnClickListener {
+
             createFirstPKM()
             view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
 
@@ -67,7 +52,7 @@ class IntroSequence () : Fragment() {
     }
 
     //no use
-    private suspend fun checkFetchDataInDB(name:String){
+    private fun checkFetchDataInDB(name:String){
         pokeViewModel.findByName(name).observe(viewLifecycleOwner){poke ->
             if(poke ==null){
                 newPoke=poke
@@ -75,7 +60,6 @@ class IntroSequence () : Fragment() {
             }
         }
     }
-
     //CREATING NEW USER POKEMON
     private fun createFirstPKM(){
         var species = ""
@@ -86,17 +70,13 @@ class IntroSequence () : Fragment() {
         }
         val name = binding.pkNameEt.text.toString()
         bundle.putString("defaultPokemon", name)
-        //fetch the pokemon from API and save in the database
-       var job = lifecycleScope.launch(Dispatchers.IO){
+        lifecycleScope.launch{
             activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
-           //            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
             pokeViewModel.updateName(name, species)
-
+            Log.d("create 1st poke----------", name)
         }
-//            pokeViewModel.updateLevel(10, name)
-//            pokeViewModel.updateHp(30, name )
-//            withContext(Dispatchers.Main) {}
 
-        }
+    }
+
 
     }
