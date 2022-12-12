@@ -48,12 +48,7 @@ class IntroSequence() : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        GlobalScope.launch(Dispatchers.IO){
-            var opponent : Opponent = Opponent()
-            opponent.fetchOpponent("40")
-            println("intro oppoenent move----------"+opponent.moves[1].move)
-        }
-
+       
         binding.buttonSecond.setOnClickListener {
             createFirstPKM()
 
