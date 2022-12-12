@@ -28,6 +28,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun getMovesById(id:Int): LiveData<List<Move>> {
         return repository.getMovesById(id)
     }
+    fun getMovesBaseOnLevelById(id:Int, level:Int): LiveData<List<Move>> {
+        return repository.getMovesBaseOnLevelById(id, level)
+    }
     fun getSpritesById(id:Int): LiveData<Sprites> {
         return repository.getSpritesById(id)
     }
