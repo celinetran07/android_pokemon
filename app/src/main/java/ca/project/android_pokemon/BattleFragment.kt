@@ -14,17 +14,19 @@ import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import java.lang.reflect.Type
 
 
 class BattleFragment : Fragment() {
     private val statusFragment = BattleStatusFragment()
-    private val fightFragment = FightFragment()
     private var myPoke: Poke? = null
     private var gson = Gson()
     private var listCurrentPokemons: ArrayList<Poke?> = ArrayList<Poke?>()
-    lateinit var opponentPokemon: Poke
+    lateinit var opponentPokemon: Pokemon
     lateinit var activePokemon: Poke
 
     private val pokeViewModel: PokeViewModel by viewModels {
@@ -57,7 +59,6 @@ class BattleFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         var listpokemonTeamJson = arguments?.getString("teamPokes")
         if (listpokemonTeamJson != null) {
             var currentPokemonTeam = gson.fromJson<ArrayList<Poke?>>(
@@ -67,29 +68,30 @@ class BattleFragment : Fragment() {
             listCurrentPokemons.addAll(currentPokemonTeam)
         }
 
+
         return inflater.inflate(R.layout.fragment_battle, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         getCurrentPokemon()
-        generateOpponent()
+        GlobalScope.launch{
+            generateOpponent()
+        }
     }
 
     private fun getCurrentPokemon() {
         var activePokemonString = arguments?.getString("activePoke")
         if (activePokemonString != null) {
-            var activePokemonTemp =
-                gson.fromJson<Poke>(activePokemonString, object : TypeToken<Poke>() {}.type)
-            activePokemon = activePokemonTemp
+             activePokemon =gson.fromJson<Poke>(activePokemonString, object : TypeToken<Poke>() {}.type)
 
-            println("-----active pokemon------$activePokemon")
-
+        }else{
+            activePokemon = listCurrentPokemons[0]!!
         }
-    }
+        }
 
     //generate random opponent pokemon
-    private fun generateOpponent() {
+    private suspend fun generateOpponent() {
         getCurrentTeamPoke()
         var maxLevel = 0
         val rndPokemonNumber = (1..150).random()
@@ -113,17 +115,9 @@ class BattleFragment : Fragment() {
         }
         val rndLevel = (minLevel..maxLevel).random()
 
-        lifecycleScope.launch {
-            activity?.let {
-                handleThreading(
-                    "$rndPokemonNumber",
-                    "",
-                    pokeViewModel,
-                    it.applicationContext
-                )
-            }
-            pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
-            opponentPokemon = pokeViewModel.findByID(rndPokemonNumber).value!!
+        CoroutineScope(Dispatchers.IO).launch {
+            opponentPokemon = createPokemon(rndLevel,"$rndPokemonNumber","opponent")
+            println("-----------$opponentPokemon")
         }
     }
 
@@ -151,16 +145,18 @@ class BattleFragment : Fragment() {
         //if he player accepts
         builder.setPositiveButton(getString(R.string.yes)) { dialog, _ ->
             //get total moves in current list
-            val totalMoves = IntroSequence().newPokemon.moves.size
+            val totalMoves = IntroSequence().newPokemon?.moves?.size
             // if total moves is less than 4 moves, simply add the move to the pokemon’s list of moves.
-            if (totalMoves < 4) {
-                IntroSequence().newPokemon.moves.add(move)
-                Toast.makeText(this.context, R.string.moveAddedMgs, Toast.LENGTH_SHORT).show()
-                dialog.cancel()
-            }
-            //else, prompt player to choose one of the pokemon’s existing moves to replace with.
-            else {
-                test(move)
+            if (totalMoves != null) {
+                if (totalMoves < 4) {
+                    IntroSequence().newPokemon?.moves?.add(move)
+                    Toast.makeText(this.context, R.string.moveAddedMgs, Toast.LENGTH_SHORT).show()
+                    dialog.cancel()
+                }
+                //else, prompt player to choose one of the pokemon’s existing moves to replace with.
+                else {
+                    test(move)
+                }
             }
             dialog.cancel()
         }
@@ -174,14 +170,16 @@ class BattleFragment : Fragment() {
         val pokemon = IntroSequence().newPokemon
         val arrLOptions: ArrayList<String> = ArrayList()
         //get existing list of moves print it
-        for (i in 0 until pokemon.moves.size) {
-            arrLOptions.add(pokemon.moves[i].Name)
+        if (pokemon != null) {
+            for (i in 0 until pokemon.moves.size) {
+                arrLOptions.add(pokemon.moves[i].Name)
+            }
         }
         val alertDialog = AlertDialog.Builder(activity)
         alertDialog.setTitle("${getString(R.string.changeMoveMsg)} $move")
         alertDialog.setSingleChoiceItems(arrLOptions.toTypedArray(), 0) { dialog, i ->
-            pokemon.moves.add(move)
-            pokemon.moves.removeAt(i)
+            pokemon?.moves?.add(move)
+            pokemon?.moves?.removeAt(i)
             Toast.makeText(
                 this.context,
                 "${arrLOptions[i]}${getString(R.string.replaceMoveMsg)} $move",
