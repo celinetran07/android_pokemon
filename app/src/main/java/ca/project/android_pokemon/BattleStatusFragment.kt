@@ -76,7 +76,16 @@ class BattleStatusFragment : Fragment() {
             view.findNavController().navigate(R.id.PokeMartFragment)
         }
         view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener {
-            findNavController().navigate(R.id.MainMenuFragment)
+            val bundle = Bundle()
+            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
+
+            var pokeImage = gson.toJson(
+                listCurrentPokemonImgs,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
+            bundle.putString("teamPokes", pokemons)
+            bundle.putString("teamPokesImgs", pokeImage)
+            findNavController().navigate(R.id.MainMenuFragment, bundle)
         }
 
     }

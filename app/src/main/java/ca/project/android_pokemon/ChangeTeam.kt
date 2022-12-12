@@ -157,6 +157,7 @@ class ChangeTeam : Fragment() {
     private fun sendDataToMainMenu(bundle: Bundle) {
         // get pokemon in the current team
         var listPokes = adapter.getCurrentTeam()
+        println("pokes"+listPokes)
         pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Poke>>() {}.type)
 
         var pokeImage = gson.toJson(
@@ -223,7 +224,6 @@ class ChangeTeam : Fragment() {
 
     // added all pokemon images
     private fun showImg(pokemonImg: String, pokeId: Int) {
-
         lifecycleScope.launch(Dispatchers.IO) {
             var bitmap: Bitmap? = loadImage(pokemonImg)
             withContext(Dispatchers.Main) {
