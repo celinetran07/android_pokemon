@@ -2,6 +2,9 @@ package ca.project.android_pokemon.data
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
+import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -11,6 +14,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
 import com.google.gson.JsonObject
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -117,3 +121,31 @@ suspend fun fetchMoves(id: Int, pokeViewModel: PokeViewModel, context: Context){
 //         }
 //        return isCheck
 //    }
+// get image of current team poke
+private fun getCurrentTeamImage(arguments:Bundle, gson:Gson): HashMap<Int, Bitmap?>? {
+    var pokemonImg = arguments?.getString("teamPokesImgs")
+    if (pokemonImg != null) {
+        var collectionPokesImgDictionaryTemporal = gson.fromJson<HashMap<Int, Bitmap?>>(
+            pokemonImg,
+            object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+        )
+        return collectionPokesImgDictionaryTemporal
+    }
+    return null
+}
+
+// get pokemon of current team
+private fun getCurrentTeamPoke(arguments:Bundle, gson:Gson): ArrayList<Poke>? {
+    // get pokmon in current team
+    var listPokeInTeam = arguments?.getString("teamPokes")
+    if (listPokeInTeam != null) {
+        var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
+            listPokeInTeam,
+            object : TypeToken<ArrayList<Poke>>() {}.type
+        )
+        if (listPokesInCurrentTeam != null) {
+           return listPokesInCurrentTeam
+        }
+    }
+    return null
+}
