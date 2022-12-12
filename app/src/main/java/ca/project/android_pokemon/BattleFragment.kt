@@ -67,16 +67,16 @@ class BattleFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        println("list of pokemons-------"+listCurrentPokemons)
         super.onViewCreated(view, savedInstanceState)
         getCurrentPokemon()
+        //if activePokemon is null then no more pokemon active, game over
         generateOpponent()
         }
 
-//You should set the active pokemon to be the first pokemon in the
-//player’s team that has at least 1 current hp.
     private fun getCurrentPokemon(){
-    activePokemon = listCurrentPokemons.firstOrNull { it?.currentHp!! >= 1 }!!
+    //if coming from main activity then active pokemon is the first with hp>=1
+        activePokemon = listCurrentPokemons.firstOrNull { it?.currentHp!! >= 1 }!!
+    //if coming from PKMN, get the active pokemon from there
     println("-----active pokemon------$activePokemon")
     //do something if null
     }
@@ -108,6 +108,8 @@ class BattleFragment : Fragment() {
         GlobalScope.launch {
             activity?.let { handleThreading("$rndPokemonNumber", "", pokeViewModel, it.applicationContext) }
             pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
+
+            //assign new pokemon to game
         }
     }
 
