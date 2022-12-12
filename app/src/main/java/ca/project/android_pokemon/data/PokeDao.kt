@@ -17,6 +17,12 @@ interface PokeDao {
     @Query("SELECT * FROM moves_battle_table ORDER BY movesBattlePokeId ASC")
     fun getMovesBattle(): Flow<List<MovesBattle>>
 
+    @Query("SELECT * FROM move_table WHERE movePokeId=:id")
+    fun getMovesById(id:Int): Flow<List<Move>>
+
+    @Query("SELECT * FROM sprites_table WHERE spritesPokeId=:id")
+    fun getSpritesById(id:Int) : Flow<Sprites>
+
     //join
     @Transaction
     @Query("SELECT * FROM poke_table")
