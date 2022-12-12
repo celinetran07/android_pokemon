@@ -9,7 +9,7 @@ import androidx.fragment.app.viewModels
 //        // update level
 //    pokeViewModel.updateLevel(newLevel, pokemon.name)
 
-fun computeDamagePoke(attacker:Poke, defender: Pokemon, pokeViewModel: PokeViewModel):Int{
+fun computeDamagePoke(attacker:Poke, defender: Pokemon, move:MovesBattle, pokeViewModel: PokeViewModel):Int{
     var baseDamage = 0
     //get the damage class from the move of attacker and store it into a variable
     val attackerMoves = pokeViewModel.findMovesBattleByID(attacker.pokemonNumber).value

@@ -14,7 +14,6 @@ import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -54,7 +53,10 @@ class BattleFragment : Fragment() {
         bundle.putString("activePoke", activePokeJson)
         bundle.putString("defaultPokemon", jsonPoke)
 
-        getActiveMove()
+        GlobalScope.launch{
+            generateOpponent()
+        }
+
 
         val ft = childFragmentManager.beginTransaction()
         statusFragment.arguments = bundle
@@ -74,17 +76,18 @@ class BattleFragment : Fragment() {
             )
             listCurrentPokemons.addAll(currentPokemonTeam)
         }
-
-
         return inflater.inflate(R.layout.fragment_battle, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         getCurrentPokemon()
-        GlobalScope.launch{
-            generateOpponent()
-        }
+        getActiveMove()
+        getMovesBattle()
+    }
+
+    private fun getMovesBattle(){
+        val moveAttributes =
     }
 
     private fun getCurrentPokemon() {
@@ -95,6 +98,7 @@ class BattleFragment : Fragment() {
         }else{
             activePokemon = listCurrentPokemons[0]!!
         }
+        println("------this is the active pokemon-----  $activePokemon")
         }
 
     //generate random opponent pokemon
@@ -124,7 +128,7 @@ class BattleFragment : Fragment() {
 
         CoroutineScope(Dispatchers.IO).launch {
             opponentPokemon = createPokemon(rndLevel,"$rndPokemonNumber","opponent")
-            println("-----------$opponentPokemon")
+            println("--------this is the opponent pokemon---$opponentPokemon")
         }
     }
 
@@ -205,4 +209,5 @@ class BattleFragment : Fragment() {
             println("active "+activeMove)
         }
     }
+
 }
