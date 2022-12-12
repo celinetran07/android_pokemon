@@ -74,7 +74,7 @@ class IntroSequence() : Fragment() {
         }
         val name = binding.pkNameEt.text.toString()
         //send name to next fragement
-        bundle.putString("defaultPokemon", name)
+        bundle.putString("myDefaultPokeName", name)
         //fetch the pokemon from API and save in the database
         var job = lifecycleScope.launch(Dispatchers.IO) {
             activity?.let {

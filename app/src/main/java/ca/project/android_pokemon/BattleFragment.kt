@@ -29,7 +29,7 @@ class BattleFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-         var jsonPoke = arguments?.getString("myPoke")
+         var jsonPoke = arguments?.getString("defaultPokemon")
         myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
         Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
@@ -44,7 +44,7 @@ class BattleFragment : Fragment() {
         bundle.putString("teamPokes", listPokeInTeamJson)
         bundle.putString("teamPokesImgs", pokemonImgJson)
         bundle.putString("activePoke", activePokeJson)
-
+        bundle.putString("defaultPokemon", jsonPoke)
 
         val ft = childFragmentManager.beginTransaction()
         statusFragment.arguments = bundle
