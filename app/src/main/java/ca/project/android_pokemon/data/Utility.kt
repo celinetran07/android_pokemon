@@ -31,7 +31,9 @@ private fun getHttpConncetion(apiurl: String) : String? {
     conn.disconnect()
     return response
 }
-public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context ){
+
+
+public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context){
     var gson = Gson()
     val apiurl = "https://pokeapi.co/api/v2/pokemon/${species}"
 

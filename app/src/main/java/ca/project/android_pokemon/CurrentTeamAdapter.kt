@@ -41,6 +41,7 @@ class CurrentTeamAdapter(
         holder.pokemonLayout.findViewById<ImageView>(R.id.one_pokemon_image)
             .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])
 
+        setDefaultPokeImage(holder, pokemon)
         // if click remove button, it will removed pokemon in current team
         holder.pokemonLayout.findViewById<Button>(R.id.replace_pokemon).setOnClickListener {
             if (list_pokemons.size == 1) {
@@ -56,5 +57,20 @@ class CurrentTeamAdapter(
 
     fun getCurrentTeam(): ArrayList<Poke> {
         return list_pokemons
+    }
+
+    // set deult pokmon image
+    fun setDefaultPokeImage(holder: ViewHolder, poke: Poke) {
+        when (poke.species) {
+            "bulbasaur" ->
+                holder.pokemonLayout.findViewById<ImageView>(R.id.one_pokemon_image)
+                    .setImageResource(R.drawable.bulbasaur)
+            "charmander" ->
+                holder.pokemonLayout.findViewById<ImageView>(R.id.one_pokemon_image)
+                    .setImageResource(R.drawable.charmander)
+            "squirtle" ->
+                holder.pokemonLayout.findViewById<ImageView>(R.id.one_pokemon_image)
+                    .setImageResource(R.drawable.squirtle)
+        }
     }
 }
