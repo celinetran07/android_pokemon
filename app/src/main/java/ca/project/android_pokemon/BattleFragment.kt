@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.fragment.app.viewModels
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlin.collections.ArrayList
 
 
@@ -46,6 +47,8 @@ class BattleFragment : Fragment() {
         bundle.putString("activePoke", activePokeJson)
         bundle.putString("defaultPokemon", jsonPoke)
 
+
+        getActiveMove()
         val ft = childFragmentManager.beginTransaction()
         statusFragment.arguments = bundle
         ft.replace(R.id.stateFly, statusFragment)
@@ -126,4 +129,11 @@ class BattleFragment : Fragment() {
         customAlertDialog.show()
     }
 
+    fun getActiveMove(){
+        var activeMoveJson = arguments?.getString("activeMove")
+        if(activeMoveJson != null ){
+            var activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
+            println("active "+activeMove)
+        }
+    }
 }

@@ -37,9 +37,10 @@ class FightFragment : Fragment() {
 
         }
         var pokemonImg = arguments?.getString("teamPokesImgs")
+        var listPokeInTeamJson = arguments?.getString("teamPokes")
         recyclerView = view.findViewById(R.id.moveRecycleView)!!
         recyclerView.layoutManager = LinearLayoutManager(context)
         // parameter of move list
-        recyclerView.adapter = FightAdapter(movesList, )
+        recyclerView.adapter = FightAdapter(movesList, pokemonImg!!, listPokeInTeamJson!!)
     }
 }

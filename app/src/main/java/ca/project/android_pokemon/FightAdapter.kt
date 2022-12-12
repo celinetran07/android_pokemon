@@ -13,8 +13,9 @@ import ca.project.android_pokemon.data.Move
 import ca.project.android_pokemon.data.Moves
 import ca.project.android_pokemon.data.Pokemon
 import com.google.gson.Gson
+import kotlinx.coroutines.currentCoroutineContext
 
-class FightAdapter(var movelist: MutableList<Move>) :
+class FightAdapter(var movelist: MutableList<Move>, var pokemonImg: String,var listPokeInTeamJson:String) :
     RecyclerView.Adapter<FightAdapter.FightViewHolder>() {
     //    private var movelist = mutableListOf<String>("tackle", "tail-whip", "quick-attack")
     private var gson = Gson()
@@ -42,6 +43,8 @@ class FightAdapter(var movelist: MutableList<Move>) :
         holder.moveHolder?.setOnClickListener {
             Toast.makeText(holder.moveHolder.context, R.string.chooseActiveMove, Toast.LENGTH_SHORT).show()
             bundle.putString("activeMove", gson.toJson(move))
+            bundle.putString("teamPokes", listPokeInTeamJson)
+            bundle.putString("teamPokesImgs", pokemonImg)
             holder.itemView.findNavController().navigate(R.id.battleFragment, bundle)
         }
     }
