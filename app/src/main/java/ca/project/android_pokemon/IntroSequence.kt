@@ -61,7 +61,6 @@ class IntroSequence() : Fragment() {
 
         binding.buttonSecond.setOnClickListener {
             createFirstPKM()
-
             view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
         }
     }
@@ -76,12 +75,11 @@ class IntroSequence() : Fragment() {
         val name = binding.pkNameEt.text.toString()
         //send name to next fragement
         bundle.putString("defaultPokemon", name)
-
         //fetch the pokemon from API and save in the database
         var job = lifecycleScope.launch(Dispatchers.IO) {
-            activity?.let { handleThreading(species, name, pokeViewModel, it.applicationContext) }
+            activity?.let {
+                handleThreading(species, name, pokeViewModel, it.applicationContext) }
             pokeViewModel.updateName(name, species)
-
 
 
 //            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
