@@ -17,8 +17,8 @@ import kotlin.math.pow
 lateinit var initialMovesList: ArrayList<Moves>
 
 //call whenever the experience increases
-suspend fun updateLevel(experience: Int) {
-    val pokemon = IntroSequence().newPokemon
+suspend fun updateLevel(experience: Int, pokemon: Poke, pokeViewModel: PokeViewModel) {
+
     val newLevel = floor(experience.toDouble().pow(1 / 3.toDouble())).toInt()
     val oldLevel = pokemon.level
     val oldMaxHP = pokemon.baseStateMaxHp
@@ -40,7 +40,17 @@ suspend fun updateLevel(experience: Int) {
         updateMoves()
 
     }
+
+    // update to database
+    pokeViewModel.updateStatistic(pokemon.baseExperienceReward,
+        pokemon.baseStatDefense, pokemon.baseStatSpecialAttack,
+        pokemon.baseStatSpecialDefense, pokemon.baseStatSpeed, pokemon.baseStateAttack,
+        pokemon.baseStateMaxHp, pokemon.name)
+        // update level
+    pokeViewModel.updateLevel(newLevel, pokemon.name)
+
 }
+
 //    This is a helper function for updateLevel
 //    If there is a move on this list for which the required level is equal to the pokemon’s new level, the pokemon can learn that move:
 //    o	Prompt the player with the name of the move, and ask if they would like to learn it
@@ -57,6 +67,7 @@ private fun updateMoves() {
         }
     }
 }
+
 
 //Function gets a pokemon number or species from user and uses HTTP GET request to retrieve jsonObject.
 //Pop up toast message after getting info from API

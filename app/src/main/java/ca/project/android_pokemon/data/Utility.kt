@@ -68,8 +68,9 @@ public suspend fun handleThreading(species: String, name:String,  pokeViewModel:
                 Toast.makeText(context, "Hi!  $name", Toast.LENGTH_LONG)
                     .show()
             }else{
-                Toast.makeText(context, "got a new Pokemon ", Toast.LENGTH_LONG)
-                    .show()
+
+//                Toast.makeText(context, "Pokemon created", Toast.LENGTH_LONG)
+//                    .show()
             }
         }
     }
