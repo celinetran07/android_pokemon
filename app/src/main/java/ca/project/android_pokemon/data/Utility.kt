@@ -52,6 +52,7 @@ public suspend fun handleThreading(species: String, name:String,  pokeViewModel:
         moveJson.asJsonArray.forEach { type ->
             var move = gson.fromJson<Move>(type, Move::class.java)
             move.movePokeId = pokeclass.pokemonNumber
+            move.learn = false;
             movesclass.add(move)
             pokeViewModel.insertMove(move)
         }

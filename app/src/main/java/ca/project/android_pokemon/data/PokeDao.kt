@@ -59,18 +59,22 @@ interface PokeDao {
 
 
 //    update level
+    @Query("UPDATE poke_table SET level=:level WHERE pokemonNumber=:id")
+    suspend fun updateLevelByID(level: Int, id:Int)
+
     @Query("UPDATE poke_table SET level=:level WHERE name=:name")
     suspend fun updateLevel(level: Int, name:String)
 
     @Query("UPDATE poke_table SET name=:name WHERE species=:species")
     suspend fun updateName(name: String, species:String)
 
-    @Query("UPDATE move_table SET learn=:learn WHERE movePokeId=:id")
-    suspend fun updateMoveLearnByID(learn:Boolean, id:Int)
+
+    @Query("UPDATE move_table SET learn=:learn WHERE move=:move")
+    suspend fun updateMoveLearnByID(learn:Boolean, move:String)
 
 
     //   update current hp by name
-    @Query("UPDATE poke_table SET currentHp =:hp WHERE name = :newname " )
+    @Query("UPDATE poke_table SET currentHp =:hp WHERE name=:newname " )
     suspend fun updateHP(hp: Int, newname:String)
 
     @Query("UPDATE poke_table SET baseExperienceReward=:experience, baseStatDefense=:defense, " +

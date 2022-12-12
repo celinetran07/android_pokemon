@@ -25,7 +25,7 @@ data class Poke(
     )
 @Entity(tableName = "move_table", primaryKeys = ["move"])
 data class Move(
-    val level_learned_at: Int,
+    var level_learned_at: Int,
     val move: String,
     var learn : Boolean,
     var movePokeId: Int,

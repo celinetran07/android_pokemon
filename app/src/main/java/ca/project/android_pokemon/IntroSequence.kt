@@ -60,9 +60,8 @@ class IntroSequence() : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.buttonSecond.setOnClickListener {
-            GlobalScope.launch {
-                createFirstPKM()
-            }
+            createFirstPKM()
+
             view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
         }
     }
@@ -83,13 +82,15 @@ class IntroSequence() : Fragment() {
             activity?.let { handleThreading(species, name, pokeViewModel, it.applicationContext) }
             pokeViewModel.updateName(name, species)
 
+
+
 //            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
 //            pokeViewModel.updateLevel(10, name)
 //            pokeViewModel.updateHp(30, name )
 
         GlobalScope.launch {
-//            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
 
+//            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
             activity?.let { handleThreading("charmander", "", pokeViewModel, it.applicationContext) }
             activity?.let { handleThreading("squirtle","", pokeViewModel, it.applicationContext) }
             activity?.let { handleThreading("ivysaur", "", pokeViewModel, it.applicationContext) }

@@ -14,6 +14,8 @@ import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 /**
@@ -59,7 +61,11 @@ class MainMenuFragment : Fragment(){
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         // get myPoke : Poke from database-------------------------------
-        getMyPoke()
+            getMyPoke()
+
+
+
+
 
         //---------------get the pokemon in current team------------------------------------------
 

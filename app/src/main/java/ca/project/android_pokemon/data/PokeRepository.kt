@@ -65,6 +65,11 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     }
     @Suppress("redundantSuspendModifier")
     @WorkerThread
+    suspend fun updateLevelByID(level: Int,  id:Int){
+        pokeDao.updateLevelByID(level, id)
+    }
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
     suspend fun updateName( name:String,  species:String){
         pokeDao.updateName(name, species)
     }
@@ -82,7 +87,7 @@ class PokeRepository(private val pokeDao: PokeDao)  {
 
     @Suppress("redundantSuspendModifier")
     @WorkerThread
-    suspend fun updateMoveLearnByID(learn:Boolean, id:Int){
-        updateMoveLearnByID(learn, id)
+    suspend fun updateMoveLearnByID(learn:Boolean,move:String){
+        pokeDao.updateMoveLearnByID(learn, move)
     }
 }   
