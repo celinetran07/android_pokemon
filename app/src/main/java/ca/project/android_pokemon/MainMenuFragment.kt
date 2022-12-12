@@ -49,7 +49,7 @@ class MainMenuFragment : Fragment(){
         super.onCreate(savedInstanceState)
 
         //shirley ----------test on pass name to get data----------------------
-        pokeName = arguments?.getString("defaultPokemon")
+        pokeName = arguments?.getString("myDefaultPokeName")
 
     }
 
@@ -84,7 +84,7 @@ class MainMenuFragment : Fragment(){
 
         binding.btnWildPokemonBattle.setOnClickListener {
             val bundle = Bundle()
-            bundle.putString("myPoke", gson.toJson(myPoke))
+            bundle.putString("defaultPokemon", gson.toJson(myPoke))
             bundle.putString("teamPokes", listPokeInTeam)
             bundle.putString("teamPokesImgs", pokemonImg)
             findNavController().navigate(R.id.battleFragment, bundle)
@@ -120,11 +120,18 @@ class MainMenuFragment : Fragment(){
 
     // get default pokemon
     private fun getMyPoke(){
-        pokemonImg = arguments?.getString("defaultPokemon")
-        pokeName?.let {
-            pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
-                if (poke != null) {
-                    myPoke = poke
+        var defaultPokeJson = arguments?.getString("defaultPokemon")
+        if(defaultPokeJson != null){
+            var tempPoke = gson.fromJson<Poke>(defaultPokeJson, object:TypeToken<Poke>(){}.type)
+            if(tempPoke != null){
+                myPoke = tempPoke
+            }
+        }else{
+            pokeName?.let {
+                pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
+                    if (poke != null) {
+                        myPoke = poke
+                    }
                 }
             }
         }

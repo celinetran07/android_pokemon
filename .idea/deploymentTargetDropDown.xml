@@ -7,11 +7,15 @@
         <deviceKey>
           <Key>
             <type value="VIRTUAL_DEVICE_PATH" />
-            <value value="C:\Users\maahs\.android\avd\Nexus_5_API_31_1.avd" />
+            <value value="C:\Users\huang\.android\avd\Nexus_6_API_31.avd" />
           </Key>
         </deviceKey>
       </Target>
     </targetSelectedWithDropDown>
-    <timeTargetWasSelectedWithDropDown value="2022-12-12T03:06:44.369287Z" />
+<<<<<<< HEAD
+    <timeTargetWasSelectedWithDropDown value="2022-12-12T14:51:29.427537Z" />
+=======
+    <timeTargetWasSelectedWithDropDown value="2022-12-12T06:55:20.142215Z" />
+>>>>>>> 30d61dd6215a8db2d8391d454191d5210322b689
   </component>
 </project>

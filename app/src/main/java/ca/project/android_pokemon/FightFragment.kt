@@ -7,10 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import ca.project.android_pokemon.data.Move
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 class FightFragment : Fragment() {
-   private  lateinit var recyclerView: RecyclerView
-
+    private lateinit var recyclerView: RecyclerView
+    private var movesList: ArrayList<Move> = arrayListOf()
+    private var gson = Gson()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -21,9 +25,22 @@ class FightFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        recyclerView = view.findViewById<RecyclerView>(R.id.moveRecycleView)!!
-        recyclerView.layoutManager = LinearLayoutManager(context)
-        recyclerView.adapter = FightAdapter()
+        var moveJsonObject = arguments?.getString("movesJson")
+        if (moveJsonObject != null) {
+            var tempMoves = gson.fromJson<ArrayList<Move>>(
+                moveJsonObject,
+                object : TypeToken<ArrayList<Move>>() {}.type
+            )
+            if (tempMoves != null) {
+                movesList.addAll(tempMoves)
+            }
 
+        }
+        var pokemonImg = arguments?.getString("teamPokesImgs")
+        var listPokeInTeamJson = arguments?.getString("teamPokes")
+        recyclerView = view.findViewById(R.id.moveRecycleView)!!
+        recyclerView.layoutManager = LinearLayoutManager(context)
+        // parameter of move list
+        recyclerView.adapter = FightAdapter(movesList, pokemonImg!!, listPokeInTeamJson!!)
     }
 }

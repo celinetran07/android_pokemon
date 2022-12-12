@@ -20,6 +20,9 @@ interface PokeDao {
     @Query("SELECT * FROM move_table WHERE movePokeId=:id")
     fun getMovesById(id:Int): Flow<List<Move>>
 
+    @Query("SELECT * FROM move_table WHERE movePokeId=:id AND level_learned_at<:level")
+    fun getMovesBaseOnLevelById(id:Int, level: Int): Flow<List<Move>>
+
     @Query("SELECT * FROM sprites_table WHERE spritesPokeId=:id")
     fun getSpritesById(id:Int) : Flow<Sprites>
 

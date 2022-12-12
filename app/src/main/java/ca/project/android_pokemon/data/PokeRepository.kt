@@ -59,6 +59,12 @@ class PokeRepository(private val pokeDao: PokeDao)  {
     }
     @Suppress("redundantSuspendModifier")
     @WorkerThread
+    fun getMovesBaseOnLevelById(id:Int, level:Int): LiveData<List<Move>> {
+        return pokeDao.getMovesBaseOnLevelById(id, level).asLiveData()
+    }
+
+    @Suppress("redundantSuspendModifier")
+    @WorkerThread
     fun getSpritesById(id:Int): LiveData<Sprites> {
         return pokeDao.getSpritesById(id).asLiveData()
     }

@@ -14,11 +14,13 @@ import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import java.lang.reflect.Type
+import kotlin.collections.ArrayList
+
 
 
 class BattleFragment : Fragment() {
@@ -35,7 +37,9 @@ class BattleFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        var jsonPoke = arguments?.getString("myPoke")
+
+         var jsonPoke = arguments?.getString("defaultPokemon")
+
         myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
         Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
@@ -48,6 +52,9 @@ class BattleFragment : Fragment() {
         bundle.putString("teamPokes", listPokeInTeamJson)
         bundle.putString("teamPokesImgs", pokemonImgJson)
         bundle.putString("activePoke", activePokeJson)
+        bundle.putString("defaultPokemon", jsonPoke)
+
+        getActiveMove()
 
         val ft = childFragmentManager.beginTransaction()
         statusFragment.arguments = bundle
@@ -191,4 +198,11 @@ class BattleFragment : Fragment() {
         customAlertDialog.show()
     }
 
+    fun getActiveMove(){
+        var activeMoveJson = arguments?.getString("activeMove")
+        if(activeMoveJson != null ){
+            var activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
+            println("active "+activeMove)
+        }
+    }
 }

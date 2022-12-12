@@ -15,10 +15,11 @@ fun computeDamagePoke(attacker:Poke, defender: Pokemon, pokeViewModel: PokeViewM
     val attackerMoves = pokeViewModel.findMovesBattleByID(attacker.pokemonNumber).value
     val attackerDamageClass = attackerMoves?.damageClass!!
     //if damageClass == physical,
-    (if attackerDamageClass == "PHYSICAL"){
 
-    baseDamage = (1/ 50)*(((2*attacker.level)/5)+2)*(attackerMoves.power)*(attacker.baseStateAttack)/(Defender's Defense Stat) + 2
-    }
+   // (if attackerDamageClass == "PHYSICAL"){
+
+    baseDamage = (1/ 50)*(((2*attacker.level)/5)+2)*(attackerMoves.power)*(attacker.baseStateAttack)/(defender.baseStatDefense.toInt()) + 2
+   // }
     //base damage=1/50 ((2*AttackerLevel)/5+2)*Move's Power*  (Attacker's Attack Stat)/(Defender's Defense Stat)  +2
     //if damageClass == special
     // base damage=1/50 ((2*AttackerLevel)/5+2)*Move's Power*  (Attacker's Special Attack Stat)/(Defender's Special Defense Stat)+2
@@ -90,6 +91,7 @@ fun computeDamagePoke(attacker:Poke, defender: Pokemon, pokeViewModel: PokeViewM
 
     //if attacker(move type of attacker) == "dragon" and defender(defender type) == (normal,fire,water,electric.grass.ice.fighting.poison.ground.flying.psychic,bug.rock.ghost), then basedamage*1
     //if attacker(move type of attacker) == "dragon" and defender(defender type) == (dragon), then basedamage*2
+return 0
 }
 
 fun computeDamagePokemon(attacker:Poke, defender: Pokemon, pokeViewModel: PokeViewModel){}

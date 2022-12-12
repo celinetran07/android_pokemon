@@ -15,28 +15,22 @@ import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers.IO
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 //import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 
 
 class BattleStatusFragment : Fragment() {
-//    var binding : FragmentBattleStatusBinding =
+    //    var binding : FragmentBattleStatusBinding =
 //        FragmentBattleStatusBinding.inflate(layoutInflater)
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
     private var listCurrentPokemonImgs: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
     private var listPokemonIds: ArrayList<Int> = arrayListOf<Int>()
     private var activePoke: Poke? = null
     private var gson = Gson()
-//    var opponentPokemon: Poke? = null
-//
-//    private val pokeViewModel: PokeViewModel by viewModels {
-//        PokeViewModelFactory((activity?.application as PokeApplication).repository)
-//    }
-
+    private var movesList: ArrayList<Move> = arrayListOf()
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -50,15 +44,16 @@ class BattleStatusFragment : Fragment() {
         // get data of current team
         getCurrentTeamImage()
         getCurrentTeamPoke()
+        getDefaultPoke()
         // get active Poke
         getActivePokemon()
-//        CoroutineScope(IO).launch {
-//            generateOpponent()
-//        }
-        //println("active pokemon in ======================> " + activePoke)
+
+        // get active move of the current pokemon
+        getMovesOfActivePoke()
         view.findViewById<Button>(R.id.fightBtn).setOnClickListener {
-            
-            findNavController().navigate(R.id.fightFragment)
+            var bundle = Bundle()
+            bundleMoves(bundle)
+            findNavController().navigate(R.id.fightFragment, bundle)
         }
 
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener {
@@ -87,49 +82,20 @@ class BattleStatusFragment : Fragment() {
             view.findNavController().navigate(R.id.PokeMartFragment)
         }
         view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener {
-            findNavController().navigate(R.id.MainMenuFragment)
+            val bundle = Bundle()
+            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
+
+            var pokeImage = gson.toJson(
+                listCurrentPokemonImgs,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
+            bundle.putString("teamPokes", pokemons)
+            bundle.putString("teamPokesImgs", pokeImage)
+            findNavController().navigate(R.id.MainMenuFragment, bundle)
         }
 
     }
 
-//    //generate random opponent pokemon
-//    private suspend fun generateOpponent() {
-//        getCurrentTeamPoke()
-//        var maxLevel = 0
-//        val rndPokemonNumber = (1..150).random()
-//        // get the highest level from pokemon team + 5, then plug in maxLevel
-//        for (pokemon in listCurrentPokemon) {
-//            if (pokemon != null) {
-//                if (pokemon.level > maxLevel) {
-//                    maxLevel = pokemon.level
-//                }
-//            }
-//        }
-//        var minLevel = maxLevel
-//        //get the lowest level from pokemon team - 5, then plug in minLevel
-//        for (pokemon in listCurrentPokemon) {
-//            // get the highest level from pokemon team + 5, then plug in maxLevel
-//            if (pokemon != null) {
-//                if (pokemon.level < minLevel) {
-//                    minLevel = pokemon.level
-//                }
-//            }
-//        }
-//        val rndLevel = (minLevel..maxLevel).random()
-//
-//        lifecycleScope.launch {
-//            activity?.let {
-//                handleThreading("$rndPokemonNumber","",pokeViewModel,it.applicationContext
-//                )
-//            }
-//            pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
-//        }
-//        withContext(IO){
-//            opponentPokemon = pokeViewModel.findByID(rndPokemonNumber).value!!
-//        }
-//        println("++++++++=="+opponentPokemon)
-//    }
-//
     // get pokemon of current team
     private fun getCurrentTeamPoke() {
         // get pokmon in current team
@@ -171,5 +137,43 @@ class BattleStatusFragment : Fragment() {
         }else{
             activePoke = listCurrentPokemon[0]
         }
+    }
+
+    // get moves of active pokemon
+    fun getMoves(poke: Poke){
+
+    }
+    fun getDefaultPoke(){
+        var jsonPoke = arguments?.getString("defaultPokemon")
+        if(jsonPoke != null){
+            var tempPoke = gson.fromJson<Poke>(jsonPoke, object:TypeToken<Poke>(){}.type)
+            if(tempPoke != null && listCurrentPokemon.size == 0){
+               listCurrentPokemon.add(tempPoke)
+            }
+        }
+    }
+
+    // get moves of current active pokemon
+    fun getMovesOfActivePoke(){
+        if(activePoke != null){
+            pokeViewModel.getMovesBaseOnLevelById(activePoke!!.pokemonNumber, activePoke!!.level).observe(viewLifecycleOwner){ moves ->
+                moves.forEach{ move ->
+                    println("Moves"+move.move)
+                    movesList.add(move)
+                }
+            }
+        }
+    }
+
+    fun bundleMoves(bundle:Bundle){
+        var moveJsonObject = gson.toJson(movesList, object : TypeToken<ArrayList<Moves>>(){}.type)
+        var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
+        var pokeImage = gson.toJson(
+            listCurrentPokemonImgs,
+            object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+        )
+        bundle.putString("movesJson", moveJsonObject)
+        bundle.putString("teamPokes", pokemons)
+        bundle.putString("teamPokesImgs", pokeImage)
     }
 }
