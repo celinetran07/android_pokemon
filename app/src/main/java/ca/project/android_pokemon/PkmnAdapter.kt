@@ -19,6 +19,7 @@ class PkmnAdapter(
 ) : RecyclerView.Adapter<PkmnAdapter.ViewHolder>() {
     private lateinit var context: Context
     private var activePoke: Poke? = null
+    private var selectedItemPosition: Int = -1
 
 
     class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
@@ -48,6 +49,7 @@ class PkmnAdapter(
         var theme = holder.pokeCenter.resources.newTheme()
         var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
 
+
         var flag = 0
         if (pokemon.currentHp == 0) {
             holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
@@ -58,17 +60,8 @@ class PkmnAdapter(
             }
         } else {
             holder.pokeCenter.setOnClickListener {
-                if (flag == 0) {
-                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-                        .setBackgroundColor(color)
+                    Toast.makeText(context, "active pokemon selected: "+pokemon.name, Toast.LENGTH_SHORT).show()
                     activePoke = pokemon
-                    flag = 1
-                } else {
-                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-                        .setBackgroundColor(Color.WHITE)
-                    activePoke = null
-                    flag = 0
-                }
             }
         }
     }
