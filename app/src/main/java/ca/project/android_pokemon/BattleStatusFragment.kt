@@ -40,7 +40,7 @@ class BattleStatusFragment : Fragment() {
         // get data of current team
         getCurrentTeamImage()
         getCurrentTeamPoke()
-
+        getDefaultPoke()
         // get active Poke
         getActivePokemon()
 
@@ -137,5 +137,15 @@ class BattleStatusFragment : Fragment() {
     fun getMoves(poke: Poke){
 
     }
+    fun getDefaultPoke(){
+        var jsonPoke = arguments?.getString("defaultPokemon")
+        if(jsonPoke != null){
+            var tempPoke = gson.fromJson<Poke>(jsonPoke, object:TypeToken<Poke>(){}.type)
+            if(tempPoke != null && listCurrentPokemon.size == 0){
+               listCurrentPokemon.add(tempPoke)
+            }
+        }
+    }
+
 
 }

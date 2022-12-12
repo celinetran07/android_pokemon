@@ -95,8 +95,8 @@ class ChangeTeam : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         // notification for player
-        Toast.makeText(this.context, R.string.notificationForMovePoke, Toast.LENGTH_LONG).show()
-        Toast.makeText(this.context, R.string.timeForPressing, Toast.LENGTH_LONG).show()
+        Toast.makeText(this.context, R.string.notificationForMovePoke, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this.context, R.string.timeForPressing, Toast.LENGTH_SHORT).show()
 
         // get default poke
         getDefaultPoke()

@@ -44,7 +44,7 @@ class PkmnAdapter(
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
         holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
             .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])
-
+        setDefaultPokeImage(holder, pokemon)
         // get resource color
         var theme = holder.pokeCenter.resources.newTheme()
         var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
@@ -65,7 +65,20 @@ class PkmnAdapter(
             }
         }
     }
-
+    // set deult pokmon image
+    fun setDefaultPokeImage(holder: ViewHolder, poke: Poke) {
+        when (poke.species) {
+            "bulbasaur" ->
+                holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
+                    .setImageResource(R.drawable.bulbasaur)
+            "charmander" ->
+                holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
+                    .setImageResource(R.drawable.charmander)
+            "squirtle" ->
+                holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
+                    .setImageResource(R.drawable.squirtle)
+        }
+    }
     // get active pokemon
     fun getActivePoke(): Poke? {
         if (activePoke != null) {
