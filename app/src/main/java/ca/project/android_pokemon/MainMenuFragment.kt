@@ -14,6 +14,7 @@ import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -27,8 +28,8 @@ class MainMenuFragment : Fragment(){
 
     companion object{
         private var flag:Int = 0;
-
     }
+
     private var _binding: FragmentMainMenuBinding? = null
     private var listPokeInTeam:String? = null
     private var pokemonImg: String? = null
@@ -36,7 +37,6 @@ class MainMenuFragment : Fragment(){
     private var gson = Gson()
     private var pokeName : String? = null
     private var myPoke : Poke? = null
-    private lateinit var opponentPokemon: Poke
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
@@ -63,6 +63,12 @@ class MainMenuFragment : Fragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+//
+//        CoroutineScope(Dispatchers.IO).launch {
+//            IntroSequence().newPokemon = createPokemon(5, "bulbasaur", "name")
+//            println("-----------${IntroSequence().newPokemon}")
+//        }
+
         // get myPoke : Poke from database-------------------------------
             getMyPoke()
 
@@ -81,7 +87,6 @@ class MainMenuFragment : Fragment(){
             bundle.putString("myPoke", gson.toJson(myPoke))
             bundle.putString("teamPokes", listPokeInTeam)
             bundle.putString("teamPokesImgs", pokemonImg)
-            bundle.putString("opponentPoke"),opponentPokemon)
             findNavController().navigate(R.id.battleFragment, bundle)
         }
 
@@ -122,43 +127,6 @@ class MainMenuFragment : Fragment(){
                     myPoke = poke
                 }
             }
-        }
-    }
-
-    private fun generateOpponent() {
-        var maxLevel = 0
-        val rndPokemonNumber = (1..150).random()
-        // get the highest level from pokemon team + 5, then plug in maxLevel
-        for (pokemon in listCurrentPokemons) {
-            if (pokemon != null) {
-                if (pokemon.level > maxLevel) {
-                    maxLevel = pokemon.level
-                }
-            }
-        }
-        var minLevel = maxLevel
-        //get the lowest level from pokemon team - 5, then plug in minLevel
-        for (pokemon in listCurrentPokemons) {
-            // get the highest level from pokemon team + 5, then plug in maxLevel
-            if (pokemon != null) {
-                if (pokemon.level < minLevel) {
-                    minLevel = pokemon.level
-                }
-            }
-        }
-        val rndLevel = (minLevel..maxLevel).random()
-
-        lifecycleScope.launch {
-            activity?.let {
-                handleThreading(
-                    "$rndPokemonNumber",
-                    "",
-                    pokeViewModel,
-                    it.applicationContext
-                )
-            }
-            pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
-            opponentPokemon = pokeViewModel.findByID(rndPokemonNumber).value!!
         }
     }
     override fun onSaveInstanceState(outState: Bundle) {
