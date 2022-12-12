@@ -95,8 +95,8 @@ class ChangeTeam : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         // notification for player
-        Toast.makeText(this.context, R.string.notificationForMovePoke, Toast.LENGTH_LONG).show()
-        Toast.makeText(this.context, R.string.timeForPressing, Toast.LENGTH_LONG).show()
+        Toast.makeText(this.context, R.string.notificationForMovePoke, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this.context, R.string.timeForPressing, Toast.LENGTH_SHORT).show()
 
         // get default poke
         getDefaultPoke()
@@ -157,6 +157,7 @@ class ChangeTeam : Fragment() {
     private fun sendDataToMainMenu(bundle: Bundle) {
         // get pokemon in the current team
         var listPokes = adapter.getCurrentTeam()
+        println("pokes"+listPokes)
         pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Poke>>() {}.type)
 
         var pokeImage = gson.toJson(
@@ -223,7 +224,6 @@ class ChangeTeam : Fragment() {
 
     // added all pokemon images
     private fun showImg(pokemonImg: String, pokeId: Int) {
-
         lifecycleScope.launch(Dispatchers.IO) {
             var bitmap: Bitmap? = loadImage(pokemonImg)
             withContext(Dispatchers.Main) {

@@ -14,17 +14,8 @@ class FightAdapter(movelist: MutableList<Move>) : RecyclerView.Adapter<FightAdap
     private var movelist = mutableListOf<String>("tackle", "tail-whip", "quick-attack")
 
     //use move_item.xml to hold each moves
-    inner class FightViewHolder(view: View): RecyclerView.ViewHolder(view){
-
-        var moveHolder : TextView
-        init {
-            moveHolder = view.findViewById(R.id.moveTextItem)
-            view.setOnClickListener {
-                val position: Int= adapterPosition
-                Toast.makeText(view.context, "you select ${movelist[position]}",
-                    Toast.LENGTH_LONG).show()
-            }
-        }
+    class FightViewHolder(view: View): RecyclerView.ViewHolder(view){
+           val moveHolder: TextView? = view.findViewById<TextView>(R.id.moveTextItem)
     }
 
     override fun getItemCount(): Int {
@@ -39,7 +30,8 @@ class FightAdapter(movelist: MutableList<Move>) : RecyclerView.Adapter<FightAdap
     }
 
     override fun onBindViewHolder(holder: FightViewHolder, position: Int) {
-        holder.moveHolder.text = movelist[position]
+        holder.moveHolder?.findViewById<TextView>(R.id.moveTextItem)?.text  = movelist[position]
+
     }
 
 
