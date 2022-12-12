@@ -10,8 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.Move
 import ca.project.android_pokemon.data.Pokemon
 
-class FightAdapter(movelist: MutableList<Move>) : RecyclerView.Adapter<FightAdapter.FightViewHolder> (){
-    private var movelist = mutableListOf<String>("tackle", "tail-whip", "quick-attack")
+class FightAdapter(var movelist: MutableList<Move>) : RecyclerView.Adapter<FightAdapter.FightViewHolder> (){
+//    private var movelist = mutableListOf<String>("tackle", "tail-whip", "quick-attack")
 
     //use move_item.xml to hold each moves
     class FightViewHolder(view: View): RecyclerView.ViewHolder(view){
@@ -30,7 +30,8 @@ class FightAdapter(movelist: MutableList<Move>) : RecyclerView.Adapter<FightAdap
     }
 
     override fun onBindViewHolder(holder: FightViewHolder, position: Int) {
-        holder.moveHolder?.findViewById<TextView>(R.id.moveTextItem)?.text  = movelist[position]
+        var move = movelist[position]
+        holder.moveHolder?.findViewById<TextView>(R.id.moveTextItem)?.text  = move.toString()
 
     }
 

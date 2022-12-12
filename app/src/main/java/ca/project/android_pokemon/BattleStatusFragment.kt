@@ -7,10 +7,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
-import ca.project.android_pokemon.data.Poke
-import ca.project.android_pokemon.data.Pokemon
+import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -26,7 +27,10 @@ class BattleStatusFragment : Fragment() {
     private var listPokemonIds: ArrayList<Int> = arrayListOf<Int>()
     private var activePoke: Poke? = null
     private var gson = Gson()
-
+    private var movesList: ArrayList<Move> = arrayListOf()
+    private val pokeViewModel: PokeViewModel by viewModels {
+        PokeViewModelFactory((activity?.application as PokeApplication).repository)
+    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -45,9 +49,12 @@ class BattleStatusFragment : Fragment() {
         getActivePokemon()
 
         println("active pokemon in ======================> " + activePoke)
+        getMovesOfActivePoke()
         view.findViewById<Button>(R.id.fightBtn).setOnClickListener {
-
-            findNavController().navigate(R.id.fightFragment)
+            var bundle = Bundle()
+//            getMovesOfActivePoke()
+            bundleMoves(bundle)
+            findNavController().navigate(R.id.fightFragment, bundle)
         }
 
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener {
@@ -147,5 +154,20 @@ class BattleStatusFragment : Fragment() {
         }
     }
 
+    // get moves of current active pokemon
+    fun getMovesOfActivePoke(){
+        if(activePoke != null){
+            pokeViewModel.getMovesById(activePoke!!.pokemonNumber).observe(viewLifecycleOwner){ moves ->
+                moves.forEach{ move ->
+                    println("Moves"+move.move)
+                    movesList.add(move)
+                }
+            }
+        }
+    }
 
+    fun bundleMoves(bundle:Bundle){
+        var moveJsonObject = gson.toJson(movesList, object : TypeToken<ArrayList<Moves>>(){}.type)
+        bundle.putString("movesJson", moveJsonObject)
+    }
 }
