@@ -68,8 +68,8 @@ class IntroSequence() : Fragment() {
     private fun createFirstPKM() {
         var species = ""
         when (binding.pokemonRg.checkedRadioButtonId) {
-            R.id.bulbasaur_btn -> species = "charmander"
-            R.id.charmander_btn -> species = "bulbasaur"
+            R.id.bulbasaur_btn -> species = "bulbasaur"
+            R.id.charmander_btn -> species = "charmander"
             R.id.squirtle_btn -> species = "squirtle"
         }
         val name = binding.pkNameEt.text.toString()
@@ -89,14 +89,14 @@ class IntroSequence() : Fragment() {
         GlobalScope.launch {
 
 //            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("charmander", "", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("squirtle","", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("ivysaur", "", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("charmeleon","", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("charizard","", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("wartortle","", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("blastoise","", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("13","", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("20", "1", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("squirtle","2", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("ivysaur", "3", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("charmeleon","4", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("charizard","5", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("wartortle","5", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("blastoise","7", pokeViewModel, it.applicationContext) }
+            activity?.let { handleThreading("13","8", pokeViewModel, it.applicationContext) }
         }
     }
 }

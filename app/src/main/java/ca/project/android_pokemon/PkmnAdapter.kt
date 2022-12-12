@@ -38,9 +38,12 @@ class PkmnAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val pokemon = list_pokemons[position]
         val infoPokmon = "Name: ${pokemon.name} \n" +
+                "Level: ${pokemon.level}"+
                 "Species: ${pokemon.species} \n" +
-                "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
+                "Attack: ${pokemon.baseStateAttack} \n" +
+                "Defense: ${pokemon.baseStatDefense} \n" +
                 "Current HP: ${pokemon.currentHp}"
+
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
         holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
             .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])
