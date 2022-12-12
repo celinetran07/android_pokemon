@@ -123,6 +123,7 @@ class BattleFragment : Fragment() {
             }
             pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
             opponentPokemon = pokeViewModel.findByID(rndPokemonNumber).value!!
+            println("-----------"+opponentPokemon)
         }
     }
 
