@@ -90,6 +90,7 @@ class BattleFragment : Fragment() {
 
     //generate random opponent pokemon
     private fun generateOpponent() {
+        getCurrentTeamPoke()
         var maxLevel = 0
         val rndPokemonNumber = (1..150).random()
         // get the highest level from pokemon team + 5, then plug in maxLevel
@@ -123,7 +124,20 @@ class BattleFragment : Fragment() {
             }
             pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
             opponentPokemon = pokeViewModel.findByID(rndPokemonNumber).value!!
-            println("-----------"+opponentPokemon)
+        }
+    }
+
+    private fun getCurrentTeamPoke() {
+        // get pokmon in current team
+        var listPokeInTeam = arguments?.getString("teamPokes")
+        if (listPokeInTeam != null) {
+            var listPokesInCurrentTeam = gson.fromJson<ArrayList<Poke>>(
+                listPokeInTeam,
+                object : TypeToken<ArrayList<Poke>>() {}.type
+            )
+            if (listPokesInCurrentTeam != null) {
+                listCurrentPokemons.addAll(listPokesInCurrentTeam)
+            }
         }
     }
 
