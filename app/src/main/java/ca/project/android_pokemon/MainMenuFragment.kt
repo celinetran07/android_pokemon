@@ -63,10 +63,6 @@ class MainMenuFragment : Fragment(){
         // get myPoke : Poke from database-------------------------------
             getMyPoke()
 
-
-
-
-
         //---------------get the pokemon in current team------------------------------------------
 
         listPokeInTeam = arguments?.getString("teamPokes")

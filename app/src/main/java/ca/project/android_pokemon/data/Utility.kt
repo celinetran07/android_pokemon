@@ -27,7 +27,6 @@ private fun getHttpConncetion(apiurl: String) : String? {
     var response : String? = null
     if( conn.responseCode == HttpURLConnection.HTTP_OK){
         response = conn.inputStream.reader().readText()
-        Log.d("connection status : ----------------",   response)
     }
     conn.disconnect()
     return response

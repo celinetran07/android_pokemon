@@ -45,19 +45,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
 
-        //shirley-----------------------------call fetch data-------------------------------
-//        GlobalScope.launch{
-//                var check = checkDB("charmander");
-//                if(!check) {
-//                    handleThreading("charmander", pokeViewModel, this@MainActivity);
-//                }
-//            pokeViewModel.updateNewInfo(8, "Mary", 120,"charmander")
-//
-//        }
-////        update level, experience, name in poke_table
-//        GlobalScope.launch {
-//            pokeViewModel.updateNewInfo(10, "william", 100,"bulbasaur")
-//        }
+
 
     val navController = findNavController(R.id.nav_host_fragment_content_main)
         appBarConfiguration = AppBarConfiguration(navController.graph)
