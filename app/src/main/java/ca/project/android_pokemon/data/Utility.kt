@@ -1,18 +1,11 @@
 package ca.project.android_pokemon.data
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.viewModels
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.Observer
-import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
@@ -32,7 +25,7 @@ private fun getHttpConncetion(apiurl: String) : String? {
     conn.disconnect()
     return response
 }
-public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context ){
+public suspend fun handleThreading(species: String, name: String, pokeViewModel: PokeViewModel, context: Context ){
     var gson = Gson()
     val apiurl = "https://pokeapi.co/api/v2/pokemon/${species}"
 
