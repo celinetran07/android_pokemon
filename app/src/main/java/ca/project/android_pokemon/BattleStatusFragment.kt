@@ -46,7 +46,7 @@ class BattleStatusFragment : Fragment() {
 
         println("active pokemon in ======================> " + activePoke)
         view.findViewById<Button>(R.id.fightBtn).setOnClickListener {
-            
+
             findNavController().navigate(R.id.fightFragment)
         }
 
@@ -123,4 +123,10 @@ class BattleStatusFragment : Fragment() {
             activePoke = listCurrentPokemon[0]
         }
     }
+
+    // get moves of active pokemon
+    fun getMoves(poke: Poke){
+
+    }
+
 }
