@@ -24,6 +24,7 @@ class BattleStatusFragment : Fragment() {
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
     private var listCurrentPokemonImgs: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
     private var listPokemonIds: ArrayList<Int> = arrayListOf<Int>()
+    private var activePoke: Poke? = null
     private var gson = Gson()
 
     override fun onCreateView(
@@ -40,15 +41,30 @@ class BattleStatusFragment : Fragment() {
         getCurrentTeamImage()
         getCurrentTeamPoke()
 
-        println("list pokemon in ======================> " + listCurrentPokemon)
+        // get active Poke
+        getActivePokemon()
+
+        println("active pokemon in ======================> " + activePoke)
         view.findViewById<Button>(R.id.fightBtn).setOnClickListener {
             
             findNavController().navigate(R.id.fightFragment)
         }
 
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener {
-            view.findNavController().navigate(R.id.ChangeTeamsFragment)
+            val bundle = Bundle()
+            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
+
+            var pokeImage = gson.toJson(
+                listCurrentPokemonImgs,
+                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+            )
+            bundle.putString("teamPokes", pokemons)
+            bundle.putString("teamPokesImgs", pokeImage)
+            view.findNavController().navigate(R.id.PkmnFragment, bundle)
         }
+
+
+        // -------------------------list for item -----------------------------------------------
         view.findViewById<Button>(R.id.itemBtn).setOnClickListener {
 //            getListIdsOfPokemon()
 //            var bundle = Bundle()
@@ -95,6 +111,16 @@ class BattleStatusFragment : Fragment() {
     fun getListIdsOfPokemon() {
         for (poke in listCurrentPokemon) {
             listPokemonIds.add(poke.pokemonNumber)
+        }
+    }
+
+    // get active pokemon, if active poke is then, then dfault will be the first pokemon
+    fun getActivePokemon(){
+        var activePokeJson = arguments?.getString("activePoke")
+        if(activePokeJson != null){
+            activePoke = gson.fromJson<Poke>(activePokeJson, object : TypeToken<Poke>(){}.type)
+        }else{
+            activePoke = listCurrentPokemon[0]
         }
     }
 }
