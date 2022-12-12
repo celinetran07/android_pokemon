@@ -39,6 +39,7 @@ class PokeCenterAdapter(
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
         holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
             .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])
+
     }
 
     override fun getItemCount(): Int = list_pokemons.size
