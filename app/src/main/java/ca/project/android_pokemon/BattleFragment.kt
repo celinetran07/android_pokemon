@@ -38,10 +38,12 @@ class BattleFragment : Fragment() {
 
         var listPokeInTeamJson = arguments?.getString("teamPokes")
         var pokemonImgJson = arguments?.getString("teamPokesImgs")
+        var activePokeJson = arguments?.getString("activePoke")
 
         var bundle = Bundle()
         bundle.putString("teamPokes", listPokeInTeamJson)
         bundle.putString("teamPokesImgs", pokemonImgJson)
+        bundle.putString("activePoke", activePokeJson)
 
 
         val ft = childFragmentManager.beginTransaction()

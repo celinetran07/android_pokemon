@@ -19,6 +19,7 @@ import ca.project.android_pokemon.data.PokeViewModelFactory
 import ca.project.android_pokemon.databinding.FragmentPKMNFragementBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.processNextEventInCurrentThread
 import kotlin.reflect.typeOf
 
 
@@ -72,6 +73,7 @@ class PKMNFragement : Fragment() {
 
     // notify user switch successful
     private fun switchMesg(activePoke: Poke?){
+        println("_--------------------> "+activePoke+"====> "+ listCurrentPokemon[0])
         if(activePoke != listCurrentPokemon[0]){
             Toast.makeText(this.context, R.string.swichPokeMessSucess, Toast.LENGTH_LONG).show()
         }

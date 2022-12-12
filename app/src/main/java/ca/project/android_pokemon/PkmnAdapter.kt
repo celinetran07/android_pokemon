@@ -19,6 +19,8 @@ class PkmnAdapter(
 ) : RecyclerView.Adapter<PkmnAdapter.ViewHolder>() {
     private lateinit var context: Context
     private var activePoke: Poke? = null
+
+
     class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         val pokeCenter: ConstraintLayout = v.findViewById<ConstraintLayout>(R.id.poke_center)
     }
@@ -47,45 +49,35 @@ class PkmnAdapter(
         var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
 
         var flag = 0
-        if(pokemon.currentHp == 0){
+        if (pokemon.currentHp == 0) {
             holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
                 .setBackgroundColor(Color.GRAY)
-            holder.pokeCenter.setOnClickListener{
+            holder.pokeCenter.setOnClickListener {
                 Toast.makeText(context, R.string.activePokeImpossible, Toast.LENGTH_SHORT).show()
                 holder.pokeCenter.isClickable = false
             }
+        } else {
+            holder.pokeCenter.setOnClickListener {
+                if (flag == 0) {
+                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                        .setBackgroundColor(color)
+                    activePoke = pokemon
+                    flag = 1
+                } else {
+                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
+                        .setBackgroundColor(Color.WHITE)
+                    activePoke = null
+                    flag = 0
+                }
+            }
         }
-        if(holder.pokeCenter.isSelected){
-            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-                .setBackgroundColor(color)
-            activePoke = pokemon
-        }else{
-            holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-                .setBackgroundColor(Color.WHITE)
-            activePoke = null
-        }
-//        else{
-//            holder.pokeCenter.setOnClickListener{
-//                if(flag == 0){
-//                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-//                        .setBackgroundColor(color)
-//                    activePoke = pokemon
-//                    flag = 1
-//                }else{
-//                    holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
-//                        .setBackgroundColor(Color.WHITE)
-//                    activePoke = null
-//                    flag = 0
-//                }
-//            }
-//        }
     }
 
     // get active pokemon
     fun getActivePoke(): Poke? {
-        if(activePoke != null){
+        if (activePoke != null) {
             return activePoke
-        }else{
+        } else {
             return list_pokemons[0]
         }
     }
