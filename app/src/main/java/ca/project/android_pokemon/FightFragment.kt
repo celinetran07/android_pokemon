@@ -21,9 +21,10 @@ class FightFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        recyclerView = view.findViewById<RecyclerView>(R.id.moveRecycleView)!!
+        recyclerView = view.findViewById(R.id.moveRecycleView)!!
         recyclerView.layoutManager = LinearLayoutManager(context)
-        recyclerView.adapter = FightAdapter()
+        // parameter of move list
+        recyclerView.adapter = FightAdapter(mutableListOf())
 
     }
 }
