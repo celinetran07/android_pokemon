@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -26,33 +27,37 @@ class BattleFragment : Fragment() {
     private var listCurrentPokemons: ArrayList<Poke?> = ArrayList<Poke?>()
     lateinit var opponentPokemon: Poke
     lateinit var activePokemon: Poke
+
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-         var jsonPoke = arguments?.getString("myPoke")
+        var jsonPoke = arguments?.getString("myPoke")
         myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
         Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
-    }
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
 
         var listPokeInTeamJson = arguments?.getString("teamPokes")
         var pokemonImgJson = arguments?.getString("teamPokesImgs")
+        var activePokeJson = arguments?.getString("activePoke")
 
         var bundle = Bundle()
         bundle.putString("teamPokes", listPokeInTeamJson)
         bundle.putString("teamPokesImgs", pokemonImgJson)
+        bundle.putString("activePoke", activePokeJson)
 
         val ft = childFragmentManager.beginTransaction()
         statusFragment.arguments = bundle
         ft.replace(R.id.stateFly, statusFragment)
         ft.commit()
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
 
         var listpokemonTeamJson = arguments?.getString("teamPokes")
         if (listpokemonTeamJson != null) {
@@ -69,46 +74,55 @@ class BattleFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         getCurrentPokemon()
-        //if activePokemon is null then no more pokemon active, game over
         generateOpponent()
-        }
-
-    private fun getCurrentPokemon(){
-    //if coming from main activity then active pokemon is the first with hp>=1
-        activePokemon = listCurrentPokemons.firstOrNull { it?.currentHp!! >= 1 }!!
-    //if coming from PKMN, get the active pokemon from there
-    println("-----active pokemon------$activePokemon")
-    //do something if null
     }
 
+    private fun getCurrentPokemon() {
+        var activePokemonString = arguments?.getString("teamPokes")
+        if (activePokemonString != null) {
+            var activePokemonTemp =
+                gson.fromJson<Poke>(activePokemonString, object : TypeToken<Poke>() {}.type)
+            activePokemon = activePokemonTemp
+        }
+        println("-----active pokemon------$activePokemon")
+
+    }
 
     //generate random opponent pokemon
-    private fun generateOpponent(){
+    private fun generateOpponent() {
         var maxLevel = 0
         val rndPokemonNumber = (1..150).random()
         // get the highest level from pokemon team + 5, then plug in maxLevel
-        for(pokemon in listCurrentPokemons){
+        for (pokemon in listCurrentPokemons) {
             if (pokemon != null) {
-                if(pokemon.level > maxLevel){
+                if (pokemon.level > maxLevel) {
                     maxLevel = pokemon.level
                 }
             }
         }
         var minLevel = maxLevel
         //get the lowest level from pokemon team - 5, then plug in minLevel
-        for(pokemon in listCurrentPokemons){
+        for (pokemon in listCurrentPokemons) {
             // get the highest level from pokemon team + 5, then plug in maxLevel
             if (pokemon != null) {
-                if(pokemon.level < minLevel){
+                if (pokemon.level < minLevel) {
                     minLevel = pokemon.level
                 }
             }
         }
         val rndLevel = (minLevel..maxLevel).random()
-        GlobalScope.launch {
-            activity?.let { handleThreading("$rndPokemonNumber", "", pokeViewModel, it.applicationContext) }
-            pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
 
+        lifecycleScope.launch {
+            activity?.let {
+                handleThreading(
+                    "$rndPokemonNumber",
+                    "",
+                    pokeViewModel,
+                    it.applicationContext
+                )
+            }
+            pokeViewModel.updateLevelID(rndLevel, rndPokemonNumber)
+            opponentPokemon = pokeViewModel.findByID(rndPokemonNumber).value!!
             //assign new pokemon to game
         }
     }

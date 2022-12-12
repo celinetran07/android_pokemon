@@ -48,7 +48,7 @@ class ChangeTeam : Fragment() {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
 
-    private var simpleCallback = object : ItemTouchHelper.SimpleCallback(
+     var simpleCallback = object : ItemTouchHelper.SimpleCallback(
         ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
             .or((ItemTouchHelper.END)), 0
     ) {
@@ -153,7 +153,7 @@ class ChangeTeam : Fragment() {
     private fun sendDataToMainMenu(bundle: Bundle) {
         // get pokemon in the current team
         var listPokes = adapter.getCurrentTeam()
-        pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
+        pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Poke>>() {}.type)
 
         var pokeImage = gson.toJson(
             collectionPokesImgDictionary,
@@ -166,7 +166,7 @@ class ChangeTeam : Fragment() {
     // send data of collection pokemon and current team to collection fragement
     private fun sendDataToCollection(bundle: Bundle) {
         var listPokes = adapter.getCurrentTeam()
-        pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Pokemon>>() {}.type)
+        pokemons = gson.toJson(listPokes, object : TypeToken<ArrayList<Poke>>() {}.type)
 
         // pokemon collection data
         var pokeCollections =
