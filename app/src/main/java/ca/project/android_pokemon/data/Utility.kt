@@ -18,7 +18,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 //--------------------fetch from API-----------------------
-private fun getHttpConncetion(apiurl: String) : String? {
+fun getHttpConncetion(apiurl: String) : String? {
 
     val url = URL(apiurl)
     val conn = url.openConnection() as HttpURLConnection
@@ -31,7 +31,6 @@ private fun getHttpConncetion(apiurl: String) : String? {
     conn.disconnect()
     return response
 }
-
 
 public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context){
     var gson = Gson()
@@ -56,7 +55,7 @@ public suspend fun handleThreading(species: String, name:String,  pokeViewModel:
             move.learn = false;
             movesclass.add(move)
             pokeViewModel.insertMove(move)
-        }
+    }
         pokeViewModel.insertPoke(pokeclass)
         pokeViewModel.insertSprite(spriteclass)
         fetchMoves(pokeclass.pokemonNumber, pokeViewModel, context)
