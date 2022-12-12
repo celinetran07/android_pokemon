@@ -14,6 +14,8 @@ import ca.project.android_pokemon.data.*
 import ca.project.android_pokemon.databinding.FragmentMainMenuBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 /**
@@ -42,41 +44,29 @@ class MainMenuFragment : Fragment(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         //shirley ----------test on pass name to get data----------------------
         pokeName = arguments?.getString("defaultPokemon")
+
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
         _binding = FragmentMainMenuBinding.inflate(inflater, container, false)
         return binding.root
-
-    }
-
-    private suspend fun getMyPoke(){
-        pokeName?.let {
-            pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
-                if (poke != null) {
-                    myPoke = poke
-                    Log.d(
-                        "findByName in Main---------",
-                        myPoke?.name + ", " + myPoke?.types.toString()
-                    )
-                }
-            }
-        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        //shirley ----------test on pass name to get data----------------------
-           lifecycleScope.launch{
+        // get myPoke : Poke from database-------------------------------
             getMyPoke()
-        }
+
+
+
+
+
         //---------------get the pokemon in current team------------------------------------------
 
         listPokeInTeam = arguments?.getString("teamPokes")
@@ -121,6 +111,21 @@ class MainMenuFragment : Fragment(){
         }
     }
 
+    // get myPoke : Poke from database-------------------------------
+    private fun getMyPoke(){
+        pokeName = arguments?.getString("defaultPokemon")
+        pokeName?.let {
+            pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
+                if (poke != null) {
+                    myPoke = poke
+                    Log.d(
+                        "findByName in Main---------",
+                        myPoke?.name + ", " + myPoke?.types.toString()
+                    )
+                }
+            }
+        }
+    }
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
     }

@@ -32,7 +32,7 @@ private fun getHttpConncetion(apiurl: String) : String? {
     conn.disconnect()
     return response
 }
-public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel, context: Context ){
+public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context ){
     var gson = Gson()
     val apiurl = "https://pokeapi.co/api/v2/pokemon/${species}"
 
@@ -42,7 +42,7 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         var pokemonJson = parsePokemonData(jObj)
         val pokeclass = gson.fromJson<Poke>(pokemonJson, Poke::class.java)
         pokeclass.level = 5
-        pokeclass.name = ""
+        pokeclass.name = name
         pokeclass.currentHp = 0
         var spritesJson = pokemonJson["sprites"]
         var spriteclass = gson.fromJson<Sprites>(spritesJson, Sprites::class.java)
@@ -52,6 +52,7 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
         moveJson.asJsonArray.forEach { type ->
             var move = gson.fromJson<Move>(type, Move::class.java)
             move.movePokeId = pokeclass.pokemonNumber
+            move.learn = false;
             movesclass.add(move)
             pokeViewModel.insertMove(move)
         }
@@ -63,8 +64,11 @@ public suspend fun handleThreading(species: String, pokeViewModel: PokeViewModel
             if (data == null) {
                 Toast.makeText(context, "no connection", Toast.LENGTH_LONG)
                     .show()
+            }else if (name != ""){
+                Toast.makeText(context, "Hi!  $name", Toast.LENGTH_LONG)
+                    .show()
             }else{
-                Toast.makeText(context, "Pokemon created", Toast.LENGTH_LONG)
+                Toast.makeText(context, "got a new Pokemon ", Toast.LENGTH_LONG)
                     .show()
             }
         }
