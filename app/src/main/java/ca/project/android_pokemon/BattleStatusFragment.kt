@@ -118,11 +118,9 @@ class BattleStatusFragment : Fragment() {
     fun getActivePokemon(){
         var activePokeJson = arguments?.getString("activePoke")
         if(activePokeJson != null){
-            println("true???????")
             activePoke = gson.fromJson<Poke>(activePokeJson, object : TypeToken<Poke>(){}.type)
         }else{
             activePoke = listCurrentPokemon[0]
         }
     }
-
 }

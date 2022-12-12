@@ -42,6 +42,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun updateLevel(level: Int, name:String) = viewModelScope.launch {
         repository.updateLevel(level, name)
     }
+    fun updateLevelID(level: Int, id:Int) = viewModelScope.launch {
+        repository.updateLevelByID(level, id)
+    }
 
     fun updateName( name:String,  species:String) = viewModelScope.launch {
         repository.updateName(name, species)
@@ -52,6 +55,9 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun updateStatistic(experience: Int, defense:Int, specialAttack:Int, specialDefense:Int,
                         speed:Int, attack:Int, hp:Int, newname:String) =viewModelScope.launch {
          repository.updateStatistic(experience,defense,specialAttack,specialDefense,speed,attack,hp,newname)
+    }
+    fun updateMoveLearnByID(learn:Boolean, move:String) = viewModelScope.launch {
+        repository.updateMoveLearnByID(learn,move)
     }
 
 
