@@ -17,6 +17,7 @@ import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import java.util.Objects
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -31,6 +32,7 @@ class MainMenuFragment : Fragment(){
     private var _binding: FragmentMainMenuBinding? = null
     private var listPokeInTeam:String? = null
     private var pokemonImg: String? = null
+    private var pokeImgLink: String? = null
     private var gson = Gson()
     private var pokeName : String? = null
     private var myPoke : Poke? = null
@@ -96,6 +98,8 @@ class MainMenuFragment : Fragment(){
 
         binding.btnChangeTeams.setOnClickListener {
             val bundle = Bundle()
+            var defaultPokeJson = gson.toJson(myPoke, object : TypeToken<Poke>(){}.type)
+            bundle.putString("defaultPokemon", defaultPokeJson)
             bundle.putString("teamPokes", listPokeInTeam)
             bundle.putString("teamPokesImgs", pokemonImg)
             Navigation.findNavController(it).navigate(R.id.action_MainMenu_to_CurrentTeam, bundle)
@@ -107,17 +111,13 @@ class MainMenuFragment : Fragment(){
         }
     }
 
-    // get myPoke : Poke from database-------------------------------
+    // get default pokemon
     private fun getMyPoke(){
-        pokeName = arguments?.getString("defaultPokemon")
+        pokemonImg = arguments?.getString("defaultPokemon")
         pokeName?.let {
             pokeViewModel.findByName(it).observe(viewLifecycleOwner) { poke ->
                 if (poke != null) {
                     myPoke = poke
-                    Log.d(
-                        "findByName in Main---------",
-                        myPoke?.name + ", " + myPoke?.types.toString()
-                    )
                 }
             }
         }

@@ -1,5 +1,6 @@
 package ca.project.android_pokemon
 
+import android.animation.TypeEvaluator
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -40,7 +41,7 @@ class ChangeTeam : Fragment() {
     private val binding get() = _binding!!
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
     private var pokemons: String? = null
-
+    private var defaultPoke:Poke? = null
     private var collectionPoks: ArrayList<Poke> = arrayListOf<Poke>()
     private var collectionPokesImgDictionary: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
 
@@ -96,6 +97,9 @@ class ChangeTeam : Fragment() {
         // notification for player
         Toast.makeText(this.context, R.string.notificationForMovePoke, Toast.LENGTH_LONG).show()
         Toast.makeText(this.context, R.string.timeForPressing, Toast.LENGTH_LONG).show()
+
+        // get default poke
+        getDefaultPoke()
 
         // get all pokemons in the databse
         getPokeCollections()
@@ -205,6 +209,16 @@ class ChangeTeam : Fragment() {
             )
             collectionPokesImgDictionary = collectionPokesImgDictionaryTemporal
         }
+    }
+
+    private fun getDefaultPoke(){
+        var poke = arguments?.getString("defaultPokemon")
+        if(poke!= null){
+            defaultPoke = gson.fromJson<Poke>(poke, object : TypeToken<Poke>(){}.type)
+        }
+        println("default poke"+defaultPoke)
+        defaultPoke?.let { listCurrentPokemon.add(it) }
+
     }
 
     // added all pokemon images
