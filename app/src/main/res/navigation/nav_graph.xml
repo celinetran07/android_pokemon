@@ -125,14 +125,14 @@
     <fragment
         android:id="@+id/fightFragment"
         android:name="ca.project.android_pokemon.FightFragment"
-        android:label="fragment_fight"
+        android:label="Move"
         tools:layout="@layout/fragment_fight" />
 
 
     <fragment
         android:id="@+id/PkmnFragment"
         android:name="ca.project.android_pokemon.PKMNFragement"
-        android:label="fragment_pkmn"
+        android:label="Teams"
         tools:layout="@layout/fragment_poke_center">
 
         <action

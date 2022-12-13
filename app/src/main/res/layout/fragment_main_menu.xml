@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/pokeball"
     tools:context=".MainMenuFragment">
 
     <LinearLayout

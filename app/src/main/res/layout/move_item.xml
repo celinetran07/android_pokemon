@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_margin="5dp"
-    app:cardBackgroundColor="@color/cardview_shadow_start_color"
+    app:cardBackgroundColor="@color/poke_cokor"
     app:cardCornerRadius="10dp"
     app:contentPadding="5dp"
     android:id="@+id/moveCardView"
