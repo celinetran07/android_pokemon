@@ -24,6 +24,10 @@ import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 
+/**
+ * @author : Wanting Huang
+ */
+
 class PokeCenter : Fragment() {
     private var _binding: FragmentPokeCenterBinding? = null
     private val binding get() = _binding!!

@@ -15,6 +15,10 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.Poke
 
 
+/**
+ * @author : Wanting Huang
+ */
+
 class CurrentTeamAdapter(
     val list_pokemons: ArrayList<Poke>,
     var currentPokeImage: HashMap<Int, Bitmap?>,
@@ -34,9 +38,11 @@ class CurrentTeamAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         var pokemon = list_pokemons[position]
         val infoPokmon = "Name: ${pokemon.name} \n" +
-                "Species: ${pokemon.species}    Level: ${pokemon.level}\n" +
-                "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
-                "Current HP: ${pokemon.currentHp}   Max HP: ${pokemon.baseStateMaxHp}"
+                "Species: ${pokemon.species}   \n " +
+                "Level: ${pokemon.level}\n" +
+                "Attack: ${pokemon.baseStateAttack} \n " +
+                "Defense: ${pokemon.baseStatDefense} \n" +
+                "Current HP: ${pokemon.currentHp} \n"
         holder.pokemonLayout.findViewById<TextView>(R.id.one_pokemon_text_view).text = infoPokmon
         holder.pokemonLayout.findViewById<ImageView>(R.id.one_pokemon_image)
             .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])

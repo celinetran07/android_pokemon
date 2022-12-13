@@ -5,6 +5,11 @@ import androidx.room.*
 
 import androidx.versionedparcelable.VersionedParcelize
 
+/**
+ * Poke class, Move class, Sprites class
+ * @author : Shirley Maa
+ */
+
 @Entity( tableName = "poke_table")
 data class Poke(
     @PrimaryKey

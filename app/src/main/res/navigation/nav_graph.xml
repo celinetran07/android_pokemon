@@ -125,33 +125,38 @@
     <fragment
         android:id="@+id/fightFragment"
         android:name="ca.project.android_pokemon.FightFragment"
-        android:label="fragment_fight"
+        android:label="Move"
         tools:layout="@layout/fragment_fight" />
-
-    <fragment
-        android:id="@+id/PokeMartFragment"
-        android:name="ca.project.android_pokemon.PokeMart"
-        android:label="fragment_pokemart"
-        tools:layout="@layout/fragment_pokemart">
-
-        <action
-            android:id="@+id/action_PokeMart_to_battleFragment"
-            app:destination="@id/battleFragment"
-            app:popUpTo="@id/battleFragment"
-            app:popUpToInclusive="true" />
-    </fragment>
 
 
     <fragment
         android:id="@+id/PkmnFragment"
         android:name="ca.project.android_pokemon.PKMNFragement"
-        android:label="fragment_pkmn"
+        android:label="Teams"
         tools:layout="@layout/fragment_poke_center">
 
         <action
             android:id="@+id/action_Pkmn_to_battleFragment"
             app:destination="@id/battleFragment"
             app:popUpTo="@id/battleFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/PokeMartFragment"
+        android:name="ca.project.android_pokemon.PokeMartkFragment"
+        android:label="fragment_pk_mart"
+        tools:layout="@layout/fragment_pokemart">
+
+        <action
+            android:id="@+id/action_PokeMartFragment_to_battleFragment"
+            app:destination="@id/battleFragment"
+            app:popUpTo="@id/battleFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_PokeMartFragment_to_MainFragment"
+            app:destination="@id/MainMenuFragment"
+            app:popUpTo="@id/MainMenuFragment"
             app:popUpToInclusive="true" />
     </fragment>
 </navigation>

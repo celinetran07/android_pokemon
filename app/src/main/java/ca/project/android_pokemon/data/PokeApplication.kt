@@ -4,6 +4,10 @@ import android.app.Application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 
+/**
+ * room database appplication
+ * @author: Shirley Maa
+ */
 class PokeApplication : Application() {
 
    val applicationScope = CoroutineScope(SupervisorJob())

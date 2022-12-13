@@ -10,12 +10,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+/**
+ * database
+ * @author: Shirley Maa
+ */
 @Database(entities = [
     Poke::class,
     Sprites::class,
     Move::class,
     MovesBattle::class],
-    version = 6)
+    version = 8)
 
 @TypeConverters(Converters::class)
 abstract class PokeRoomDatabase:RoomDatabase(){
