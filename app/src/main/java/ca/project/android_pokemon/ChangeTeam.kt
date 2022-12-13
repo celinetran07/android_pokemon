@@ -31,6 +31,11 @@ import java.net.URL
 import java.util.Collections
 import javax.net.ssl.HttpsURLConnection
 
+
+/**
+ * @author : Wanting Huang
+ */
+
 class ChangeTeam : Fragment() {
 
     private var _binding: FragmentChangeTeamBinding? = null

@@ -5,6 +5,11 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * room Repository
+ * @author:Shirley Maa
+ */
+
 class PokeRepository(private val pokeDao: PokeDao)  {
     val allPoke : Flow<List<Poke>> = pokeDao.getAllPoke()
     val allSprites : Flow<List<Sprites>> = pokeDao.getAllSprites()

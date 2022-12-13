@@ -16,8 +16,10 @@ import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
-//import ca.project.android_pokemon.databinding.FragmentBattleStatusBinding
 
+/**
+ * @author : Wanting Huang, Shirley Maa
+ */
 
 class BattleStatusFragment : Fragment() {
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()

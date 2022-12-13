@@ -15,6 +15,10 @@ import ca.project.android_pokemon.data.Poke
 import ca.project.android_pokemon.data.Pokemon
 
 
+/**
+ * @author : Wanting Huang
+ */
+
 class PokeCenterAdapter(
     val list_pokemons: ArrayList<Poke>,
     var currentPokeImage: HashMap<Int, Bitmap?>

@@ -15,13 +15,16 @@ import ca.project.android_pokemon.data.Pokemon
 import com.google.gson.Gson
 import kotlinx.coroutines.currentCoroutineContext
 
+
+/**
+ * @author : Wanting Huang, Shirley Maa
+ */
 class FightAdapter(
     var movelist: MutableList<Move>,
     var pokemonImg: String,
     var listPokeInTeamJson: String
 ) :
     RecyclerView.Adapter<FightAdapter.FightViewHolder>() {
-    //    private var movelist = mutableListOf<String>("tackle", "tail-whip", "quick-attack")
     private var gson = Gson()
 
     //use move_item.xml to hold each moves

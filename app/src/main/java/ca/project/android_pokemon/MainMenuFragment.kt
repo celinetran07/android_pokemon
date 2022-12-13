@@ -19,9 +19,11 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import java.util.Objects
 
+
 /**
- * A simple [Fragment] subclass as the second destination in the navigation.
+ * @author : Wanting Huang
  */
+
 const val DefaultPokemon = "defaultPokemon"
 class MainMenuFragment : Fragment(){
 

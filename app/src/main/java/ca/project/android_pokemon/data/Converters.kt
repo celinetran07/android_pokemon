@@ -4,6 +4,11 @@ import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
+/**
+ * type converter
+ * @author: Shirley Maa
+ */
+
 class Converters {
     @TypeConverter
     fun stringToListOfStrings(value: String): List<String> {
