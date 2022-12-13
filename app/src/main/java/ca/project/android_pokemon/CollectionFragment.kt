@@ -21,6 +21,11 @@ import java.io.InputStream
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
+
+/**
+ * @author : Wanting Huang
+ */
+
 class CollectionFragment : Fragment() {
 
     private val binding get() = _binding!!

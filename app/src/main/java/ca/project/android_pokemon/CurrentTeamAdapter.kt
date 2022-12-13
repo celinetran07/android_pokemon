@@ -15,6 +15,10 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.Poke
 
 
+/**
+ * @author : Wanting Huang
+ */
+
 class CurrentTeamAdapter(
     val list_pokemons: ArrayList<Poke>,
     var currentPokeImage: HashMap<Int, Bitmap?>,

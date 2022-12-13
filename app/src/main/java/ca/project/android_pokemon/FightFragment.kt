@@ -11,6 +11,11 @@ import ca.project.android_pokemon.data.Move
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
+
+/**
+ * @author : Wanting Huang, Shirley Maa
+ */
+
 class FightFragment : Fragment() {
     private lateinit var recyclerView: RecyclerView
     private var movesList: ArrayList<Move> = arrayListOf()

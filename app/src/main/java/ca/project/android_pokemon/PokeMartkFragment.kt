@@ -22,6 +22,10 @@ import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 
+/**
+ * @author : Wanting Huang
+ */
+
 class PokeMartkFragment : Fragment() {
     private var _binding: FragmentPokemartBinding? = null
     private val binding get() = _binding!!

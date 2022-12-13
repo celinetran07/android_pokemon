@@ -16,6 +16,9 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.*
 
 
+/**
+ * @author : Wanting Huang
+ */
 class CollectionAdapter(
     var collectionPokes: ArrayList<Poke>,
     var current_pokemons: ArrayList<Poke?>,
