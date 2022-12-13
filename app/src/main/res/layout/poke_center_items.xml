@@ -6,11 +6,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@id/poke_center"
     android:orientation="horizontal">
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+
         <LinearLayout
-            android:id="@+id/poke_center"
+            android:id="@+id/poke_center_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -35,5 +33,4 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"/>
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
