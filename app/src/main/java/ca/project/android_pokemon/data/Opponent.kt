@@ -16,7 +16,7 @@ class Opponent(){
     var sprites: Sprites? = null
 
   public fun saveToDatabase(pokeViewModel: PokeViewModel, name:String){
-    poke?.name  =name
+      poke?.name  =name
       poke?.let { pokeViewModel.insertPoke(it) }
       sprites?.let { pokeViewModel.insertSprite(it) }
       movesBattle?.let { pokeViewModel.insertMovesBattle(it) }

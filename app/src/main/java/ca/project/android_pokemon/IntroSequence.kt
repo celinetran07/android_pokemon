@@ -48,7 +48,6 @@ class IntroSequence() : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-       
         binding.buttonSecond.setOnClickListener {
             createFirstPKM()
 
