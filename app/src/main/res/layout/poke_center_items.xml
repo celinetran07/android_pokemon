@@ -32,6 +32,5 @@
         android:text="@string/pokemon_name"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
-
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
