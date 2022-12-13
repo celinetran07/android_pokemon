@@ -6,31 +6,34 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@id/poke_center"
     android:orientation="horizontal">
-
-    <LinearLayout
-        android:id="@+id/poke_center"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:padding="5dp"
-        tools:ignore="MissingConstraints">
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:id="@+id/poke_center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="5dp"
+            tools:ignore="MissingConstraints">
 
-    <ImageView
-        android:id="@+id/pokecenterimage"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:src="@drawable/bulbasaur"
-        />
-    <TextView
-        android:id="@+id/pokemon_center_text_view"
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:layout_margin="5dp"
-        android:gravity="left"
-        android:textSize="10sp"
-        android:text="@string/pokemon_name"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"/>
-    </LinearLayout>
+            <ImageView
+                android:id="@+id/pokecenterimage"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:src="@drawable/bulbasaur"
+                />
+            <TextView
+                android:id="@+id/pokemon_center_text_view"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_margin="5dp"
+                android:gravity="left"
+                android:textSize="10sp"
+                android:text="@string/pokemon_name"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

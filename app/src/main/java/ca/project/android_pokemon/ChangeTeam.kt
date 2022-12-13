@@ -49,6 +49,7 @@ class ChangeTeam : Fragment() {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
 
+    // player can change order of current team
      var simpleCallback = object : ItemTouchHelper.SimpleCallback(
         ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
             .or((ItemTouchHelper.END)), 0
@@ -64,7 +65,7 @@ class ChangeTeam : Fragment() {
             super.clearView(recyclerView, viewHolder)
             viewHolder?.itemView?.alpha = 1.0f
         }
-
+        // sorting order of pokemon by clicking
         override fun onMove(
             recyclerView: RecyclerView,
             viewHolder: RecyclerView.ViewHolder,

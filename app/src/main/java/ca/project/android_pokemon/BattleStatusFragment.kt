@@ -58,39 +58,21 @@ class BattleStatusFragment : Fragment() {
 
         view.findViewById<Button>(R.id.pkmnBtn).setOnClickListener {
             val bundle = Bundle()
-            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
-
-            var pokeImage = gson.toJson(
-                listCurrentPokemonImgs,
-                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
-            )
-            bundle.putString("teamPokes", pokemons)
-            bundle.putString("teamPokesImgs", pokeImage)
+            getTeamBundle(bundle)
             view.findNavController().navigate(R.id.PkmnFragment, bundle)
         }
 
 
         // -------------------------list for item -----------------------------------------------
         view.findViewById<Button>(R.id.itemBtn).setOnClickListener {
-//            getListIdsOfPokemon()
-//            var bundle = Bundle()
-//            if (listCurrentPokemon.size != 0) {
-//                var currenPoke =
-//                    gson.toJson(listCurrentPokemon[0], object : TypeToken<Poke>() {}.type)
-//                bundle.putString("currentPoke", currenPoke)
-//            }
-            view.findNavController().navigate(R.id.PokeMartFragment)
+            var bundle = Bundle()
+            bundle.putString("activePoke", gson.toJson(activePoke))
+            getTeamBundle(bundle)
+           findNavController().navigate(R.id.PokeMartFragment, bundle)
         }
         view.findViewById<Button>(R.id.runStatusBtn).setOnClickListener {
             val bundle = Bundle()
-            var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
-
-            var pokeImage = gson.toJson(
-                listCurrentPokemonImgs,
-                object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
-            )
-            bundle.putString("teamPokes", pokemons)
-            bundle.putString("teamPokesImgs", pokeImage)
+            getTeamBundle(bundle)
             findNavController().navigate(R.id.MainMenuFragment, bundle)
         }
 
@@ -123,26 +105,18 @@ class BattleStatusFragment : Fragment() {
         }
     }
 
-    fun getListIdsOfPokemon() {
-        for (poke in listCurrentPokemon) {
-            listPokemonIds.add(poke.pokemonNumber)
-        }
-    }
 
     // get active pokemon, if active poke is then, then dfault will be the first pokemon
     fun getActivePokemon(){
         var activePokeJson = arguments?.getString("activePoke")
         if(activePokeJson != null){
             activePoke = gson.fromJson<Poke>(activePokeJson, object : TypeToken<Poke>(){}.type)
+            listCurrentPokemon[0] = activePoke!!
         }else{
             activePoke = listCurrentPokemon[0]
         }
     }
 
-    // get moves of active pokemon
-    fun getMoves(poke: Poke){
-
-    }
     fun getDefaultPoke(){
         var jsonPoke = arguments?.getString("defaultPokemon")
         if(jsonPoke != null){
@@ -167,13 +141,18 @@ class BattleStatusFragment : Fragment() {
 
     fun bundleMoves(bundle:Bundle){
         var moveJsonObject = gson.toJson(movesList, object : TypeToken<ArrayList<Moves>>(){}.type)
+        bundle.putString("movesJson", moveJsonObject)
+        getTeamBundle(bundle)
+    }
+
+    fun getTeamBundle(bundle: Bundle){
         var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
         var pokeImage = gson.toJson(
             listCurrentPokemonImgs,
             object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
         )
-        bundle.putString("movesJson", moveJsonObject)
         bundle.putString("teamPokes", pokemons)
         bundle.putString("teamPokesImgs", pokeImage)
     }
+
 }
