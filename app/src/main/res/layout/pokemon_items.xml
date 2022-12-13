@@ -27,6 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="5dp"
+            android:background="@color/cardview_shadow_start_color"
             android:gravity="left"
             android:textSize="10dp"
             android:text="@string/pokemon_name" />
