@@ -5,6 +5,11 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.Relation
 
+/**
+ * Move class
+ * @author: Shirley Maa
+ */
+
 @Entity(tableName = "moves_battle_table")
 data class MovesBattle(
     @PrimaryKey

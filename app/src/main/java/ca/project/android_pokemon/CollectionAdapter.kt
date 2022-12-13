@@ -16,6 +16,9 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.project.android_pokemon.data.*
 
 
+/**
+ * @author : Wanting Huang
+ */
 class CollectionAdapter(
     var collectionPokes: ArrayList<Poke>,
     var current_pokemons: ArrayList<Poke?>,
@@ -36,9 +39,12 @@ class CollectionAdapter(
         val pokemon = collectionPokes[position]
 
         val infoPokmon = "Name: ${pokemon.name} \n" +
+                "Level: ${pokemon.level}" +
                 "Species: ${pokemon.species} \n" +
-                "Attack: ${pokemon.baseStateAttack} Defense: ${pokemon.baseStatDefense} \n" +
+                "Attack: ${pokemon.baseStateAttack}\n" +
+                "Defense: ${pokemon.baseStatDefense} \n" +
                 "Max HP: ${pokemon.baseStateMaxHp}"
+
         holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view).text = infoPokmon
         holder.pokeCenter.findViewById<ImageView>(R.id.pokecenterimage)
             .setImageBitmap(listCurrentPokemonImg[pokemon.pokemonNumber])
@@ -56,6 +62,7 @@ class CollectionAdapter(
 
         } else {
             holder.pokeCenter.setOnClickListener {
+                println("hello ?????????????? ")
                 if (flag == 0) {
                     // check the number of pokemon inside current team
                     if (current_pokemons.size < 6) {

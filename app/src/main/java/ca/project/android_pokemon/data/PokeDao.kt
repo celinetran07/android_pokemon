@@ -3,6 +3,11 @@ package ca.project.android_pokemon.data
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Query to access database
+ * @author: Shirley Maa
+ */
+
 @Dao
 interface PokeDao {
     @Query("SELECT * FROM poke_table ORDER BY pokemonNumber ASC")

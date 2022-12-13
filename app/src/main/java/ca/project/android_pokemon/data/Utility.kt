@@ -21,7 +21,11 @@ import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
 
-//--------------------fetch from API-----------------------
+
+/**
+ * fetch api
+ * @author: Shirley Maa
+ */
 fun getHttpConncetion(apiurl: String) : String? {
 
     val url = URL(apiurl)
@@ -31,13 +35,16 @@ fun getHttpConncetion(apiurl: String) : String? {
     var response : String? = null
     if( conn.responseCode == HttpURLConnection.HTTP_OK){
         response = conn.inputStream.reader().readText()
-        Log.d("connection status : ----------------",   response)
     }
     conn.disconnect()
     return response
 }
 
-public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context ){
+/**
+ * fetch api save into the database
+ * @author: Shirley Maa
+ */
+public suspend fun handleThreading(species: String, name:String,  pokeViewModel: PokeViewModel, context: Context){
     var gson = Gson()
     val apiurl = "https://pokeapi.co/api/v2/pokemon/${species}"
 
@@ -72,15 +79,15 @@ public suspend fun handleThreading(species: String, name:String,  pokeViewModel:
             }else if (name != ""){
                 Toast.makeText(context, "Hi!  $name", Toast.LENGTH_LONG)
                     .show()
-            }else{
-
-//                Toast.makeText(context, "Pokemon created", Toast.LENGTH_LONG)
-//                    .show()
             }
         }
     }
 }
 
+/**
+ * fetch data for Moves save to database
+ * @author: Shirley Maa
+ */
 suspend fun fetchMoves(id: Int, pokeViewModel: PokeViewModel, context: Context){
     var gson = Gson()
     val apiurl = "https://pokeapi.co/api/v2/move/${id}"
@@ -95,32 +102,6 @@ suspend fun fetchMoves(id: Int, pokeViewModel: PokeViewModel, context: Context){
     }
 }
 
-
-//     suspend fun checkDB(name: String): Boolean{
-//        var isCheck = false
-//        lifecycleScope.launch {
-//            pokeViewModel.findBySpecies("charmander").observe(this@MainActivity){
-//                poke-> Log.d("findBySpecies---------",poke.name+", "+poke.types.toString())
-//            }
-//            pokeViewModel.allPoke.observe(this@MainActivity) { pokes ->
-//                // Update the cached copy of the words in the adapter.
-//                pokes.forEach { poke ->
-//                    if (poke.species == name) {
-//                        isCheck = true
-//                        Log.d("isCheck cheDB--------------",name+":"+ isCheck.toString())
-//                        Log.d("poke------------------------", poke.types.toString())
-//
-//                    }
-//                }
-//            }
-//        }
-//         withContext(Dispatchers.Main) {
-//             if(isCheck == false){
-//                 Toast.makeText(this@MainActivity, "Pokemon does not exist", Toast.LENGTH_SHORT).show()
-//             }
-//         }
-//        return isCheck
-//    }
 // get image of current team poke
 private fun getCurrentTeamImage(arguments:Bundle, gson:Gson): HashMap<Int, Bitmap?>? {
     var pokemonImg = arguments?.getString("teamPokesImgs")

@@ -31,6 +31,11 @@ import java.net.URL
 import java.util.Collections
 import javax.net.ssl.HttpsURLConnection
 
+
+/**
+ * @author : Wanting Huang
+ */
+
 class ChangeTeam : Fragment() {
 
     private var _binding: FragmentChangeTeamBinding? = null
@@ -49,6 +54,7 @@ class ChangeTeam : Fragment() {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
 
+    // player can change order of current team
      var simpleCallback = object : ItemTouchHelper.SimpleCallback(
         ItemTouchHelper.UP.or(ItemTouchHelper.DOWN).or(ItemTouchHelper.START)
             .or((ItemTouchHelper.END)), 0
@@ -64,7 +70,7 @@ class ChangeTeam : Fragment() {
             super.clearView(recyclerView, viewHolder)
             viewHolder?.itemView?.alpha = 1.0f
         }
-
+        // sorting order of pokemon by clicking
         override fun onMove(
             recyclerView: RecyclerView,
             viewHolder: RecyclerView.ViewHolder,
@@ -194,8 +200,8 @@ class ChangeTeam : Fragment() {
                 listPokeInTeam,
                 object : TypeToken<ArrayList<Poke>>() {}.type
             )
-            if (listPokesInCurrentTeam != null) {
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+            if(listPokesInCurrentTeam != null){
+                listCurrentPokemon = listPokesInCurrentTeam
             }
         }
     }
@@ -218,8 +224,9 @@ class ChangeTeam : Fragment() {
             defaultPoke = gson.fromJson<Poke>(poke, object : TypeToken<Poke>(){}.type)
         }
         println("default poke"+defaultPoke)
-        defaultPoke?.let { listCurrentPokemon.add(it) }
-
+        if(defaultPoke != null && listCurrentPokemon.size == 0){
+            listCurrentPokemon.add(defaultPoke!!)
+        }
     }
 
     // added all pokemon images

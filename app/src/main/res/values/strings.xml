@@ -36,7 +36,7 @@
     <string name="team_list">"Pokemon in current team: "</string>
     <string name="pokemon_name">balbasaur</string>
     <string name="replace">Move</string>
-    <string name="pokemon_center_fragment_label">Pokemon center</string>
+    <string name="pokemon_center_fragment_label">Poke Center</string>
     <string name="add_current_pokemon">Add Poke</string>
     <string name="poke_center_text_view">"Pokemon center: "</string>
     <string name="move_pokemon">move</string>

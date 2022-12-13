@@ -18,7 +18,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.async
 import kotlin.collections.ArrayList
+
+/**
+ * @author : Wanting Huang, Shirley Maa, Celine Tran
+ */
 
 
 
@@ -38,13 +43,9 @@ class BattleFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-         var jsonPoke = arguments?.getString("defaultPokemon")
-
-        myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
-        Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
 
+        var jsonPoke = arguments?.getString("defaultPokemon")
         var listPokeInTeamJson = arguments?.getString("teamPokes")
         var pokemonImgJson = arguments?.getString("teamPokesImgs")
         var activePokeJson = arguments?.getString("activePoke")
@@ -230,6 +231,14 @@ class BattleFragment : Fragment() {
         if(activeMoveJson != null ){
             activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
             println("active "+activeMove)
+        }
+        var test:Poke? = null
+        lifecycleScope.launch{
+            val deffered = async(Dispatchers.IO){
+                test = pokeViewModel.findByName("13").value
+            }
+            deffered.await()
+           println("data testing****** "+ test)
         }
     }
 

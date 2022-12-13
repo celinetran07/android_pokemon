@@ -20,9 +20,11 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import java.util.Objects
 
+
 /**
- * A simple [Fragment] subclass as the second destination in the navigation.
+ * @author : Wanting Huang
  */
+
 const val DefaultPokemon = "defaultPokemon"
 class MainMenuFragment : Fragment(){
 
@@ -94,6 +96,7 @@ class MainMenuFragment : Fragment(){
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
 
+        // click btn to reset current HP
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("teamPokes", listPokeInTeam)
