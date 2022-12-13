@@ -31,7 +31,7 @@ class FightFragment : Fragment() {
                 moveJsonObject,
                 object : TypeToken<ArrayList<Move>>() {}.type
             )
-            println(tempMoves)
+            println("temp moves "+tempMoves)
             if (tempMoves != null) {
                 movesList.addAll(tempMoves)
             }

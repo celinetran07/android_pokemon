@@ -129,6 +129,7 @@ class BattleStatusFragment : Fragment() {
 
     // get moves of current active pokemon
     fun getMovesOfActivePoke(){
+        println("activepokemon "+activePoke)
         if(activePoke != null){
             pokeViewModel.getMovesBaseOnLevelById(activePoke!!.pokemonNumber, activePoke!!.level).observe(viewLifecycleOwner){ moves ->
                 moves.forEach{ move ->
@@ -142,7 +143,13 @@ class BattleStatusFragment : Fragment() {
     fun bundleMoves(bundle:Bundle){
         var moveJsonObject = gson.toJson(movesList, object : TypeToken<ArrayList<Moves>>(){}.type)
         bundle.putString("movesJson", moveJsonObject)
-        getTeamBundle(bundle)
+        var pokemons = gson.toJson(listCurrentPokemon, object : TypeToken<ArrayList<Poke>>() {}.type)
+        var pokeImage = gson.toJson(
+            listCurrentPokemonImgs,
+            object : TypeToken<HashMap<Int, Bitmap?>>() {}.type
+        )
+        bundle.putString("teamPokes", pokemons)
+        bundle.putString("teamPokesImgs", pokeImage)
     }
 
     fun getTeamBundle(bundle: Bundle){
