@@ -87,20 +87,23 @@ class BattleFragment : Fragment() {
         getActiveMove()
     }
 
-    private fun getDamageComputation(){
+    //how to access movesbattlebyname?
+    private fun getDamageComputation() {
         lifecycleScope.launch {
             withContext(Dispatchers.Main) {
                 activeMove?.let {
-                    pokeViewModel.findMovesBattleByName(it.move).observe(viewLifecycleOwner) { moves ->
-                        damageValue = opponentPokemon?.let { it1 ->
-                            computeDamagePoke(
-                                activePokemon,
-                                it1, moves, pokeViewModel
-                            )
-                        }!!
-                        println("-----DAMAGE COMPUTATION--$damageValue")
-                    }}
-                // Do something
+                    pokeViewModel.findMovesBattleByID(it.movePokeId)
+                        .observe(viewLifecycleOwner) { moves ->
+                            println("-----------MOVESS-------" + moves.damageClass)
+//                        damageValue = opponentPokemon?.let { it1 ->
+//                            computeDamagePoke(
+//                                activePokemon,
+//                                it1, moves, pokeViewModel
+//                            )
+//                        }!!
+//                        println("-----DAMAGE COMPUTATION--$damageValue")
+                        }
+                }
             }
         }
     }
