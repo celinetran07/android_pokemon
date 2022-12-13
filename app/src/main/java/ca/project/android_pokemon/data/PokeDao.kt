@@ -60,7 +60,10 @@ interface PokeDao {
     fun findByName(name:String): Flow<Poke>
 
     @Query("SELECT * FROM moves_battle_table WHERE movesBattlePokeId = :id")
-    fun findMovesBattleByID(id:Int): Flow<MovesBattle>?
+    fun findMovesBattleByID(id: Int): Flow<MovesBattle>?
+
+    @Query("SELECT * FROM moves_battle_table WHERE name = :name")
+    fun findMovesBattleByName(name:String): Flow<MovesBattle>?
 
 
     @Query("DELETE FROM poke_table")

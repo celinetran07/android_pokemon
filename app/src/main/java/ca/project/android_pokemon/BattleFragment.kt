@@ -14,10 +14,10 @@ import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.collections.ArrayList
 
 
@@ -27,8 +27,10 @@ class BattleFragment : Fragment() {
     private var myPoke: Poke? = null
     private var gson = Gson()
     private var listCurrentPokemons: ArrayList<Poke?> = ArrayList<Poke?>()
-    lateinit var opponentPokemon: Pokemon
+    var opponentPokemon: Pokemon? = null
     lateinit var activePokemon: Poke
+    private var damageValue:Int = 0
+    private var activeMove: Move? = null
 
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
@@ -83,11 +85,24 @@ class BattleFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         getCurrentPokemon()
         getActiveMove()
-        getMovesBattle()
     }
 
-    private fun getMovesBattle(){
-        val moveAttributes =
+    private fun getDamageComputation(){
+        lifecycleScope.launch {
+            withContext(Dispatchers.Main) {
+                activeMove?.let {
+                    pokeViewModel.findMovesBattleByName(it.move).observe(viewLifecycleOwner) { moves ->
+                        damageValue = opponentPokemon?.let { it1 ->
+                            computeDamagePoke(
+                                activePokemon,
+                                it1, moves, pokeViewModel
+                            )
+                        }!!
+                        println("-----DAMAGE COMPUTATION--$damageValue")
+                    }}
+                // Do something
+            }
+        }
     }
 
     private fun getCurrentPokemon() {
@@ -126,9 +141,14 @@ class BattleFragment : Fragment() {
         }
         val rndLevel = (minLevel..maxLevel).random()
 
-        CoroutineScope(Dispatchers.IO).launch {
+        GlobalScope.launch(Dispatchers.IO){
+//            var opponent = Opponent()
+//            opponent.fetchOpponent("$rndPokemonNumber",rndLevel)
+//            println("intro oppoenent move----------"+opponent.moves[1].move)
+
             opponentPokemon = createPokemon(rndLevel,"$rndPokemonNumber","opponent")
             println("--------this is the opponent pokemon---$opponentPokemon")
+            getDamageComputation()
         }
     }
 
@@ -205,7 +225,7 @@ class BattleFragment : Fragment() {
     fun getActiveMove(){
         var activeMoveJson = arguments?.getString("activeMove")
         if(activeMoveJson != null ){
-            var activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
+            activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
             println("active "+activeMove)
         }
     }

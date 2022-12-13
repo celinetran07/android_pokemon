@@ -1,97 +1,324 @@
 package ca.project.android_pokemon.data
 
-import androidx.fragment.app.viewModels
-/// update to database
-//    pokeViewModel.updateStatistic(pokemon.baseExperienceReward,
-//        pokemon.baseStatDefense, pokemon.baseStatSpecialAttack,
-//        pokemon.baseStatSpecialDefense, pokemon.baseStatSpeed, pokemon.baseStateAttack,
-//        pokemon.baseStateMaxHp, pokemon.name)
-//        // update level
-//    pokeViewModel.updateLevel(newLevel, pokemon.name)
 
 fun computeDamagePoke(attacker:Poke, defender: Pokemon, move:MovesBattle, pokeViewModel: PokeViewModel):Int{
     var baseDamage = 0
     //get the damage class from the move of attacker and store it into a variable
-    val attackerMoves = pokeViewModel.findMovesBattleByID(attacker.pokemonNumber).value
-    val attackerDamageClass = attackerMoves?.damageClass!!
+    val attackerDamageClass = move.damageClass
+
     //if damageClass == physical,
-
-   // (if attackerDamageClass == "PHYSICAL"){
-
-    baseDamage = (1/ 50)*(((2*attacker.level)/5)+2)*(attackerMoves.power)*(attacker.baseStateAttack)/(defender.baseStatDefense.toInt()) + 2
-   // }
-    //base damage=1/50 ((2*AttackerLevel)/5+2)*Move's Power*  (Attacker's Attack Stat)/(Defender's Defense Stat)  +2
+   if (attackerDamageClass == "PHYSICAL"){
+    baseDamage = (1/ 50)*(((2*attacker.level)/5)+2)*(move.power)*(attacker.baseStateAttack)/(defender.baseStatDefense.toInt()) + 2
+   }
     //if damageClass == special
-    // base damage=1/50 ((2*AttackerLevel)/5+2)*Move's Power*  (Attacker's Special Attack Stat)/(Defender's Special Defense Stat)+2
-    //loop through attackers types and check if == receiver move type
-    // if yes, multiply basedamage * 1.5
+    if(attackerDamageClass =="SPECIAL"){
+        baseDamage = (1/50)*(((2*attacker.level)/5)+2)*(move.power)*(attacker.baseStatSpecialAttack)/(defender.baseStatSpecialDefense.toInt())+2
+    }
+    //loop through attackers types and check if == receiver move type, if yes, multiply basedamage * 1.5
+    for(type in attacker.types){
+        if(type == move.type){
+            baseDamage*1.5
+        }
+    }
     //vAL ATTACKING TYPE
+    val attackerType = move.type
     //VAL DEFENDING TYPE
-    //basedamage =
-    //if attacker(move type of attacker) == "normal" and defender(defender type) == (normal,fire,water,electric,grass,ice,fighting,poison,ground,flying,psychic, bug,dragon) basedamage *1
-    //if attacker(move type of attacker) == "normal" and defender(defender type) == (rock), then basedamage*0.5
-
-    //if attacker(move type of attacker) == "normal" and defender(defender type) == (ghost),
-    //or attacker(move type of attacker) == "electric" and defender(defender type) == (ground),
-    //or attacker(move type of attacker) == "FIGHTING" and defender(defender type) == (ghost),
-    //or attacker(move type of attacker) == "ground" and defender(defender type) == (flying),
-    //or attacker(move type of attacker) == "ghost" and defender(defender type) == (normal) then basedamage * 0
-
-    //if attacker(move type of attacker) == "fire" and defender(defender type) == (normal,electric,fighting,poison,ground,flying,psychic,ghost), then basedamage*1
-    //if attacker(move type of attacker) == "fire" and defender(defender type) == (fire.water,rpck,dragon), then basedamage*0.5
-    //if attacker(move type of attacker) == "fire" and defender(defender type) == (grass,ice,bug), then basedamage*2
-
-    // if attacker(move type of attacker) == "water" and defender(defender type) == (rockwater,grass,dgon), then basedamage*0.5f
-    //if attacker(move type of attacker) == "water" and defender(defender type) == (fire,ground,rock), then basedamage*2
-    //if attacker(move type of attacker) == "water" and defender(defender type) == (normal,electric,ice,fighting,poinson,poison,flying,psychoc,bug,ghost), then basedamage*1
-
-    //if attacker(move type of attacker) == "electric" and defender(defender type) == (normal,fire,ice,fighting,poison,psychic,bug,rock,ghost), then basedamage*1
-    //if attacker(move type of attacker) == "electric" and defender(defender type) == (water,flying), then basedamage*2
-    //if attacker(move type of attacker) == "electric" and defender(defender type) == (electric,grass,dragon) then basedamage*0.5
-
-    //if attacker(move type of attacker) == "grass" and defender(normal,electric.ice.ffighting.psychic.ghost), then basedamage*1
-    //if attacker(move type of attacker) == "grass" and defender(defender type) == (fire.grass.poison,flying,bug.dragon), then basedamage*0.5
-    //if attacker(move type of attacker) == "grass" and defender(defender type) == (water,ground,rock), then basedamage*2
-
-    //if attacker(move type of attacker) == "ice" and defender(defender type) == (normal,electric,fighting.poison.psychic.bug.rock.ghost), then basedamage*1
-    //if attacker(move type of attacker) == "ice" and defender(defender type) == (fire,water,ice), then basedamage*0.5
-    //if attacker(move type of attacker) == "ice" and defender(defender type) == (grass,ground,flying,dradon), then basedamage*2
-
-    //if attacker(move type of attacker) == "fightting" and defender(defender type) == (fire,water,electric.grass,fighting,ground.dragon), then basedamage*1
-    //if attacker(move type of attacker) == "fightting" and defender(defender type) == (poison,flying,psychic,bug), then basedamage*0.5
-    //if attacker(move type of attacker) == "fightting" and defender(defender type) == (normal,ice,rock), then basedamage*2
-
-    //if attacker(move type of attacker) == "poison" and defender(defender type) == (normal,fire,water,elctric.ice,fighting,flying,psychic,bug.dragon), then basedamage*1
-    //if attacker(move type of attacker) == "poison" and defender(defender type) == (poison,flying,psychic,bug), then basedamage*0.5
-    //if attacker(move type of attacker) == "poison" and defender(defender type) == (grass), then basedamage*2
-
-    //if attacker(move type of attacker) == "ground" and defender(defender type) == (normal,water.ice,fighting.ground,psychic,ghost,dragon), then basedamage*1
-    //if attacker(move type of attacker) == "ground" and defender(defender type) == (grass,bugs), then basedamage*0.5
-    //if attacker(move type of attacker) == "ground" and defender(defender type) == (fire,electric.poison,rock), then basedamage*2
-
-    //if attacker(move type of attacker) == "flying" and defender(defender type) == (normal,fire.water.ice.poison,ground,flying,spychic,ghost,dragon), then basedamage*1
-    //if attacker(move type of attacker) == "flying" and defender(defender type) == (electric,rock), then basedamage*0.5
-    //if attacker(move type of attacker) == "flying" and defender(defender type) == (grass,fighting,,bug), then basedamage*2
-
-    //if attacker(move type of attacker) == "phsychic" and defender(defender type) == (normal,fire,water,electic,grass,ice,ground,flying,bug,rock,ghost,dragon), then basedamage*1
-    //if attacker(move type of attacker) == "phsychic" and defender(defender type) == (psyhcic), then basedamage*0.5
-    //if attacker(move type of attacker) == "phsychic" and defender(defender type) == (fighting,,poison), then basedamage*2
-
-    //if attacker(move type of attacker) == "bug" and defender(defender type) == (normal,water,electric,ice,ground,bug,rock,dradon), then basedamage*1
-    //if attacker(move type of attacker) == "bug" and defender(defender type) == (fire,fighting,poison,flying,ghost), then basedamage*0.5
-    //if attacker(move type of attacker) == "bug" and defender(defender type) == (grass,phsycic), then basedamage*2
-
-    //if attacker(move type of attacker) == "rock" and defender(defender type) == (normal,water,electric,grass,poison,), then basedamage*1
-    //if attacker(move type of attacker) == "rock" and defender(defender type) == (fighting,ground), then basedamage*0.5
-    //if attacker(move type of attacker) == "rock" and defender(defender type) == (fire,ice,flying,ks), then basedamage*2
-
-
-    //if attacker(move type of attacker) == "ghost" and defender(defender type) == (fire,water,electric,grass.ice.fighting.poison,ground,flying,bug.rock.dragon), then basedamage*1
-    //if attacker(move type of attacker) == "ghost" and defender(defender type) == (psychic,ghost), then basedamage*2
-
-    //if attacker(move type of attacker) == "dragon" and defender(defender type) == (normal,fire,water,electric.grass.ice.fighting.poison.ground.flying.psychic,bug.rock.ghost), then basedamage*1
-    //if attacker(move type of attacker) == "dragon" and defender(defender type) == (dragon), then basedamage*2
-return 0
+    val defenderTypes = defender.types
+    for(defenderType in defenderTypes) {
+        if (attackerType == "normal" && (defenderType == "normal" || defenderType == "fire" || defenderType == "grass" || defenderType == "water" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "normal" && (defenderType == "rock")) {
+            baseDamage * 0.5
+        }
+        if ((attackerType == "normal" && (defenderType == "ghost") || (attackerType == "electric" && defenderType == "ground") || (attackerType == "fighting" && defenderType == "ghost") || (attackerType == "ground" && defenderType == "flying") || attackerType == "ghost" && defenderType == "normal")) {
+            baseDamage * 0
+        }
+        if (attackerType == "fire" && (defenderType == "normal") || (defenderType == "electric") || (defenderType == "fighting") || (defenderType == "poison") || (defenderType == "ground") || (defenderType == "flying") || (defenderType == "psychic") || (defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "fire" && ((defenderType == "fire") || (defenderType == "water") || (defenderType == "rock") || (defenderType == "dragon"))) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "fire" && (defenderType == "grass" || defenderType == "ice" || defenderType == "bug")) {
+            baseDamage * 2
+        }
+        if (attackerType == "water" && (defenderType == "rock" || defenderType == "grass" || defenderType == "dragon")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "water" && (defenderType == "fire" || defenderType == "ground" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "water" && (defenderType == "normal" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "normal" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "electric" && (defenderType == "normal" || defenderType == "fire" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "psychic" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "electric" && (defenderType == "water" || defenderType == "flying")) {
+            baseDamage * 2
+        }
+        if (attackerType == "electric" && (defenderType == "electric" || defenderType == "grass" || defenderType == "dragon")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "grass" && (defenderType == "normal" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "psychic"
+                    || defenderType == "ghost")
+        ) {
+            baseDamage * 1
+        }
+        if (attackerType == "grass" && (defenderType == "fire" || defenderType == "grass" || defenderType == "poison" || defenderType == "flying" || defenderType == "bug" || defenderType == "dragon")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "grass" && (defenderType == "water" || defenderType == "ground" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "ice" && (defenderType == "normal" || defenderType == "electric" || defenderType == "fighting" || defenderType == "poison" || defenderType == "psychic" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "ice" && (defenderType == "fire" || defenderType == "water" || defenderType == "ice")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "ice" && (defenderType == "grass" || defenderType == "ground" || defenderType == "flying" || defenderType == "dragon")) {
+            baseDamage * 2
+        }
+        if (attackerType == "fighting" && (defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "fighting" || defenderType == "ground" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "fighting" && (defenderType == "poison" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "fighting" && (defenderType == "normal" || defenderType == "ice" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "poison" && (defenderType == "normal" || defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "poison" && (defenderType == "poison" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "poison" && (defenderType == "grass")) {
+            baseDamage * 2
+        }
+        if (attackerType == "ground" && (defenderType == "normal" || defenderType == "water" || defenderType == "ice" || defenderType == "fighting"
+                    || defenderType == "ground" || defenderType == "psychic" || defenderType == "ghost" || defenderType == "dragon")
+        ) {
+            baseDamage * 1
+        }
+        if (attackerType == "ground" && (defenderType == "grass" || defenderType == "bug")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "ground" && (defenderType == "fire" || defenderType == "electric" || defenderType == "poison" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "flying" && (defenderType == "normal" || defenderType == "fire" || defenderType == "water" || defenderType == "ice" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "psychic" || defenderType == "ghost" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "flying" && (defenderType == "electric" || defenderType == "rock")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "flying" && (defenderType == "grass" || defenderType == "fighting" || defenderType == "bug")) {
+            baseDamage * 2
+        }
+        if (attackerType == "psychic" && (defenderType == "grass" || defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "ice" || defenderType == "ground" || defenderType == "flying" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "psychic" && (defenderType == "psychic")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "psychic" && (defenderType == "fighting" || defenderType == "poison")) {
+            baseDamage * 2
+        }
+        if (attackerType == "bug" && (defenderType == "normal" || defenderType == "water" || defenderType == "electric" || defenderType == "ice" || defenderType == "ground" || defenderType == "bug" || defenderType == "rock" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "bug" && (defenderType == "fire" || defenderType == "fighting" || defenderType == "poison" || defenderType == "flying" || defenderType == "ghost")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "bug" && (defenderType == "grass" || defenderType == "psychic")) {
+            baseDamage * 2
+        }
+        if (attackerType == "rock" && (defenderType == "normal" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "poison")) {
+            baseDamage * 1
+        }
+        if (attackerType == "rock" && (defenderType == "fighting" || defenderType == "ground")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "rock" && (defenderType == "fire" || defenderType == "ice" || defenderType == "flying" || defenderType == "bug")) {
+            baseDamage * 2
+        }
+        if (attackerType == "ghost" && (defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "bug" || defenderType == "rock" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "ghost" && (defenderType == "psychic" || defenderType == "ghost")) {
+            baseDamage * 2
+        }
+        if (attackerType == "dragon" && (defenderType == "normal" || defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "dragon" && (defenderType == "dragon")) {
+            baseDamage * 2
+        }
+    }
+return baseDamage
 }
 
-fun computeDamagePokemon(attacker:Poke, defender: Pokemon, pokeViewModel: PokeViewModel){}
+fun computeDamagePokemon(attacker:Pokemon, defender: Poke, move:MovesBattle, pokeViewModel: PokeViewModel):Int{
+    var baseDamage = 0
+    //get the damage class from the move of attacker and store it into a variable
+    val attackerDamageClass = move.damageClass
+
+    //if damageClass == physical,
+    if (attackerDamageClass == "PHYSICAL"){
+        baseDamage = ((1/ 50)*(((2*attacker.level)/5)+2)*(move.power)*(attacker.baseStateAttack)/(defender.baseStatDefense) + 2).toInt()
+    }
+    //if damageClass == special
+    if(attackerDamageClass =="SPECIAL"){
+        baseDamage = ((1/50)*(((2*attacker.level)/5)+2)*(move.power)*(attacker.baseStatSpecialAttack)/(defender.baseStatSpecialDefense.toInt())+2).toInt()
+    }
+    //loop through attackers types and check if == receiver move type, if yes, multiply basedamage * 1.5
+    for(type in attacker.types){
+        if(type == move.type){
+            baseDamage*1.5
+        }
+    }
+    //vAL ATTACKING TYPE
+    val attackerType = move.type
+    //VAL DEFENDING TYPE
+    val defenderTypes = defender.types
+    for(defenderType in defenderTypes) {
+        if (attackerType == "normal" && (defenderType == "normal" || defenderType == "fire" || defenderType == "grass" || defenderType == "water" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "normal" && (defenderType == "rock")) {
+            baseDamage * 0.5
+        }
+        if ((attackerType == "normal" && (defenderType == "ghost") || (attackerType == "electric" && defenderType == "ground") || (attackerType == "fighting" && defenderType == "ghost") || (attackerType == "ground" && defenderType == "flying") || attackerType == "ghost" && defenderType == "normal")) {
+            baseDamage * 0
+        }
+        if (attackerType == "fire" && (defenderType == "normal") || (defenderType == "electric") || (defenderType == "fighting") || (defenderType == "poison") || (defenderType == "ground") || (defenderType == "flying") || (defenderType == "psychic") || (defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "fire" && ((defenderType == "fire") || (defenderType == "water") || (defenderType == "rock") || (defenderType == "dragon"))) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "fire" && (defenderType == "grass" || defenderType == "ice" || defenderType == "bug")) {
+            baseDamage * 2
+        }
+        if (attackerType == "water" && (defenderType == "rock" || defenderType == "grass" || defenderType == "dragon")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "water" && (defenderType == "fire" || defenderType == "ground" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "water" && (defenderType == "normal" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "normal" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "electric" && (defenderType == "normal" || defenderType == "fire" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "psychic" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "electric" && (defenderType == "water" || defenderType == "flying")) {
+            baseDamage * 2
+        }
+        if (attackerType == "electric" && (defenderType == "electric" || defenderType == "grass" || defenderType == "dragon")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "grass" && (defenderType == "normal" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "psychic"
+                    || defenderType == "ghost")
+        ) {
+            baseDamage * 1
+        }
+        if (attackerType == "grass" && (defenderType == "fire" || defenderType == "grass" || defenderType == "poison" || defenderType == "flying" || defenderType == "bug" || defenderType == "dragon")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "grass" && (defenderType == "water" || defenderType == "ground" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "ice" && (defenderType == "normal" || defenderType == "electric" || defenderType == "fighting" || defenderType == "poison" || defenderType == "psychic" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "ice" && (defenderType == "fire" || defenderType == "water" || defenderType == "ice")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "ice" && (defenderType == "grass" || defenderType == "ground" || defenderType == "flying" || defenderType == "dragon")) {
+            baseDamage * 2
+        }
+        if (attackerType == "fighting" && (defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "fighting" || defenderType == "ground" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "fighting" && (defenderType == "poison" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "fighting" && (defenderType == "normal" || defenderType == "ice" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "poison" && (defenderType == "normal" || defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "ice" || defenderType == "fighting" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "poison" && (defenderType == "poison" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "poison" && (defenderType == "grass")) {
+            baseDamage * 2
+        }
+        if (attackerType == "ground" && (defenderType == "normal" || defenderType == "water" || defenderType == "ice" || defenderType == "fighting"
+                    || defenderType == "ground" || defenderType == "psychic" || defenderType == "ghost" || defenderType == "dragon")
+        ) {
+            baseDamage * 1
+        }
+        if (attackerType == "ground" && (defenderType == "grass" || defenderType == "bug")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "ground" && (defenderType == "fire" || defenderType == "electric" || defenderType == "poison" || defenderType == "rock")) {
+            baseDamage * 2
+        }
+        if (attackerType == "flying" && (defenderType == "normal" || defenderType == "fire" || defenderType == "water" || defenderType == "ice" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "psychic" || defenderType == "ghost" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "flying" && (defenderType == "electric" || defenderType == "rock")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "flying" && (defenderType == "grass" || defenderType == "fighting" || defenderType == "bug")) {
+            baseDamage * 2
+        }
+        if (attackerType == "psychic" && (defenderType == "grass" || defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "ice" || defenderType == "ground" || defenderType == "flying" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "psychic" && (defenderType == "psychic")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "psychic" && (defenderType == "fighting" || defenderType == "poison")) {
+            baseDamage * 2
+        }
+        if (attackerType == "bug" && (defenderType == "normal" || defenderType == "water" || defenderType == "electric" || defenderType == "ice" || defenderType == "ground" || defenderType == "bug" || defenderType == "rock" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "bug" && (defenderType == "fire" || defenderType == "fighting" || defenderType == "poison" || defenderType == "flying" || defenderType == "ghost")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "bug" && (defenderType == "grass" || defenderType == "psychic")) {
+            baseDamage * 2
+        }
+        if (attackerType == "rock" && (defenderType == "normal" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "poison")) {
+            baseDamage * 1
+        }
+        if (attackerType == "rock" && (defenderType == "fighting" || defenderType == "ground")) {
+            baseDamage * 0.5
+        }
+        if (attackerType == "rock" && (defenderType == "fire" || defenderType == "ice" || defenderType == "flying" || defenderType == "bug")) {
+            baseDamage * 2
+        }
+        if (attackerType == "ghost" && (defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "bug" || defenderType == "rock" || defenderType == "dragon")) {
+            baseDamage * 1
+        }
+        if (attackerType == "ghost" && (defenderType == "psychic" || defenderType == "ghost")) {
+            baseDamage * 2
+        }
+        if (attackerType == "dragon" && (defenderType == "normal" || defenderType == "fire" || defenderType == "water" || defenderType == "electric" || defenderType == "grass" || defenderType == "ice" || defenderType == "fighting" || defenderType == "poison" || defenderType == "ground" || defenderType == "flying" || defenderType == "psychic" || defenderType == "bug" || defenderType == "rock" || defenderType == "ghost")) {
+            baseDamage * 1
+        }
+        if (attackerType == "dragon" && (defenderType == "dragon")) {
+            baseDamage * 2
+        }
+    }
+    return baseDamage
+}
