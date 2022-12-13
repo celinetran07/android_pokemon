@@ -19,7 +19,7 @@
             android:padding="20dp"
             android:gravity="center"
             android:text="@string/poke_center_text_view"
-            android:textSize="14dp"
+            android:textSize="10sp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
 
@@ -41,7 +41,7 @@
             app:layout_constraintTop_toBottomOf="@+id/center_pokemons"/>
 
         <androidx.recyclerview.widget.RecyclerView
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="20dp"
             android:id="@+id/poke_center_recly"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
