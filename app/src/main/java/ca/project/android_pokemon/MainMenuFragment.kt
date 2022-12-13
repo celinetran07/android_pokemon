@@ -87,6 +87,7 @@ class MainMenuFragment : Fragment(){
             //findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
 
+        // click btn to reset current HP
         binding.btnPokeCenter.setOnClickListener {
             val bundle = Bundle()
             bundle.putString("teamPokes", listPokeInTeam)

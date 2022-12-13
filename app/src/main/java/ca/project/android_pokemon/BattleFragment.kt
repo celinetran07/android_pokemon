@@ -10,9 +10,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlin.collections.ArrayList
 
 
@@ -30,13 +34,12 @@ class BattleFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-         var jsonPoke = arguments?.getString("defaultPokemon")
-        myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
-        Log.d("BattleFragment-------------", myPoke.toString())
+//        myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
+//        Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
 
 
-
+        var jsonPoke = arguments?.getString("defaultPokemon")
         var listPokeInTeamJson = arguments?.getString("teamPokes")
         var pokemonImgJson = arguments?.getString("teamPokesImgs")
         var activePokeJson = arguments?.getString("activePoke")
@@ -134,6 +137,14 @@ class BattleFragment : Fragment() {
         if(activeMoveJson != null ){
             var activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
             println("active "+activeMove)
+        }
+        var test:Poke? = null
+        lifecycleScope.launch{
+            val deffered = async(Dispatchers.IO){
+                test = pokeViewModel.findByName("13").value
+            }
+            deffered.await()
+           println("data testing****** "+ test)
         }
     }
 }
