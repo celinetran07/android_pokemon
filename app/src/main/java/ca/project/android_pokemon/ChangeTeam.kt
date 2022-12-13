@@ -195,8 +195,8 @@ class ChangeTeam : Fragment() {
                 listPokeInTeam,
                 object : TypeToken<ArrayList<Poke>>() {}.type
             )
-            if (listPokesInCurrentTeam != null) {
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+            if(listPokesInCurrentTeam != null){
+                listCurrentPokemon = listPokesInCurrentTeam
             }
         }
     }
@@ -219,8 +219,9 @@ class ChangeTeam : Fragment() {
             defaultPoke = gson.fromJson<Poke>(poke, object : TypeToken<Poke>(){}.type)
         }
         println("default poke"+defaultPoke)
-        defaultPoke?.let { listCurrentPokemon.add(it) }
-
+        if(defaultPoke != null && listCurrentPokemon.size == 0){
+            listCurrentPokemon.add(defaultPoke!!)
+        }
     }
 
     // added all pokemon images

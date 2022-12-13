@@ -20,11 +20,8 @@ import com.google.gson.reflect.TypeToken
 
 
 class BattleStatusFragment : Fragment() {
-    //    var binding : FragmentBattleStatusBinding =
-//        FragmentBattleStatusBinding.inflate(layoutInflater)
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
     private var listCurrentPokemonImgs: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
-    private var listPokemonIds: ArrayList<Int> = arrayListOf<Int>()
     private var activePoke: Poke? = null
     private var gson = Gson()
     private var movesList: ArrayList<Move> = arrayListOf()
@@ -41,10 +38,10 @@ class BattleStatusFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        getDefaultPoke()
         // get data of current team
         getCurrentTeamImage()
         getCurrentTeamPoke()
-        getDefaultPoke()
         // get active Poke
         getActivePokemon()
 
@@ -88,7 +85,7 @@ class BattleStatusFragment : Fragment() {
                 object : TypeToken<ArrayList<Poke>>() {}.type
             )
             if (listPokesInCurrentTeam != null) {
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
+                listCurrentPokemon = listPokesInCurrentTeam
             }
         }
     }
@@ -111,7 +108,9 @@ class BattleStatusFragment : Fragment() {
         var activePokeJson = arguments?.getString("activePoke")
         if(activePokeJson != null){
             activePoke = gson.fromJson<Poke>(activePokeJson, object : TypeToken<Poke>(){}.type)
-            listCurrentPokemon[0] = activePoke!!
+            if(listCurrentPokemon.size == 0 && activePoke != null){
+                listCurrentPokemon.add(activePoke!!)
+            }
         }else{
             activePoke = listCurrentPokemon[0]
         }
@@ -125,6 +124,7 @@ class BattleStatusFragment : Fragment() {
                listCurrentPokemon.add(tempPoke)
             }
         }
+        println("default poke here $$$$$$$$$$$$$$$$$44444444 +++=. "+listCurrentPokemon)
     }
 
     // get moves of current active pokemon

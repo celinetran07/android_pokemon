@@ -49,11 +49,6 @@ class PkmnAdapter(
             .setImageBitmap(currentPokeImage[pokemon.pokemonNumber])
         setDefaultPokeImage(holder, pokemon)
         // get resource color
-        var theme = holder.pokeCenter.resources.newTheme()
-        var color = holder.pokeCenter.resources.getColor(R.color.poke_center_selected, theme)
-
-
-        var flag = 0
         if (pokemon.currentHp == 0) {
             holder.pokeCenter.findViewById<TextView>(R.id.pokemon_center_text_view)
                 .setBackgroundColor(Color.GRAY)

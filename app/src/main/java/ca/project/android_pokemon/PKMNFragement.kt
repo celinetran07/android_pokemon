@@ -26,17 +26,12 @@ import kotlin.reflect.typeOf
 class PKMNFragement : Fragment() {
     private var _binding: FragmentPKMNFragementBinding? = null
     private val binding get() = _binding!!
-    private var bundle = Bundle()
     private lateinit var recyclerView: RecyclerView
     private var gson = Gson()
     private lateinit var adapter: PkmnAdapter
 
     private var listCurrentPokemon: ArrayList<Poke> = arrayListOf<Poke>()
     private var listCurrentPokemonImgs: HashMap<Int, Bitmap?> = hashMapOf<Int, Bitmap?>()
-
-    private val pokeViewModel: PokeViewModel by viewModels {
-        PokeViewModelFactory((activity?.application as PokeApplication).repository)
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -53,7 +48,7 @@ class PKMNFragement : Fragment() {
         // get current pokemon data
         getCurrentTeamImage()
         getCurrentTeamPoke()
-        println("poekdata "+listCurrentPokemon)
+
         // show pokemon to user
         recyclerView = binding.pokeCenterRecly
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -62,7 +57,6 @@ class PKMNFragement : Fragment() {
 
         binding.goBack.setOnClickListener {
             var activePoke = adapter.getActivePoke()
-            println("??????????? not working"+activePoke?.species)
             switchMesg(activePoke)
             var bundle = Bundle()
             sendDatatoBattle(bundle, activePoke)
@@ -102,9 +96,7 @@ class PKMNFragement : Fragment() {
                 listPokeInTeam,
                 object : TypeToken<ArrayList<Poke>>() {}.type
             )
-            if (listPokesInCurrentTeam != null) {
-                listCurrentPokemon.addAll(listPokesInCurrentTeam)
-            }
+            listCurrentPokemon = listPokesInCurrentTeam
         }
     }
 
