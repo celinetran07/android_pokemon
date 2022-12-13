@@ -19,7 +19,7 @@ import kotlinx.coroutines.*
 
 class IntroSequence() : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
-    private var newPoke:Poke? = null
+    private var newPoke: Poke? = null
     private var context = this
 
     //-----celine--------------------------------
@@ -30,7 +30,7 @@ class IntroSequence() : Fragment() {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
     }
     val bundle = Bundle()
-
+    private var species = ""
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -49,13 +49,12 @@ class IntroSequence() : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.buttonSecond.setOnClickListener {
             createFirstPKM()
-
             view.findNavController().navigate(R.id.action_SecondFragment_to_MainMenu, bundle)
         }
     }
+
     //CREATING NEW USER POKEMON
     private fun createFirstPKM() {
-        var species = ""
         when (binding.pokemonRg.checkedRadioButtonId) {
             R.id.bulbasaur_btn -> species = "bulbasaur"
             R.id.charmander_btn -> species = "charmander"
@@ -67,24 +66,14 @@ class IntroSequence() : Fragment() {
         //fetch the pokemon from API and save in the database
         var job = lifecycleScope.launch(Dispatchers.IO) {
             activity?.let {
-                handleThreading(species, name, pokeViewModel, it.applicationContext) }
+                handleThreading(species, name, pokeViewModel, it.applicationContext)
+            }
             pokeViewModel.updateName(name, species)
+            // default pokemon, the level is 5
             pokeViewModel.updateLevel(5, name)
-
-        GlobalScope.launch {
-
-            activity?.let { handleThreading("20", "1", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("squirtle","2", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("ivysaur", "3", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("charmeleon","4", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("charizard","5", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("wartortle","5", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("blastoise","7", pokeViewModel, it.applicationContext) }
-            activity?.let { handleThreading("13","8", pokeViewModel, it.applicationContext) }
         }
     }
 }
-    }
 
 
 
