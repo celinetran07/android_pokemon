@@ -14,10 +14,9 @@ import kotlinx.coroutines.*
 
 
 /**
- * A simple [Fragment] subclass.
- * Use the [IntroSequence.newInstance] factory method to
- * create an instance of this fragment.
+ * @author : Wanting Huang, Shirley Maa
  */
+
 class IntroSequence() : Fragment() {
     private var _binding: FragmentIntroSequenceBinding? = null
     private var newPoke:Poke? = null
@@ -72,13 +71,8 @@ class IntroSequence() : Fragment() {
             pokeViewModel.updateName(name, species)
             pokeViewModel.updateLevel(5, name)
 
-//            pokeViewModel.updateStatistic(0,100,0,0,0,0,0,name)
-//            pokeViewModel.updateLevel(10, name)
-//            pokeViewModel.updateHp(30, name )
-
         GlobalScope.launch {
 
-//            activity?.let { handleThreading(species, pokeViewModel, it.applicationContext) }
             activity?.let { handleThreading("20", "1", pokeViewModel, it.applicationContext) }
             activity?.let { handleThreading("squirtle","2", pokeViewModel, it.applicationContext) }
             activity?.let { handleThreading("ivysaur", "3", pokeViewModel, it.applicationContext) }

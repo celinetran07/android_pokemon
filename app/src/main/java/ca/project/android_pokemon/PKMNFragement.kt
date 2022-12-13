@@ -23,6 +23,9 @@ import kotlinx.coroutines.processNextEventInCurrentThread
 import kotlin.reflect.typeOf
 
 
+/**
+ * @author : Wanting Huang
+*/
 class PKMNFragement : Fragment() {
     private var _binding: FragmentPKMNFragementBinding? = null
     private val binding get() = _binding!!

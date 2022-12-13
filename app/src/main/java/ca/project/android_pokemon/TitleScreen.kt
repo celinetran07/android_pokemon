@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 
 
 /**
- * A simple [Fragment] subclass as the default destination in the navigation.
+ * @author : Wanting Huang, Shirley Maa
  */
 class TitleScreen : Fragment() {
 

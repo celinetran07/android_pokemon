@@ -3,6 +3,11 @@ package ca.project.android_pokemon.data
 import androidx.lifecycle.*
 import kotlinx.coroutines.launch
 
+/**
+ * room database ViewModel
+ * @author: Shirley Maa
+ */
+
 class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     val allPoke: LiveData<List<Poke>> = repository.allPoke.asLiveData()
     val allSprites: LiveData<List<Sprites>> = repository.allSprites.asLiveData()

@@ -19,6 +19,10 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlin.collections.ArrayList
 
+/**
+ * @author : Wanting Huang, Shirley Maa, Celine Tran
+ */
+
 
 class BattleFragment : Fragment() {
     private val statusFragment = BattleStatusFragment()
@@ -34,10 +38,7 @@ class BattleFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        myPoke = gson.fromJson<Poke>(jsonPoke, Poke::class.java)
-//        Log.d("BattleFragment-------------", myPoke.toString())
         //add BattleStatusFragment in current fragment's FragmentLayout
-
 
         var jsonPoke = arguments?.getString("defaultPokemon")
         var listPokeInTeamJson = arguments?.getString("teamPokes")
