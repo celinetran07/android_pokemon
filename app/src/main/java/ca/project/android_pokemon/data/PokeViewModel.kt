@@ -52,9 +52,6 @@ class PokeViewModel( private val repository : PokeRepository): ViewModel() {
     fun findMovesBattleByID(id: Int): LiveData<MovesBattle> {
         return repository.findMovesBattleByID(id)
     }
-    fun findMovesBattleByName(name: String): LiveData<MovesBattle> {
-        return repository.findMovesBattleByName(name)
-    }
     fun updateLevel(level: Int, name:String) = viewModelScope.launch {
         repository.updateLevel(level, name)
     }

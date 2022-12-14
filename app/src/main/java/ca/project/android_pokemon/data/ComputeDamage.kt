@@ -162,7 +162,7 @@ fun computeDamagePoke(attacker:Poke, defender: Pokemon, move:MovesBattle, pokeVi
 return baseDamage
 }
 
-fun computeDamagePokemon(attacker:Pokemon, defender: Poke, move:MovesBattle, pokeViewModel: PokeViewModel):Int{
+fun computeDamagePokemon(attacker:Pokemon, defender: Poke, move: ArrayList<Moves>, pokeViewModel: PokeViewModel):Int{
     var baseDamage = 0
     //get the damage class from the move of attacker and store it into a variable
     val attackerDamageClass = move.damageClass

@@ -74,5 +74,8 @@
     <string name="swichPokeMessSucess">Active pokemon switch is successful</string>
     <string name="chooseActiveMove">successful choosed active move</string>
 
+    <string name="moveMissed">Move has missed</string>
+
+
 
 </resources>

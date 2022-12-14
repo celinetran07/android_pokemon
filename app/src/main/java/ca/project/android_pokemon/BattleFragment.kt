@@ -3,7 +3,6 @@ package ca.project.android_pokemon
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,15 +10,16 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.Navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import ca.project.android_pokemon.data.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.async
-import kotlin.collections.ArrayList
+import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 /**
  * @author : Wanting Huang, Shirley Maa, Celine Tran
@@ -36,6 +36,7 @@ class BattleFragment : Fragment() {
     lateinit var activePokemon: Poke
     private var damageValue:Int = 0
     private var activeMove: Move? = null
+    private var battleMoves: MovesBattle?=null
 
     private val pokeViewModel: PokeViewModel by viewModels {
         PokeViewModelFactory((activity?.application as PokeApplication).repository)
@@ -86,29 +87,19 @@ class BattleFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         getCurrentPokemon()
         getActiveMove()
+        getBattleMoves()
     }
 
-    //how to access movesbattlebyname?
-    private fun getDamageComputation() {
-        lifecycleScope.launch {
-            withContext(Dispatchers.Main) {
-                activeMove?.let {
-                    pokeViewModel.findMovesBattleByID(it.movePokeId)
-                        .observe(viewLifecycleOwner) { moves ->
-                            println("-----------MOVESS-------" + moves.damageClass)
-//                        damageValue = opponentPokemon?.let { it1 ->
-//                            computeDamagePoke(
-//                                activePokemon,
-//                                it1, moves, pokeViewModel
-//                            )
-//                        }!!
-//                        println("-----DAMAGE COMPUTATION--$damageValue")
-                        }
-                }
+    private fun getBattleMoves() {
+        if(activeMove != null) {
+            pokeViewModel.findMovesBattleByID(activeMove!!.movePokeId).observe(viewLifecycleOwner) { moves ->
+                println("-----------MOVESS-------$moves")
+                battleMoves = moves
             }
+            println("-----------damage value-------$damageValue")
+            println("--------this is the opponent pokemon inside damagecomputation---==$opponentPokemon")
         }
     }
-
     private fun getCurrentPokemon() {
         var activePokemonString = arguments?.getString("activePoke")
         if (activePokemonString != null) {
@@ -117,7 +108,7 @@ class BattleFragment : Fragment() {
         }else{
             activePokemon = listCurrentPokemons[0]!!
         }
-        println("------this is the active pokemon-----  $activePokemon")
+        println("------this is the active pokemon-----$activePokemon")
         }
 
     //generate random opponent pokemon
@@ -146,13 +137,8 @@ class BattleFragment : Fragment() {
         val rndLevel = (minLevel..maxLevel).random()
 
         GlobalScope.launch(Dispatchers.IO){
-//            var opponent = Opponent()
-//            opponent.fetchOpponent("$rndPokemonNumber",rndLevel)
-//            println("intro oppoenent move----------"+opponent.moves[1].move)
-
             opponentPokemon = createPokemon(rndLevel,"$rndPokemonNumber","opponent")
-            println("--------this is the opponent pokemon---$opponentPokemon")
-            getDamageComputation()
+            println("--------this is the opponent pokemon---==$opponentPokemon")
         }
     }
 
@@ -227,6 +213,7 @@ class BattleFragment : Fragment() {
     }
 
     fun getActiveMove(){
+
         var activeMoveJson = arguments?.getString("activeMove")
         if(activeMoveJson != null ){
             activeMove = gson.fromJson<Move>(activeMoveJson, object : TypeToken<Move>(){}.type)
@@ -240,6 +227,90 @@ class BattleFragment : Fragment() {
             deffered.await()
            println("data testing****** "+ test)
         }
+    }
+
+    // gets the last pokemon from current list that has hp > 0 active pokemon
+    private fun getActivePokemon():Boolean{
+        var noMorePokemon = true
+        for(pokemon in listCurrentPokemons){
+            if (pokemon != null) {
+                if(pokemon.currentHp > 0){
+                    activePokemon = pokemon
+                    noMorePokemon = false
+                }
+            }
+        }
+        return noMorePokemon
+    }
+
+    //This function performs the battle actions during the game. should be called after user exits from fightfragment
+    private fun battlePhaseFight(){
+        var activePKCurrentHP = activePokemon.currentHp
+        var opponentPKCurrentHP = opponentPokemon?.currentHP
+
+        if (opponentPKCurrentHP != null) {
+            if(activePKCurrentHP !=0 || opponentPKCurrentHP.toInt()!=0){
+                var speedPoke = activePokemon.baseStatSpeed
+                var speedPokemon = opponentPokemon?.baseStatSpeed
+                //pokemon with higher speed gets to perform first
+                val isSuccessful:Boolean?
+                //check if activepk speed is higher than opponent
+                if(speedPoke < speedPokemon!!){
+                    //passes through random boolean generator according to their move accuracy
+                    isSuccessful = opponentPokemon?.moves?.get(0)?.Accuracy?.let { getRandomBoolean(it.toFloat()) }
+
+                    if(isSuccessful!=true){
+                        //display toast for missed move
+                        Toast.makeText(context, R.string.moveMissed, Toast.LENGTH_SHORT)
+                            .show()
+                    } else{
+                        //move succeeded, compute damage
+                        opponentPokemon?.let { computeDamagePokemon(it,activePokemon,
+                            opponentPokemon!!.moves,pokeViewModel) }
+                        //reduce currentHP by damageValue
+                        activePKCurrentHP -= damageValue
+                    }
+                }
+                //when opponent pk is higher than active pk
+                else{
+                    //passes through random boolean generator according to their move accuracy
+                    isSuccessful = battleMoves?.accuracy?.let { getRandomBoolean(it.toFloat()) }
+
+                    if(isSuccessful!=true){
+                        //display toast for missed move
+                        Toast.makeText(context, R.string.moveMissed, Toast.LENGTH_SHORT)
+                            .show()
+                    } else{
+                        //move succeeded, compute damage
+                        damageValue = opponentPokemon?.let { battleMoves?.let { it1 -> computeDamagePoke(activePokemon, it, it1, pokeViewModel) } }!!
+                        //reduce currentHP by damageValue
+                        opponentPKCurrentHP -= damageValue
+
+                }}
+        }
+            if(activePKCurrentHP<=0) {
+                //call a method that goes through list of current and assign the first pokemon that has current hp more than 0
+                //if return true, then game ends and player is returned to main game menu
+                if (getActivePokemon()) {
+                    findNavController().popBackStack()
+                }
+            }
+            if (opponentPKCurrentHP<= 0){
+            //activepokemon gains experience
+                val expGain = activePokemon.baseExperienceReward + 0.3 * (opponentPokemon?.baseExperienceReward!!) * (opponentPokemon?.level!!)
+                //update the db provide currentpkmn id and get update experience of that pokemon
+                //---
+                //call the prompt to check if level also increase
+                updateLevel(expGain.toInt(),activePokemon,pokeViewModel)
+            //return to main game menu
+            findNavController().popBackStack()
+        }
+    }
+
+    }
+
+    private fun getRandomBoolean(p: Float): Boolean {
+        return Random.nextFloat() < p
     }
 
 }

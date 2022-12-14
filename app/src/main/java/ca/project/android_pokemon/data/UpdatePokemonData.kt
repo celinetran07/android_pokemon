@@ -17,7 +17,7 @@ import kotlin.math.pow
 lateinit var initialMovesList: ArrayList<Moves>
 
 //call whenever the experience increases
-suspend fun updateLevel(experience: Int, pokemon: Poke, pokeViewModel: PokeViewModel) {
+fun updateLevel(experience: Int, pokemon: Poke, pokeViewModel: PokeViewModel) {
 
     val newLevel = floor(experience.toDouble().pow(1 / 3.toDouble())).toInt()
     val oldLevel = pokemon.level
